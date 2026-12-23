@@ -818,6 +818,13 @@ $table-gutter: 20px;
     justify-content: flex-end;
     gap: 4px;
 
+    // A row without the overflow menu keeps its place, so the actions line up down the column
+    .pajak-table:has(.pajak-table-actions__overflow) &:not(:has(.pajak-table-actions__overflow))::after {
+        content: '';
+        flex: none;
+        width: 32px;
+    }
+
     &__btn {
         display: inline-flex;
         align-items: center;

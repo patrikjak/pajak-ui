@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Table row actions** line up in every row when only some rows have the "…" menu
+
 ## [0.11.0] - 2026-12-23
 
 ### Added
