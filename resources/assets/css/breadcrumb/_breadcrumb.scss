@@ -8,7 +8,7 @@
     flex-wrap: wrap;
     gap: 2px;
     list-style: none;
-    font-size: 13.5px;
+    font-size: var(--fs-sm);
     font-family: var(--font-body);
     color: var(--color-neutral-500);
     min-height: 28px;
@@ -23,7 +23,7 @@
         color: var(--color-neutral-500);
         text-decoration: none;
         padding: 4px 8px;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         display: inline-flex;
         align-items: center;
         gap: 6px;
@@ -36,7 +36,7 @@
         }
 
         &:focus-visible {
-            outline: 2px solid var(--color-primary-500);
+            outline: 2px solid var(--border-focus);
             outline-offset: 1px;
         }
     }
@@ -48,7 +48,7 @@
     }
 
     .sep {
-        color: var(--color-neutral-200);
+        color: var(--fg-disabled);
         display: inline-flex;
         align-items: center;
         padding: 0 2px;
@@ -58,12 +58,12 @@
     // ── Home icon link ────────────────────────────────────────────────────────
 
     &__home-link {
-        color: var(--color-neutral-400);
+        color: var(--fg-tertiary);
         padding: 4px 7px;
 
         &:hover {
-            color: var(--color-primary-700);
-            background: var(--color-primary-50);
+            color: var(--fg-primary);
+            background: var(--color-neutral-50);
         }
     }
 
@@ -71,15 +71,15 @@
 
     &--slash .sep::before {
         content: "/";
-        font-size: 14px;
-        font-weight: var(--fw-normal);
-        color: var(--color-neutral-200);
+        font-size: var(--fs-sm);
+        font-weight: var(--fw-regular);
+        color: var(--fg-disabled);
     }
 
     // ── Compact ───────────────────────────────────────────────────────────────
 
     &--compact {
-        font-size: 12px;
+        font-size: var(--fs-xs);
         gap: 0;
 
         a,
@@ -100,15 +100,15 @@
     align-items: center;
     gap: 2px;
     background: var(--color-neutral-50);
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     padding: 4px;
-    font-size: 13px;
+    font-size: var(--fs-sm);
     font-family: var(--font-body);
 
     a,
     .current {
         padding: 6px 12px;
-        border-radius: 9999px;
+        border-radius: var(--radius-full);
         text-decoration: none;
         color: var(--color-neutral-500);
         font-weight: var(--fw-medium);
@@ -120,11 +120,11 @@
 
     a:hover {
         color: var(--color-neutral-800);
-        background: rgba(255, 255, 255, 0.6);
+        background: var(--color-neutral-200);
     }
 
     a:focus-visible {
-        outline: 2px solid var(--color-primary-500);
+        outline: 2px solid var(--border-focus);
         outline-offset: 1px;
     }
 
@@ -132,13 +132,17 @@
         background: var(--bg-surface);
         color: var(--color-neutral-900);
         font-weight: var(--fw-semibold);
-        box-shadow: 0 1px 3px rgba(var(--color-primary-500-rgb), 0.12), 0 1px 2px rgba(0, 0, 0, 0.04);
+        box-shadow: var(--shadow-sm);
     }
 
     .sep {
-        color: var(--color-neutral-200);
+        color: var(--fg-disabled);
         display: inline-flex;
         align-items: center;
         padding: 0;
     }
+}
+
+[data-theme="dark"] .pajak-crumbs-pill .current {
+    background: var(--color-neutral-200);
 }

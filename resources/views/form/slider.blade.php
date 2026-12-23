@@ -29,6 +29,7 @@
                 data-which="min"
                 tabindex="{{ $disabled ? '-1' : '0' }}"
                 role="slider"
+                {{ $ariaAttributes() }}
                 aria-label="{{ $label ?? $name }} minimum"
                 aria-valuemin="{{ $min }}"
                 aria-valuemax="{{ $max }}"
@@ -43,6 +44,7 @@
                 data-which="max"
                 tabindex="{{ $disabled ? '-1' : '0' }}"
                 role="slider"
+                {{ $ariaAttributes() }}
                 aria-label="{{ $label ?? $name }} maximum"
                 aria-valuemin="{{ $min }}"
                 aria-valuemax="{{ $max }}"
@@ -78,6 +80,7 @@
                 id="{{ $inputId() }}"
                 tabindex="{{ $disabled ? '-1' : '0' }}"
                 role="slider"
+                {{ $ariaAttributes() }}
                 aria-label="{{ $label ?? $name }}"
                 aria-valuemin="{{ $min }}"
                 aria-valuemax="{{ $max }}"
@@ -99,6 +102,6 @@
     @endif
 
     @if(filled($error))
-        <x-pajak-form::field-message>{{ $error }}</x-pajak-form::field-message>
+        <x-pajak-form::field-message :id="$errorId()">{{ $error }}</x-pajak-form::field-message>
     @endif
 </div>

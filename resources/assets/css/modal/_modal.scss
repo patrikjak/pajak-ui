@@ -5,7 +5,7 @@
 .pajak-modal {
     background: var(--bg-surface);
     border: 1px solid var(--border-default);
-    border-radius: 16px;
+    border-radius: var(--radius-lg);
     width: 100%;
     max-width: 440px;
     padding: 0;
@@ -24,7 +24,6 @@
 
     &::backdrop {
         background: var(--backdrop-bg);
-        backdrop-filter: blur(2px);
     }
 
     // ── Size modifiers ────────────────────────────────────────────────────────
@@ -43,14 +42,10 @@
 
     &__icon {
         flex-shrink: 0;
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
-        background: var(--bg-primary-tint);
-        color: var(--color-primary-500);
+        color: var(--fg-link);
     }
 
     &__head-body {
@@ -60,7 +55,7 @@
 
     &__title {
         font-size: var(--fs-md);
-        font-weight: var(--fw-bold);
+        font-weight: var(--fw-semibold);
         color: var(--fg-primary);
         line-height: var(--lh-snug);
         margin-bottom: 4px;
@@ -112,14 +107,13 @@
         align-items: center;
         gap: 8px;
         padding: 14px 22px;
-        background: var(--bg-page);
         border-top: 1px solid var(--border-default);
     }
 
     // ── Sheet variant (bottom sheet) ──────────────────────────────────────────
 
     &--sheet {
-        border-radius: 20px 20px 0 0;
+        border-radius: var(--radius-xl) var(--radius-xl) 0 0;
         border-bottom: none;
         max-width: 100%;
         width: 100%;

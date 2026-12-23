@@ -1,31 +1,21 @@
 @use('Pajak\Ui\Common\Enums\AlertType')
 
 @php
-$alertStyles = match($type) {
-    AlertType::Info => 'background: #EBF0FB; color: #1E4A9E; border: 1px solid rgba(83,134,228,0.30);',
-    AlertType::Success => 'background: #E8F7EF; color: #1A7A43; border: 1px solid rgba(39,174,96,0.25);',
-    AlertType::Warning => 'background: #FFF8E8; color: #B87318; border: 1px solid rgba(245,200,106,0.25);',
-    AlertType::Error => 'background: #FDEEED; color: #A01C1A; border: 1px solid rgba(229,57,53,0.25);',
-};
+    [$alertBackground, $alertTitleColor] = match($type) {
+        AlertType::Info => ['#EBF0FB', '#1E4A9E'],
+        AlertType::Success => ['#E8F7EF', '#176B3B'],
+        AlertType::Warning => ['#FFF8E8', '#8A5410'],
+        AlertType::Error => ['#FDEEED', '#A01C1A'],
+    };
 @endphp
 
-<div {{ $attributes->merge(['class' => 'pajak-email-alert'])->class(["pajak-email-alert--$type->value"]) }} style="{{ $alertStyles }}">
-    <span class="pajak-email-alert__icon" aria-hidden="true">
-        @if($type === AlertType::Info)
-            <x-heroicon-o-information-circle width="18" height="18" />
-        @elseif($type === AlertType::Success)
-            <x-heroicon-o-check-circle width="18" height="18" />
-        @elseif($type === AlertType::Warning)
-            <x-heroicon-o-exclamation-triangle width="18" height="18" />
-        @elseif($type === AlertType::Error)
-            <x-heroicon-o-x-circle width="18" height="18" />
-        @endif
-    </span>
-
-    <div class="pajak-email-alert__body">
-        @isset($title)
-            <div class="pajak-email-alert__title">{{ $title }}</div>
-        @endisset
-        <div class="pajak-email-alert__message">{{ $slot }}</div>
-    </div>
-</div>
+<table {{ $attributes->merge(['class' => 'pajak-email-alert'])->class(["pajak-email-alert--$type->value"]) }} role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; margin: 24px 0; background: {{ $alertBackground }}; border-radius: 12px; border-collapse: separate;">
+    <tr>
+        <td class="pajak-email-alert__body" style="padding: 16px 24px; font-size: 15px; line-height: 1.5; color: #1A1F2E;">
+            @isset($title)
+                <div class="pajak-email-alert__title" style="margin: 0 0 2px; font-weight: 600; color: {{ $alertTitleColor }};">{{ $title }}</div>
+            @endisset
+            <div class="pajak-email-alert__message">{{ $slot }}</div>
+        </td>
+    </tr>
+</table>

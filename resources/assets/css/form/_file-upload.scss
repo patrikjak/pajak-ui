@@ -20,12 +20,8 @@
         border-radius: var(--radius-full);
         overflow: hidden;
         flex-shrink: 0;
-        background: linear-gradient(135deg, var(--color-primary-500), var(--color-primary-700));
+        background: var(--bg-primary);
         cursor: pointer;
-        box-shadow: var(--shadow-sm);
-        transition: box-shadow var(--duration-micro) var(--ease-out);
-
-        &:hover { box-shadow: var(--shadow-md); }
     }
 
     &__image {
@@ -44,8 +40,8 @@
         justify-content: center;
         font-family: var(--font-body);
         font-size: var(--fs-md);
-        font-weight: var(--fw-bold);
-        color: var(--color-neutral-0);
+        font-weight: var(--fw-semibold);
+        color: var(--fg-on-primary);
         text-transform: uppercase;
         letter-spacing: var(--ls-wide);
     }
@@ -57,7 +53,7 @@
         align-items: center;
         justify-content: center;
         background: rgba(0, 0, 0, 0.45);
-        color: var(--color-neutral-0);
+        color: var(--fg-on-primary);
         opacity: 0;
         transition: opacity var(--duration-micro) var(--ease-out);
 
@@ -93,20 +89,20 @@
         height: 30px;
         border-radius: var(--radius-sm);
         cursor: pointer;
-        border: 1.5px solid;
+        border: 1px solid;
         transition:
             background var(--duration-micro) var(--ease-out),
             color var(--duration-micro) var(--ease-out),
             border-color var(--duration-micro) var(--ease-out);
 
         &--upload {
-            background: var(--bg-primary-tint);
-            color: var(--color-primary-700);
-            border-color: var(--color-primary-200);
+            background: var(--bg-surface);
+            color: var(--fg-primary);
+            border-color: var(--border-strong);
 
             &:hover {
-                background: var(--color-primary-100);
-                border-color: var(--color-primary-400);
+                background: var(--color-neutral-50);
+                border-color: var(--border-strong);
             }
         }
 
@@ -124,7 +120,7 @@
     }
 
     &--error &__circle {
-        outline: 1.5px solid var(--color-error);
+        outline: 1px solid var(--color-error);
         outline-offset: 2px;
     }
 }
@@ -156,11 +152,8 @@
         aspect-ratio: 4 / 3;
         border-radius: var(--radius-md);
         overflow: hidden;
-        border: 1.5px solid var(--border-default);
+        border: 1px solid var(--border-default);
         background: var(--bg-subtle);
-        transition: box-shadow var(--duration-micro) var(--ease-out);
-
-        &:hover { box-shadow: var(--shadow-md); }
     }
 
     &__thumb {
@@ -173,7 +166,7 @@
     &__overlay {
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, transparent 50%);
+        background: rgba(0, 0, 0, 0.2);
         opacity: 0;
         pointer-events: none;
         transition: opacity var(--duration-micro) var(--ease-out);
@@ -193,7 +186,7 @@
         background: rgba(0, 0, 0, 0.55);
         border: none;
         border-radius: var(--radius-xs);
-        color: var(--color-neutral-0);
+        color: var(--fg-on-primary);
         cursor: pointer;
         opacity: 0;
         transition:
@@ -205,7 +198,8 @@
         &:hover { background: var(--color-error); }
     }
 
-    &__tile:hover &__delete { opacity: 1; }
+    &__tile:hover &__delete,
+    &__delete:focus-visible { opacity: 1; }
 
     &__tile--add {
         display: flex;
@@ -229,14 +223,14 @@
         svg { width: 20px; height: 20px; }
 
         &:hover {
-            border-color: var(--color-primary-300);
+            border-color: var(--border-strong);
             background: var(--color-primary-50);
-            color: var(--color-primary-500);
+            color: var(--fg-link);
         }
 
         &:focus-visible {
-            border-color: var(--color-primary-300);
-            box-shadow: 0 0 0 3px rgba(var(--color-primary-500-rgb), 0.14);
+            border-color: var(--border-strong);
+            box-shadow: var(--shadow-field);
         }
     }
 

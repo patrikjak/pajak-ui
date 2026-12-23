@@ -19,9 +19,9 @@
         justify-content: center;
         gap: var(--space-2);
         padding: var(--space-8) var(--space-6);
-        border: 1.5px dashed var(--border-strong);
+        border: 1px dashed var(--border-control);
         border-radius: var(--radius-md);
-        background: var(--bg-subtle);
+        background: var(--bg-page);
         cursor: pointer;
         user-select: none;
         outline: none;
@@ -32,20 +32,20 @@
 
         &:hover,
         .pajak-dropzone--hover & {
-            border-color: var(--color-primary-300);
-            background: var(--color-primary-50);
+            border-color: var(--fg-tertiary);
+            background: var(--color-neutral-50);
         }
 
         &:focus-visible {
-            border-color: var(--color-primary-300);
-            box-shadow: 0 0 0 3px rgba(var(--color-primary-500-rgb), 0.14);
+            border-color: var(--border-focus);
+            box-shadow: var(--shadow-field);
         }
 
         .pajak-dropzone--dragover & {
             border-style: solid;
-            border-color: var(--color-primary-500);
+            border-color: var(--bg-primary);
             background: var(--color-primary-50);
-            box-shadow: 0 0 0 4px rgba(var(--color-primary-500-rgb), 0.12);
+            box-shadow: var(--shadow-field);
         }
 
         .pajak-dropzone--error & { border-color: var(--color-error); }
@@ -56,7 +56,7 @@
 
         svg { width: 28px; height: 28px; }
 
-        .pajak-dropzone--dragover & { color: var(--color-primary-500); }
+        .pajak-dropzone--dragover & { color: var(--fg-link); }
     }
 
     &__title {
@@ -92,9 +92,8 @@
         gap: var(--space-3);
         padding: var(--space-2) var(--space-3);
         background: var(--bg-surface);
-        border: 1.5px solid var(--border-default);
+        border: 1px solid var(--border-default);
         border-radius: var(--radius-md);
-        box-shadow: var(--shadow-xs);
         transition: opacity var(--duration-micro) var(--ease-out);
 
         &.is-removing { opacity: 0; }
@@ -140,7 +139,7 @@
         width: 22px;
         height: 22px;
         background: rgba(0, 0, 0, 0.55);
-        color: var(--color-neutral-0);
+        color: var(--fg-on-primary);
         opacity: 0;
         transition:
             opacity var(--duration-micro) var(--ease-out),
@@ -163,18 +162,17 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: var(--color-primary-50);
+        background: var(--color-neutral-50);
         border-radius: var(--radius-sm);
-        color: var(--color-primary-500);
+        color: var(--fg-secondary);
         font-size: var(--fs-xs);
-        font-weight: var(--fw-bold);
-        letter-spacing: var(--ls-wide);
+        font-weight: var(--fw-semibold);
         overflow: hidden;
 
         &--pdf { background: var(--color-error-light); color: var(--color-error-dark); }
         &--img { background: var(--color-success-light); color: var(--color-success-dark); }
         &--xls { background: var(--color-success-light); color: var(--color-success-dark); }
-        &--doc { background: var(--color-primary-50); color: var(--color-primary-700); }
+        &--doc { background: var(--color-primary-50); color: var(--fg-link); }
     }
 
     &__input {

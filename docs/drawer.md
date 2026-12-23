@@ -64,13 +64,15 @@ PajakDrawer.initAll();
 | `side` | `DrawerSide` | `DrawerSide::Right` | Which edge the drawer slides from |
 | `open` | `bool` | `false` | Renders `<dialog open>` server-side - for server-driven state |
 | `dismissible` | `bool` | `true` | Shows close button; allows backdrop-click to close |
+| `title` | `string\|null` | `null` | Drawer heading; use the `title` slot instead for markup |
+| `description` | `string\|null` | `null` | Text below the heading; use the `description` slot instead for markup |
 
 ## Slots
 
 | Slot | Required | Description |
 |------|----------|-------------|
 | `title` | No | Drawer heading (also passable as `title="..."` attribute) |
-| `description` | No | Subtitle below the heading |
+| `description` | No | Subtitle below the heading (also passable as `description="..."` attribute) |
 | `$slot` | No | Body content - scrollable |
 | `footer` | No | Action buttons in the footer bar |
 

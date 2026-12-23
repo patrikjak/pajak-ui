@@ -92,7 +92,7 @@ Square-cornered segment control. Suitable for mode toggles and toolbar-style sel
 
 ### Vertical
 
-Vertical stack with a left indicator bar on the active tab. Wrap alongside a panel in a `.pajak-tabs__layout` div.
+Vertical stack along a thin line; the active tab colours its part of the line. Wrap alongside a panel in a `.pajak-tabs__layout` div.
 
 ```blade
 <div class="pajak-tabs__layout">

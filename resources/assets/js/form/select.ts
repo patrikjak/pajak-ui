@@ -165,7 +165,81 @@ function announceToSR(text: string): void {
     });
 }
 
+// ─── Accessible control ──────────────────────────────────────────────────────
+
+const MIRRORED_ATTRIBUTES = ['aria-describedby', 'aria-invalid'];
+
+// Makes the visible control stand in for the hidden native select: it takes over the tab stop, the name,
+// the description and the error state, and any focus sent to the native select (label click, validation).
+function linkControl(wrap: HTMLElement, native: HTMLSelectElement, control: HTMLElement): () => void {
+    const label = native.labels?.[0] ?? null;
+    const ariaLabel = native.getAttribute('aria-label');
+
+    if (label) {
+        label.id ||= sprintf('pajak-select-label-%s', Math.random().toString(36).slice(2));
+        control.setAttribute('aria-labelledby', label.id);
+    } else if (ariaLabel !== null) {
+        control.setAttribute('aria-label', ariaLabel);
+    } else if (!control.hasAttribute('aria-label') && wrap.dataset.placeholder) {
+        control.setAttribute('aria-label', wrap.dataset.placeholder);
+    }
+
+    if (native.required) {
+        control.setAttribute('aria-required', 'true');
+    }
+
+    const mirror = (): void => {
+        MIRRORED_ATTRIBUTES.forEach((name) => {
+            const value = native.getAttribute(name);
+            value === null ? control.removeAttribute(name) : control.setAttribute(name, value);
+        });
+    };
+    const observer = new MutationObserver(mirror);
+    const redirectFocus = (): void => control.focus();
+
+    mirror();
+    observer.observe(native, { attributes: true, attributeFilter: MIRRORED_ATTRIBUTES });
+    native.setAttribute('tabindex', '-1');
+    native.setAttribute('aria-hidden', 'true');
+    native.addEventListener('focus', redirectFocus);
+
+    return () => {
+        observer.disconnect();
+        native.removeAttribute('tabindex');
+        native.removeAttribute('aria-hidden');
+        native.removeEventListener('focus', redirectFocus);
+    };
+}
+
 // ─── Dropdown keyboard navigation ────────────────────────────────────────────
+
+// Focuses without scrolling the page, but keeps the option visible inside the list.
+function focusOption(dropdown: HTMLElement, option: HTMLElement | null | undefined): void {
+    if (!option) {
+        return;
+    }
+
+    option.focus({ preventScroll: true });
+
+    const list = dropdown.getBoundingClientRect();
+    const item = option.getBoundingClientRect();
+
+    if (item.top < list.top) {
+        dropdown.scrollTop -= list.top - item.top;
+    } else if (item.bottom > list.bottom) {
+        dropdown.scrollTop += item.bottom - list.bottom;
+    }
+}
+
+function focusCurrentOption(dropdown: HTMLElement): void {
+    const enabled = '.pajak-select__option:not([aria-disabled="true"])';
+
+    focusOption(
+        dropdown,
+        dropdown.querySelector<HTMLElement>(sprintf('%s.is-selected', enabled))
+            ?? dropdown.querySelector<HTMLElement>(enabled),
+    );
+}
 
 function wireDropdownKeyboard(
     dropdown: HTMLElement,
@@ -183,17 +257,17 @@ function wireDropdownKeyboard(
         if (e.key === 'ArrowDown') {
             e.preventDefault();
             const next = options[idx + 1] ?? options[0];
-            next?.focus({ preventScroll: true });
+            focusOption(dropdown, next);
         } else if (e.key === 'ArrowUp') {
             e.preventDefault();
             const prev = options[idx - 1] ?? options[options.length - 1];
-            prev?.focus({ preventScroll: true });
+            focusOption(dropdown, prev);
         } else if (e.key === 'Home') {
             e.preventDefault();
-            options[0]?.focus({ preventScroll: true });
+            focusOption(dropdown, options[0]);
         } else if (e.key === 'End') {
             e.preventDefault();
-            options[options.length - 1]?.focus({ preventScroll: true });
+            focusOption(dropdown, options[options.length - 1]);
         } else if (e.key === 'Enter' || e.key === ' ') {
             if (focused && options.includes(focused)) {
                 e.preventDefault();
@@ -385,10 +459,16 @@ function upgradeSingle(
         if (e.key === 'Escape') {
             close();
         }
-        if (e.key === 'ArrowDown' && wrap.classList.contains('is-open')) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
             e.preventDefault();
-            const first = dropdown.querySelector<HTMLElement>('.pajak-select__option:not([aria-disabled="true"])');
-            first?.focus({ preventScroll: true });
+            const wasOpen = wrap.classList.contains('is-open');
+            if (!wasOpen) {
+                open();
+            }
+            // A searchable list starts in its search box, which open() focuses
+            if (wasOpen || !searchInput) {
+                focusCurrentOption(dropdown);
+            }
         }
     };
 
@@ -398,6 +478,8 @@ function upgradeSingle(
     trigger.setAttribute('aria-haspopup', 'listbox');
     trigger.setAttribute('aria-controls', dropdownId);
     trigger.setAttribute('tabindex', native.disabled ? '-1' : '0');
+
+    const unlinkControl = linkControl(wrap, native, trigger);
 
     trigger.addEventListener('click', toggle);
     trigger.addEventListener('keydown', onTriggerKeydown);
@@ -429,8 +511,7 @@ function upgradeSingle(
             }
             if (e.key === 'ArrowDown') {
                 e.preventDefault();
-                const first = dropdown.querySelector<HTMLElement>('.pajak-select__option:not([aria-disabled="true"])');
-                first?.focus({ preventScroll: true });
+                focusCurrentOption(dropdown);
             }
         });
     }
@@ -439,6 +520,7 @@ function upgradeSingle(
 
     return {
         destroy(): void {
+            unlinkControl();
             trigger.removeEventListener('click', toggle);
             trigger.removeEventListener('keydown', onTriggerKeydown);
             document.removeEventListener('click', onDocClick);
@@ -583,7 +665,7 @@ function upgradeMulti(
         dropdown.removeAttribute('hidden');
         positionDropdown(trigger, dropdown);
         wrap.classList.add('is-open');
-        trigger.setAttribute('aria-expanded', 'true');
+        chipInput.setAttribute('aria-expanded', 'true');
         window.addEventListener('scroll', reposition, { passive: true, capture: true });
         window.addEventListener('resize', reposition, { passive: true });
         chipInput.focus({ preventScroll: true });
@@ -594,7 +676,7 @@ function upgradeMulti(
         dropdown.setAttribute('hidden', '');
         detachDropdown(wrap, dropdown);
         wrap.classList.remove('is-open');
-        trigger.setAttribute('aria-expanded', 'false');
+        chipInput.setAttribute('aria-expanded', 'false');
         window.removeEventListener('scroll', reposition, true);
         window.removeEventListener('resize', reposition);
         filterText = '';
@@ -612,11 +694,13 @@ function upgradeMulti(
     };
 
     trigger.removeAttribute('aria-hidden');
-    trigger.setAttribute('role', 'combobox');
-    trigger.setAttribute('aria-expanded', 'false');
-    trigger.setAttribute('aria-haspopup', 'listbox');
-    trigger.setAttribute('aria-controls', dropdownId);
-    trigger.setAttribute('aria-multiselectable', 'true');
+    chipInput.setAttribute('role', 'combobox');
+    chipInput.setAttribute('aria-expanded', 'false');
+    chipInput.setAttribute('aria-haspopup', 'listbox');
+    chipInput.setAttribute('aria-controls', dropdownId);
+    chipInput.disabled = native.disabled;
+
+    const unlinkControl = linkControl(wrap, native, chipInput);
 
     trigger.addEventListener('click', (e) => {
         // Don't re-open when clicking a chip remove button
@@ -647,10 +731,12 @@ function upgradeMulti(
         if (e.key === 'Escape') {
             close();
         }
-        if (e.key === 'ArrowDown' && wrap.classList.contains('is-open')) {
+        if (e.key === 'ArrowDown') {
             e.preventDefault();
-            const first = dropdown.querySelector<HTMLElement>('.pajak-select__option:not([aria-disabled="true"])');
-            first?.focus({ preventScroll: true });
+            if (!wrap.classList.contains('is-open')) {
+                open();
+            }
+            focusCurrentOption(dropdown);
         }
         if (e.key === 'Backspace' && chipInput.value === '') {
             const selected = Array.from(native.options).filter((o) => o.selected && o.value);
@@ -693,6 +779,7 @@ function upgradeMulti(
 
     return {
         destroy(): void {
+            unlinkControl();
             document.removeEventListener('click', onDocClick);
             if (wrap.classList.contains('is-open')) {
                 window.removeEventListener('scroll', reposition, true);

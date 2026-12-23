@@ -7,7 +7,8 @@
 
     &--with-desc { align-items: flex-start; }
     &--disabled  { cursor: not-allowed; }
-    &--error &__dot { border-color: var(--color-error); }
+    &--error &__dot,
+    &__input[aria-invalid="true"] ~ &__dot { border-color: var(--color-error); }
 
     &__input {
         position: absolute;
@@ -22,7 +23,7 @@
         height: 18px;
         flex-shrink: 0;
         border-radius: var(--radius-full);
-        border: 1.5px solid var(--color-neutral-200);
+        border: 1px solid var(--border-control);
         background: var(--bg-input);
         display: flex;
         align-items: center;
@@ -36,7 +37,7 @@
             width: 8px;
             height: 8px;
             border-radius: var(--radius-full);
-            background: var(--color-primary-500);
+            background: var(--bg-primary);
             opacity: 0;
             transform: scale(0.4);
             transition:
@@ -46,17 +47,17 @@
     }
 
     &__input:checked ~ &__dot {
-        border-color: var(--color-primary-500);
+        border-color: var(--bg-primary);
 
         &::after { opacity: 1; transform: scale(1); }
     }
 
     &__input:focus-visible ~ &__dot {
-        box-shadow: 0 0 0 3px rgba(var(--color-primary-500-rgb), 0.18);
+        box-shadow: var(--shadow-focus);
     }
 
     &:not(.pajak-radio--disabled):hover &__dot {
-        border-color: var(--color-primary-500);
+        border-color: var(--bg-primary);
     }
 
     &--disabled &__dot {
@@ -73,14 +74,14 @@
     &__label {
         font-size: var(--fs-sm);
         color: var(--color-neutral-800);
-        line-height: 1;
+        line-height: 18px;
 
-        .pajak-radio--disabled & { color: var(--color-neutral-300); }
+        .pajak-radio--disabled & { color: var(--fg-disabled); }
     }
 
     &__description {
         font-size: var(--fs-xs);
-        color: var(--color-neutral-400);
+        color: var(--fg-tertiary);
         line-height: var(--lh-normal);
     }
 }
@@ -91,21 +92,22 @@
     gap: var(--space-2);
     padding: var(--space-3) var(--space-4);
     border-radius: var(--radius-md);
-    border: 1.5px solid var(--border-default);
+    border: 1px solid var(--border-control);
     background: var(--bg-surface);
     cursor: pointer;
     transition:
         border-color var(--duration-micro) var(--ease-out),
-        background var(--duration-micro) var(--ease-out);
+        box-shadow var(--duration-micro) var(--ease-out);
 
-    &:hover:not(.pajak-radio-card--disabled) { border-color: var(--color-primary-200); }
+    &:hover:not(.pajak-radio-card--disabled) { border-color: var(--fg-tertiary); }
 
     &:has(.pajak-radio-card__input:checked) {
-        border-color: var(--color-primary-500);
-        background: var(--color-primary-50);
+        border-color: var(--bg-primary);
+        box-shadow: 0 0 0 1px var(--bg-primary);
     }
 
-    &--error { border-color: var(--color-error); }
+    &--error,
+    &:has(.pajak-radio-card__input[aria-invalid="true"]) { border-color: var(--color-error); }
 
     &--disabled { cursor: not-allowed; opacity: 0.6; }
 
@@ -118,7 +120,7 @@
     }
 
     &__input:focus-visible ~ &__dot {
-        box-shadow: 0 0 0 3px rgba(var(--color-primary-500-rgb), 0.18);
+        box-shadow: var(--shadow-focus);
     }
 
     &__dot {
@@ -127,7 +129,7 @@
         flex-shrink: 0;
         margin-top: 1px;
         border-radius: var(--radius-full);
-        border: 1.5px solid var(--color-neutral-200);
+        border: 1px solid var(--border-control);
         background: var(--bg-input);
         display: flex;
         align-items: center;
@@ -139,14 +141,14 @@
             width: 8px;
             height: 8px;
             border-radius: var(--radius-full);
-            background: var(--color-primary-500);
+            background: var(--bg-primary);
             opacity: 0;
             transition: opacity var(--duration-micro) var(--ease-out);
         }
     }
 
     &:has(.pajak-radio-card__input:checked) &__dot {
-        border-color: var(--color-primary-500);
+        border-color: var(--bg-primary);
 
         &::after { opacity: 1; }
     }
@@ -159,14 +161,14 @@
 
     &__label {
         font-size: var(--fs-sm);
-        font-weight: var(--fw-semibold);
+        font-weight: var(--fw-medium);
         color: var(--color-neutral-800);
-        line-height: 1;
+        line-height: 18px;
     }
 
     &__hint {
         font-size: var(--fs-xs);
-        color: var(--color-neutral-400);
+        color: var(--fg-tertiary);
         line-height: var(--lh-normal);
     }
 }

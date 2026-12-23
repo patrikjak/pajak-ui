@@ -11,10 +11,9 @@
         font-weight: var(--fw-semibold);
         color: var(--fg-primary);
         background: var(--bg-input);
-        border: 1.5px solid var(--border-default);
+        border: 1px solid var(--border-control);
         border-radius: var(--radius-sm);
-        box-shadow: var(--shadow-xs);
-        caret-color: var(--color-primary-500);
+        caret-color: var(--border-focus);
         transition:
             border-color var(--duration-micro) var(--ease-out),
             box-shadow var(--duration-micro) var(--ease-out);
@@ -24,16 +23,17 @@
         &--lg { height: 56px; font-size: 24px; }
 
         &:hover:not(:disabled) {
-            border-color: var(--color-primary-200);
+            border-color: var(--fg-tertiary);
         }
 
         &:focus {
             outline: none;
             border-color: var(--border-focus);
-            box-shadow: 0 0 0 3px rgba(var(--color-primary-500-rgb), 0.14);
+            box-shadow: var(--shadow-field);
         }
 
-        &--error {
+        &--error,
+        &[aria-invalid="true"] {
             border-color: var(--color-error);
 
             &:hover:not(:disabled),
@@ -42,7 +42,7 @@
             }
 
             &:focus {
-                box-shadow: 0 0 0 3px rgba(var(--color-error-rgb), 0.12);
+                box-shadow: var(--shadow-field-error);
             }
         }
 

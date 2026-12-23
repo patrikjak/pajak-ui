@@ -19,24 +19,24 @@
             font-size: var(--fs-sm);
             color: var(--fg-primary);
             background: var(--bg-input);
-            border: 1.5px solid var(--border-default);
+            border: 1px solid var(--border-control);
             border-radius: var(--radius-sm);
-            box-shadow: var(--shadow-xs);
             outline: none;
             appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237F93B5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23676D79' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
             background-position: right 10px center;
             cursor: pointer;
             transition: border-color var(--duration-micro) var(--ease-out);
 
-            &:hover:not(:disabled) { border-color: var(--color-primary-200); }
+            &:hover:not(:disabled) { border-color: var(--fg-tertiary); }
             &:focus:not(:disabled) {
                 border-color: var(--border-focus);
-                box-shadow: 0 0 0 3px rgba(var(--color-primary-500-rgb), 0.14);
+                box-shadow: var(--shadow-field);
             }
             &:disabled {
                 background-color: var(--color-neutral-50);
+                border-color: var(--border-strong);
                 color: var(--fg-disabled);
                 cursor: not-allowed;
             }
@@ -54,21 +54,37 @@
     height: 38px;
     padding: 0 var(--space-3);
     background: var(--bg-input);
-    border: 1.5px solid var(--border-default);
+    border: 1px solid var(--border-control);
     border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-xs);
     font-size: var(--fs-sm);
     color: var(--fg-primary);
     cursor: pointer;
     user-select: none;
-    transition: border-color var(--duration-micro) var(--ease-out);
+    transition:
+        border-color var(--duration-micro) var(--ease-out),
+        box-shadow var(--duration-micro) var(--ease-out);
 
-    &:hover { border-color: var(--color-primary-200); }
+    &:hover { border-color: var(--fg-tertiary); }
 
-    .pajak-select-wrap--default.is-open & { border-color: var(--border-focus); }
-    .pajak-select-wrap--error & { border-color: var(--color-error); }
+    &:focus,
+    &:focus-within,
+    .pajak-select-wrap.is-open & {
+        outline: none;
+        border-color: var(--border-focus);
+        box-shadow: var(--shadow-field);
+    }
+
+    .pajak-select-wrap--error & {
+        border-color: var(--color-error);
+
+        &:focus,
+        &:focus-within { box-shadow: var(--shadow-field-error); }
+    }
+
+    .pajak-select-wrap--error.is-open & { box-shadow: var(--shadow-field-error); }
     .pajak-select-wrap--disabled & {
         background: var(--color-neutral-50);
+        border-color: var(--border-strong);
         color: var(--fg-disabled);
         cursor: not-allowed;
     }
@@ -90,12 +106,13 @@
     overflow: hidden;
     text-overflow: ellipsis;
 
-    &.is-placeholder { color: var(--color-neutral-300); }
+    &.is-placeholder { color: var(--fg-tertiary); }
+    .pajak-select-wrap--disabled & { color: var(--fg-disabled); }
 }
 
 .pajak-select__chevron {
     flex-shrink: 0;
-    color: var(--color-neutral-400);
+    color: var(--fg-tertiary);
     transition: transform var(--duration-micro) var(--ease-out);
 
     .pajak-select-wrap.is-open & { transform: rotate(180deg); }
@@ -109,10 +126,10 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);
-    background: var(--color-primary-50);
-    color: var(--color-primary-700);
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-semibold);
+    background: var(--color-neutral-50);
+    color: var(--fg-primary);
+    font-size: 13px;
+    font-weight: var(--fw-medium);
     padding: 3px 4px 3px 9px;
     border-radius: var(--radius-sm);
     white-space: nowrap;
@@ -152,7 +169,7 @@
     background: transparent;
     cursor: text;
 
-    &::placeholder { color: var(--color-neutral-300); }
+    &::placeholder { color: var(--fg-tertiary); }
 }
 
 // Dropdown panel - portalled to <body>, positioned via JS
@@ -176,7 +193,7 @@
     padding: var(--space-2) var(--space-3);
     border-bottom: 1px solid var(--color-neutral-50);
 
-    svg { color: var(--color-neutral-400); flex-shrink: 0; }
+    svg { color: var(--fg-tertiary); flex-shrink: 0; }
 
     input {
         flex: 1;
@@ -192,10 +209,8 @@
 .pajak-select__group-label {
     padding: var(--space-2) var(--space-3) var(--space-1);
     font-size: var(--fs-xs);
-    font-weight: var(--fw-bold);
-    color: var(--color-neutral-300);
-    letter-spacing: var(--ls-wider);
-    text-transform: uppercase;
+    font-weight: var(--fw-semibold);
+    color: var(--fg-tertiary);
 }
 
 .pajak-select__option {
@@ -208,23 +223,34 @@
     cursor: pointer;
     transition: background var(--duration-micro) var(--ease-out);
 
-    &:hover, &.is-focused { background: var(--color-neutral-25); }
+    margin: 0 var(--space-1);
+    border-radius: var(--radius-xs);
+
+    &:first-child { margin-top: var(--space-1); }
+    &:last-child { margin-bottom: var(--space-1); }
+
+    &:hover, &.is-focused { background: var(--color-neutral-50); }
+
+    &:focus-visible {
+        outline: 2px solid var(--border-focus);
+        outline-offset: -2px;
+        border-radius: var(--radius-sm);
+    }
 
     &.is-selected {
-        background: var(--color-primary-50);
-        color: var(--color-primary-700);
-        font-weight: var(--fw-semibold);
+        color: var(--fg-primary);
+        font-weight: var(--fw-medium);
     }
 
     &-check {
         margin-left: auto;
-        color: var(--color-primary-500);
+        color: var(--fg-link);
         flex-shrink: 0;
     }
 
     &-meta {
         font-size: var(--fs-xs);
-        color: var(--color-neutral-400);
+        color: var(--fg-tertiary);
         margin-left: auto;
         flex-shrink: 0;
     }
@@ -233,7 +259,7 @@
 .pajak-select__empty {
     padding: var(--space-3) var(--space-3);
     font-size: var(--fs-sm);
-    color: var(--color-neutral-400);
+    color: var(--fg-tertiary);
     text-align: center;
 }
 
@@ -241,4 +267,12 @@
     height: 1px;
     background: var(--color-neutral-50);
     margin: var(--space-1) 0;
+}
+
+// iOS zooms the page when a focused field has text under 16px
+@media (max-width: 767px) {
+    .pajak-select__trigger,
+    .pajak-select__chip-input,
+    .pajak-select__search input,
+    .pajak-select-wrap:not(.is-upgraded) .pajak-select__native { font-size: 16px; }
 }

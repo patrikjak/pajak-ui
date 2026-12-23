@@ -74,7 +74,7 @@ PajakBanner.initAll();
 | `BannerType::Warning` | Yellow tint - deadline or cautionary notice |
 | `BannerType::Error` | Red tint - blocking error or failure |
 | `BannerType::Neutral` | Grey tint - ongoing process or neutral state |
-| `BannerType::Promo` | Primary gradient - branded/promotional message |
+| `BannerType::Promo` | Solid primary blue - branded/promotional message |
 
 ---
 

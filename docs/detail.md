@@ -100,7 +100,7 @@ Additional HTML attributes are forwarded to the outer `<div>`.
 
 ### Default
 
-Standard card with white background, border, and shadow.
+Standard card with white background and border.
 
 ```blade
 <x-pajak::detail>

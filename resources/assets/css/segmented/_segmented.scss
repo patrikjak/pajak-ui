@@ -4,7 +4,7 @@
     display: inline-flex;
     padding: 3px;
     background: var(--color-neutral-50);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     position: relative;
 
     // ── Option ────────────────────────────────────────────────────────────────
@@ -15,10 +15,10 @@
         font-family: var(--font-body);
         cursor: pointer;
         font-size: var(--fs-sm);
-        font-weight: var(--fw-semibold);
+        font-weight: var(--fw-medium);
         color: var(--fg-secondary);
         padding: 7px 16px;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -32,8 +32,13 @@
 
         &[aria-selected="true"] {
             background: var(--bg-surface);
-            color: var(--color-primary-700);
-            box-shadow: 0 1px 2px rgba(var(--color-primary-500-rgb), 0.10), 0 1px 1px rgba(0, 0, 0, 0.04);
+            color: var(--fg-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--border-focus);
+            outline-offset: 1px;
         }
 
         &:disabled {
@@ -58,12 +63,12 @@
 
     &--sm {
         padding: 2px;
-        border-radius: 7px;
+        border-radius: var(--radius-sm);
 
         .pajak-seg__opt {
-            font-size: 12px;
+            font-size: var(--fs-xs);
             padding: 5px 12px;
-            border-radius: 5px;
+            border-radius: var(--radius-sm);
 
             &--icon-only { padding: 5px 8px; }
         }
@@ -71,12 +76,12 @@
 
     &--lg {
         padding: 4px;
-        border-radius: 10px;
+        border-radius: var(--radius-md);
 
         .pajak-seg__opt {
-            font-size: 14px;
+            font-size: var(--fs-sm);
             padding: 10px 22px;
-            border-radius: 7px;
+            border-radius: var(--radius-sm);
 
             &--icon-only { padding: 10px 12px; }
         }
@@ -99,12 +104,10 @@
     // ── Variant: Brand ────────────────────────────────────────────────────────
 
     &--brand {
-        background: var(--color-primary-50);
-
         .pajak-seg__opt[aria-selected="true"] {
-            background: var(--color-primary-500);
+            background: var(--bg-primary);
             color: var(--fg-on-primary);
-            box-shadow: 0 1px 2px rgba(var(--color-primary-500-rgb), 0.30);
+            box-shadow: none;
         }
     }
 
@@ -112,12 +115,12 @@
 
     &--bordered {
         background: var(--bg-surface);
-        border: 1.5px solid var(--border-default);
+        border: 1px solid var(--border-default);
         padding: 2px;
 
         .pajak-seg__opt[aria-selected="true"] {
-            background: var(--color-primary-50);
-            color: var(--color-primary-700);
+            background: var(--color-neutral-50);
+            color: var(--fg-primary);
             box-shadow: none;
         }
     }
@@ -132,4 +135,9 @@
             flex: 1;
         }
     }
+}
+
+// The surface is darker than the track in dark mode, so the selected option is lifted instead
+[data-theme="dark"] .pajak-seg:not(.pajak-seg--brand):not(.pajak-seg--bordered) .pajak-seg__opt[aria-selected="true"] {
+    background: var(--color-neutral-200);
 }

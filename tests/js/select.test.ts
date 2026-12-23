@@ -86,3 +86,81 @@ describe('PajakSelect filtering', () => {
         expect(offered()).toEqual(['tomato', 'carrot', 'cheese']);
     });
 });
+
+describe('PajakSelect accessibility', () => {
+    function key(el: HTMLElement, name: string): void {
+        el.dispatchEvent(new KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true }));
+    }
+
+    function labelled(multiple: boolean): HTMLElement {
+        const wrap = makeSelect(multiple);
+        wrap.removeAttribute('data-searchable');
+        wrap.querySelector('.pajak-select__search')?.remove();
+        wrap.querySelector('select')!.id = 'veg';
+        const label = document.createElement('label');
+        label.htmlFor = 'veg';
+        label.textContent = 'Vegetable';
+        document.body.prepend(label);
+
+        return wrap;
+    }
+
+    it.each([[false, '.pajak-select__trigger'], [true, '.pajak-select__chip-input']])(
+        'names the visible control and leaves one tab stop (multiple: %s)',
+        (multiple, selector) => {
+            const wrap = labelled(multiple);
+            PajakSelect.init(wrap);
+            const control = wrap.querySelector<HTMLElement>(selector)!;
+            const native = wrap.querySelector('select')!;
+
+            expect(control.getAttribute('role')).toBe('combobox');
+            expect(document.getElementById(control.getAttribute('aria-labelledby')!)?.textContent).toBe('Vegetable');
+            expect(native.tabIndex).toBe(-1);
+
+            native.focus();
+            expect(document.activeElement).toBe(control);
+        },
+    );
+
+    it('mirrors the description and error state of the native select', async () => {
+        const wrap = labelled(false);
+        const native = wrap.querySelector('select')!;
+        native.setAttribute('aria-describedby', 'veg-hint');
+        PajakSelect.init(wrap);
+        const trigger = wrap.querySelector<HTMLElement>('.pajak-select__trigger')!;
+
+        expect(trigger.getAttribute('aria-describedby')).toBe('veg-hint');
+
+        native.setAttribute('aria-invalid', 'true');
+        await Promise.resolve();
+        expect(trigger.getAttribute('aria-invalid')).toBe('true');
+
+        native.removeAttribute('aria-invalid');
+        await Promise.resolve();
+        expect(trigger.hasAttribute('aria-invalid')).toBe(false);
+    });
+
+    it('opens on ArrowDown with the selected option focused', () => {
+        const wrap = labelled(false);
+        wrap.querySelector('select')!.value = 'carrot';
+        PajakSelect.init(wrap);
+
+        key(wrap.querySelector<HTMLElement>('.pajak-select__trigger')!, 'ArrowDown');
+
+        expect(wrap.classList.contains('is-open')).toBe(true);
+        expect((document.activeElement as HTMLElement).dataset.value).toBe('carrot');
+    });
+
+    it('gives the native select back on destroy', () => {
+        const wrap = labelled(false);
+        const instance = PajakSelect.init(wrap);
+        const native = wrap.querySelector('select')!;
+
+        instance.destroy();
+        native.focus();
+
+        expect(native.hasAttribute('tabindex')).toBe(false);
+        expect(native.hasAttribute('aria-hidden')).toBe(false);
+        expect(document.activeElement).toBe(native);
+    });
+});

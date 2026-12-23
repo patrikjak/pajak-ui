@@ -45,13 +45,7 @@
             <thead class="pajak-table__head">
                 <tr class="pajak-table__row">
                     
-                                                                        <?php (assert($column instanceof TableColumn))
-@php
-    /** @var ?TableSortState $currentSort */
-    /** @var bool $isActiveSort */
-?>
-
-<th class="pajak-table__th" data-column-key="name" data-pajak-table-column>
+                                                                        <th class="pajak-table__th" data-column-key="name" data-pajak-table-column>
             Name
     </th>
                                             
@@ -89,7 +83,7 @@
                 <div class="pajak-table-filter-editor__inner">
     <p class="pajak-table-filter-editor__label">Name</p>
     <div class="pajak-select-wrap pajak-select-wrap--default" data-pajak-select data-pajak-filter-operator-select>
-        <select class="pajak-select__native" data-pajak-filter-operator>
+        <select class="pajak-select__native" data-pajak-filter-operator aria-label="Name">
                             <option value="contains">Contains</option>
                             <option value="not_contains">Does not contain</option>
                             <option value="equals">Equals</option>
@@ -102,7 +96,7 @@
 </svg>        </div>
         <div class="pajak-select__dropdown" role="listbox" hidden></div>
     </div>
-    <input type="text" class="pajak-input pajak-input--sm" data-pajak-filter-value placeholder="Name">
+    <input type="text" class="pajak-input pajak-input--sm" data-pajak-filter-value placeholder="Name" aria-label="Name">
     <button type="button" class="pajak-table-filter-editor__apply" data-pajak-filter-apply>
         Apply
     </button>

@@ -30,21 +30,21 @@ $bp-tablet: 1024px;
 
     // Neutral Scale
     --color-neutral-0:   #FFFFFF;
-    --color-neutral-25:  #F7F9FF;
-    --color-neutral-50:  #EEF2FB;
-    --color-neutral-100: #E2E8F4;
-    --color-neutral-200: #C8D2E8;
-    --color-neutral-300: #A4B3D0;
-    --color-neutral-400: #7F93B5;
-    --color-neutral-500: #5D728F;
-    --color-neutral-600: #45566D;
-    --color-neutral-700: #313D52;
-    --color-neutral-800: #1F2A3E;
-    --color-neutral-900: #1A1F2E;
+    --color-neutral-25:  #FAFAFB;
+    --color-neutral-50:  #F3F4F6;
+    --color-neutral-100: #E4E6EA;
+    --color-neutral-200: #D0D3D9;
+    --color-neutral-300: #9EA3AD;
+    --color-neutral-400: #676D79;
+    --color-neutral-500: #565C67;
+    --color-neutral-600: #474C56;
+    --color-neutral-700: #343841;
+    --color-neutral-800: #23262D;
+    --color-neutral-900: #16181D;
 
     // RGB channels for rgba() usage
     --color-primary-500-rgb: 83, 134, 228;
-    --color-error-rgb:       229, 57, 53;
+    --color-error-rgb:       211, 48, 44;
     --color-success-rgb:     39, 174, 96;
     --bg-surface-rgb:        255, 255, 255;
 
@@ -54,11 +54,11 @@ $bp-tablet: 1024px;
     --color-success-dark:  #1A7A43;
 
     --color-warning-light: #FFF8E8;
-    --color-warning:       #F5A623;
-    --color-warning-dark:  #B87318;
+    --color-warning:       #C77C08;
+    --color-warning-dark:  #8A5410;
 
     --color-error-light:   #FDEEED;
-    --color-error:         #E53935;
+    --color-error:         #D3302C;
     --color-error-dark:    #A01C1A;
 
     --color-info-light:    #EBF0FB;
@@ -74,39 +74,55 @@ $bp-tablet: 1024px;
     --bg-surface:       var(--color-neutral-0);
     --bg-elevated:      var(--color-neutral-0);
     --bg-subtle:        var(--color-neutral-50);
-    --bg-primary:       var(--color-primary-500);
-    --bg-primary-hover: var(--color-primary-700);
+    --bg-primary:       var(--color-primary-700);
+    --bg-primary-hover: var(--color-primary-800);
     --bg-primary-tint:  var(--color-primary-50);
+    --bg-danger:        var(--color-error);
+    --bg-danger-hover:  var(--color-error-dark);
     --bg-input:         var(--bg-surface);
+
+    // Always-dark surfaces (dark navbar / sidebar variants), in both themes
+    --bg-ink:           #16181D;
+    --bg-ink-hover:     rgba(255, 255, 255, 0.08);
+    --border-ink:       rgba(255, 255, 255, 0.10);
+    --fg-on-ink:        #FFFFFF;
+    --fg-on-ink-muted:  #A9AEB8;
 
     --border-default: var(--color-neutral-100);
     --border-strong:  var(--color-neutral-200);
-    --border-focus:   var(--color-primary-500);
+    --border-control: #8A909C;   // form control outlines, 3:1 on the surface
+    --border-focus:   var(--color-primary-700);
 
     --fg-primary:    var(--color-neutral-900);
     --fg-secondary:  var(--color-neutral-600);
     --fg-tertiary:   var(--color-neutral-400);
     --fg-disabled:   var(--color-neutral-300);
     --fg-on-primary: #FFFFFF;
-    --fg-link:       var(--color-primary-500);
-    --fg-link-hover: var(--color-primary-700);
+    --fg-link:       var(--color-primary-700);
+    --fg-link-hover: var(--color-primary-800);
 
     // Backdrop
-    --backdrop-bg: rgba(31, 42, 62, 0.32);
+    --backdrop-bg: rgba(16, 18, 22, 0.4);
 
     // Shadow / Elevation
-    --shadow-xs: 0 1px 2px rgba(19, 51, 110, 0.04);
-    --shadow-sm: 0 1px 3px rgba(83, 134, 228, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
-    --shadow-md: 0 4px 12px rgba(83, 134, 228, 0.12), 0 2px 4px rgba(0, 0, 0, 0.06);
-    --shadow-lg: 0 12px 32px rgba(83, 134, 228, 0.16), 0 4px 8px rgba(0, 0, 0, 0.08);
-    --shadow-xl: 0 24px 48px rgba(83, 134, 228, 0.20), 0 8px 16px rgba(0, 0, 0, 0.10);
+    --shadow-xs: 0 1px 2px rgba(16, 18, 22, 0.06);
+    --shadow-sm: 0 1px 3px rgba(16, 18, 22, 0.08);
+    --shadow-md: 0 4px 12px rgba(16, 18, 22, 0.08);
+    --shadow-lg: 0 8px 24px rgba(16, 18, 22, 0.10), 0 2px 6px rgba(16, 18, 22, 0.05);
+    --shadow-xl: 0 16px 40px rgba(16, 18, 22, 0.14), 0 2px 8px rgba(16, 18, 22, 0.06);
+
+    // Focus rings - controls get a detached solid ring, text fields a second pixel around their coloured border
+    --shadow-focus:       0 0 0 2px var(--bg-surface), 0 0 0 4px var(--border-focus);
+    --shadow-focus-error: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--color-error);
+    --shadow-field:       0 0 0 1px var(--border-focus);
+    --shadow-field-error: 0 0 0 1px var(--color-error);
 
     // Border Radius
     --radius-xs:   4px;
     --radius-sm:   6px;
-    --radius-md:   10px;
-    --radius-lg:   16px;
-    --radius-xl:   24px;
+    --radius-md:   8px;
+    --radius-lg:   12px;
+    --radius-xl:   16px;
     --radius-full: 9999px;
 
     // Spacing (4px base unit)
@@ -137,8 +153,8 @@ $bp-tablet: 1024px;
     --fw-extrabold: 800;
 
     // Font Sizes
-    --fs-xs:   11px;
-    --fs-sm:   13px;
+    --fs-xs:   12px;
+    --fs-sm:   14px;
     --fs-base: 15px;
     --fs-md:   17px;
     --fs-lg:   20px;
@@ -162,6 +178,7 @@ $bp-tablet: 1024px;
 
     // Motion
     --ease-out:          cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --duration-fast:     120ms;
     --duration-micro:    150ms;
     --duration-base:     250ms;
     --duration-entrance: 350ms;
@@ -172,19 +189,22 @@ $bp-tablet: 1024px;
 // All component styles use the semantic aliases above, so only those aliases
 // (plus the raw palette tokens components reference directly) need overriding.
 [data-theme="dark"] {
-    // Dark surface scale - blue-tinted neutrals
-    --color-neutral-0:   #151B2C;   // surface  (was white)
-    --color-neutral-25:  #11162B;   // subtle bg (was near-white)
-    --color-neutral-50:  #1F2740;   // elevated  (was lightest grey)
-    --color-neutral-100: rgba(255, 255, 255, 0.08);   // border-default
-    --color-neutral-200: rgba(255, 255, 255, 0.14);   // border-strong
-    --color-neutral-300: #5D728F;   // placeholder / muted fg
-    --color-neutral-400: #7F93B5;   // tertiary fg
-    --color-neutral-500: #A4B3D0;   // secondary fg
-    --color-neutral-600: #A4B3D0;   // secondary fg (alias)
-    --color-neutral-700: #C8D2E8;   // label fg
-    --color-neutral-800: #EEF2FB;   // primary fg
-    --color-neutral-900: #EEF2FB;   // primary fg (darkest)
+    // Dark surface scale
+    --color-neutral-0:   #17181B;
+    --color-neutral-25:  #1B1C20;
+    --color-neutral-50:  #25272C;
+    --color-neutral-100: rgba(255, 255, 255, 0.10);
+    --color-neutral-200: rgba(255, 255, 255, 0.18);
+    --color-neutral-300: #6E737D;
+    --color-neutral-400: #9A9FAA;
+    --color-neutral-500: #A9AEB8;
+    --color-neutral-600: #B9BDC6;
+    --color-neutral-700: #D3D6DC;
+    --color-neutral-800: #ECEDF0;
+    --color-neutral-900: #F4F5F7;
+
+    // Accent text / icon shade, lifted for dark surfaces
+    --color-accent-600: #D9B56A;
 
     // Semantic colors - brightened for AA contrast on dark surfaces
     --color-success-light: rgba(61, 214, 140, 0.14);
@@ -210,29 +230,33 @@ $bp-tablet: 1024px;
     // RGB channels updated for dark semantic colors
     --color-error-rgb:   255, 107, 104;
     --color-success-rgb: 61, 214, 140;
-    --bg-surface-rgb:    21, 27, 44;
+    --bg-surface-rgb:    23, 24, 27;
 
     // Semantic UI aliases - page sits one step darker than surface
-    --bg-page:          #0B0F1A;
-    --bg-surface:       #151B2C;
-    --bg-elevated:      #1F2740;
-    --bg-subtle:        rgba(255, 255, 255, 0.04);
-    --bg-primary:       #5386E4;
-    --bg-primary-hover: #6B93DF;
+    --bg-page:          #0F1012;
+    --bg-surface:       #17181B;
+    --bg-elevated:      #1F2024;
+    --bg-subtle:        rgba(255, 255, 255, 0.05);
+    --bg-primary:       #3F6FCA;
+    --bg-primary-hover: #3366CC;
     --bg-primary-tint:  rgba(83, 134, 228, 0.14);
-    --bg-input:         #0B0F1A;   // inputs sit on --bg-page in dark mode
+    --bg-input:         #0F1012;
+    --bg-danger:        #C93A37;
+    --bg-danger-hover:  #AF2F2C;
+    --bg-ink:           #1F2024;
 
-    --border-default: rgba(255, 255, 255, 0.08);
-    --border-strong:  rgba(255, 255, 255, 0.14);
+    --border-default: rgba(255, 255, 255, 0.10);
+    --border-strong:  rgba(255, 255, 255, 0.18);
+    --border-control: #737985;
     --border-focus:   #84A5E7;
 
-    --fg-primary:    #EEF2FB;
-    --fg-secondary:  #A4B3D0;
-    --fg-tertiary:   #7F93B5;
-    --fg-disabled:   #45566D;
+    --fg-primary:    #F4F5F7;
+    --fg-secondary:  #B9BDC6;
+    --fg-tertiary:   #9A9FAA;
+    --fg-disabled:   #6E737D;
     --fg-on-primary: #FFFFFF;
     --fg-link:       #84A5E7;
-    --fg-link-hover: #6B93DF;
+    --fg-link-hover: #A8C0F0;
 
     // Shadows - heavier on dark to create visible elevation
     --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
@@ -240,6 +264,11 @@ $bp-tablet: 1024px;
     --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
     --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5), 0 4px 8px rgba(0, 0, 0, 0.35);
     --shadow-xl: 0 24px 48px rgba(0, 0, 0, 0.5), 0 8px 16px rgba(0, 0, 0, 0.35);
+
+    --shadow-focus:       0 0 0 2px var(--bg-surface), 0 0 0 4px var(--border-focus);
+    --shadow-focus-error: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--color-error);
+    --shadow-field:       0 0 0 1px var(--border-focus);
+    --shadow-field-error: 0 0 0 1px var(--color-error);
 
     // Primary color overrides for dark palette (kept at same hue, same scale)
     --color-primary-50:  rgba(83, 134, 228, 0.14);

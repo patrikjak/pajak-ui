@@ -3,9 +3,11 @@
     
     <div class="pajak-input-wrap pajak-input-wrap--md">
         
-        <input class="pajak-input pajak-input--md pajak-input--error" type="tel" name="phone" id="phone" autocomplete="tel">
-    </div>
+        
+        <input class="pajak-input pajak-input--md pajak-input--error" type="tel" name="phone" id="phone" autocomplete="tel" aria-describedby="phone-error" aria-invalid="true">
 
-            <span class="pajak-field__message pajak-field__message--error">Invalid phone number</span>
+            </div>
+
+            <span id="phone-error" class="pajak-field__message pajak-field__message--error">Invalid phone number</span>
     </div>
 </body></html>

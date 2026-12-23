@@ -14,6 +14,29 @@
     border-width: 0;
 }
 
+// ── Shared ────────────────────────────────────────────────────────────────────
+
+$table-gutter: 20px;
+
+@mixin focus-ring {
+    &:focus-visible {
+        outline: 2px solid var(--border-focus);
+        outline-offset: 2px;
+    }
+}
+
+// Native buttons fall back to the browser font unless told to inherit it.
+.pajak-table-wrapper,
+.pajak-table-actions__overflow-menu,
+.pajak-table-filter-picker,
+.pajak-table-filter-editor,
+.pajak-table-columns-menu {
+    button,
+    input {
+        font-family: inherit;
+    }
+}
+
 // ── Wrapper ───────────────────────────────────────────────────────────────────
 
 .pajak-table-wrapper {
@@ -31,11 +54,11 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 16px 20px 14px;
+    padding: 20px $table-gutter 0;
 
     &__title {
         font-size: var(--fs-md);
-        font-weight: var(--fw-bold);
+        font-weight: var(--fw-semibold);
         color: var(--fg-primary);
         margin: 0;
     }
@@ -47,8 +70,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 14px 16px;
-    border-bottom: 1px solid var(--border-default);
+    padding: 16px $table-gutter;
 
     &__right {
         display: flex;
@@ -61,11 +83,12 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 6px 12px;
-        border-radius: var(--radius-sm);
+        height: 36px;
+        padding: 0 12px;
+        border-radius: 8px;
         border: 1px solid var(--border-default);
         background: var(--bg-surface);
-        color: var(--fg-secondary);
+        color: var(--fg-primary);
         font-size: 13px;
         font-weight: var(--fw-medium);
         cursor: pointer;
@@ -73,9 +96,9 @@
 
         &:hover {
             background: var(--bg-subtle);
-            color: var(--fg-primary);
-            border-color: var(--border-strong);
         }
+
+        @include focus-ring;
 
         &[hidden] {
             display: none;
@@ -94,28 +117,39 @@
 
     &__icon {
         position: absolute;
-        left: 10px;
+        left: 12px;
         color: var(--fg-tertiary);
         pointer-events: none;
     }
 
     &__input {
-        width: 220px;
-        padding: 6px 28px 6px 34px;
-        border-radius: var(--radius-sm);
-        border: 1px solid var(--border-default);
-        background: var(--bg-surface);
+        width: 260px;
+        height: 36px;
+        padding: 0 32px 0 36px;
+        border-radius: 8px;
+        border: 1px solid var(--border-control);
+        background: var(--bg-input);
         color: var(--fg-primary);
         font-size: 13px;
         outline: none;
-        transition: border-color var(--duration-micro);
+        transition: border-color var(--duration-micro), box-shadow var(--duration-micro);
 
         &::placeholder {
             color: var(--fg-tertiary);
         }
 
+        &:hover {
+            border-color: var(--fg-tertiary);
+        }
+
+        // iOS zooms the page when a focused field has text under 16px
+        @media (max-width: 767px) {
+            font-size: 16px;
+        }
+
         &:focus {
             border-color: var(--border-focus);
+            box-shadow: var(--shadow-field);
         }
     }
 
@@ -149,8 +183,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 16px;
-    border-bottom: 1px solid var(--border-default);
+    padding: 0 $table-gutter 16px;
     flex-wrap: wrap;
 
     &[hidden] {
@@ -165,7 +198,7 @@
     }
 
     &__clear {
-        font-size: 12px;
+        font-size: 13px;
         color: var(--fg-secondary);
         background: none;
         border: none;
@@ -185,18 +218,17 @@
     align-items: center;
     height: 28px;
     padding: 0 4px 0 10px;
-    border-radius: 99px;
-    background: var(--bg-primary-tint);
-    border: 1px solid var(--color-primary-200);
-    color: var(--color-primary-700);
-    font-size: 12px;
-    font-weight: var(--fw-medium);
+    border-radius: 8px;
+    background: var(--bg-subtle);
+    color: var(--fg-secondary);
+    font-size: 13px;
 
     &__text {
         margin-right: 2px;
 
         strong {
-            font-weight: 700;
+            font-weight: var(--fw-medium);
+            color: var(--fg-primary);
             margin-right: 3px;
         }
     }
@@ -210,15 +242,17 @@
         cursor: pointer;
         padding: 4px;
         color: inherit;
-        border-radius: 99px;
+        border-radius: var(--radius-sm);
 
         &:hover {
-            background: color-mix(in srgb, var(--color-primary-500) 12%, transparent);
+            background: var(--border-default);
         }
+
+        @include focus-ring;
     }
 
     &__edit {
-        opacity: 0.6;
+        opacity: 0.7;
 
         &:hover {
             opacity: 1;
@@ -226,7 +260,7 @@
     }
 
     &__remove {
-        opacity: 0.55;
+        opacity: 0.7;
         margin-left: 1px;
 
         &:hover {
@@ -242,9 +276,9 @@
     min-width: 180px;
     background: var(--bg-surface);
     border: 1px solid var(--border-default);
-    border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-lg);
-    padding: 8px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    padding: 4px;
     z-index: 200;
 
     &[hidden] {
@@ -254,7 +288,7 @@
     &__item {
         display: flex;
         align-items: center;
-        padding: 7px 8px;
+        padding: 8px 10px;
         border-radius: 6px;
         font-size: 13px;
         color: var(--fg-primary);
@@ -274,8 +308,8 @@
     position: fixed;
     background: var(--bg-surface);
     border: 1px solid var(--border-default);
-    border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
     z-index: 200;
 
     &[hidden] {
@@ -320,8 +354,8 @@
     }
 
     &__apply {
-        padding: 7px 14px;
-        border-radius: var(--radius-sm);
+        padding: 9px 14px;
+        border-radius: 8px;
         border: none;
         background: var(--bg-primary);
         color: var(--fg-on-primary);
@@ -342,9 +376,8 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 10px 16px;
+    padding: 10px $table-gutter;
     background: var(--bg-primary-tint);
-    border-bottom: 1px solid var(--color-primary-100);
 
     &[hidden] {
         display: none;
@@ -359,21 +392,20 @@
 
     &__count {
         font-size: 13px;
-        font-weight: var(--fw-semibold);
-        color: var(--color-primary-700);
+        font-weight: var(--fw-medium);
+        color: var(--fg-primary);
     }
 
     &__clear {
-        font-size: 12px;
-        color: var(--color-primary-600);
+        font-size: 13px;
+        color: var(--fg-link);
         background: none;
         border: none;
         cursor: pointer;
         padding: 0;
-        text-decoration: underline;
 
         &:hover {
-            color: var(--color-primary-800);
+            text-decoration: underline;
         }
     }
 
@@ -388,10 +420,10 @@
         align-items: center;
         gap: 6px;
         padding: 6px 12px;
-        border-radius: var(--radius-sm);
+        border-radius: 8px;
         border: 1px solid var(--border-default);
         background: var(--bg-surface);
-        color: var(--fg-secondary);
+        color: var(--fg-primary);
         font-size: 13px;
         font-weight: var(--fw-medium);
         cursor: pointer;
@@ -399,12 +431,12 @@
 
         &:hover {
             background: var(--bg-subtle);
-            color: var(--fg-primary);
         }
 
+        @include focus-ring;
+
         &--danger {
-            color: var(--color-error);
-            border-color: var(--color-error-light);
+            color: var(--color-error-dark);
 
             &:hover {
                 background: var(--color-error-light);
@@ -458,26 +490,41 @@
 .pajak-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 13px;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
 
     // ── Head ──────────────────────────────────────────────────────────────────
 
     &__head {
-        background: var(--bg-subtle);
         border-bottom: 1px solid var(--border-default);
     }
 
+    // First and last cells line up with the heading and toolbar
+    &__th:first-child,
+    &__td:first-child:not(&__td--empty) {
+        padding-left: $table-gutter;
+    }
+
+    &__th:last-child,
+    &__td:last-child:not(&__td--empty) {
+        padding-right: $table-gutter;
+    }
+
     &__th {
-        padding: 10px 16px;
+        padding: 10px 12px;
         text-align: left;
-        font-size: 12px;
-        font-weight: var(--fw-semibold);
+        font-size: 13px;
+        font-weight: var(--fw-medium);
         color: var(--fg-secondary);
         white-space: nowrap;
 
         &--check {
-            width: 40px;
-            padding: 10px 8px 10px 16px;
+            width: 44px;
+            padding-right: 8px;
+        }
+
+        &--amount {
+            text-align: right;
         }
 
         &--actions {
@@ -494,9 +541,11 @@
         -webkit-appearance: none;
         width: 16px;
         height: 16px;
+        margin: 0;
+        vertical-align: middle;
         flex-shrink: 0;
         border-radius: var(--radius-xs);
-        border: 1.5px solid var(--color-neutral-200);
+        border: 1px solid var(--border-control);
         background: var(--bg-input, var(--bg-surface));
         cursor: pointer;
         display: inline-flex;
@@ -508,17 +557,17 @@
             box-shadow var(--duration-micro);
 
         &:hover {
-            border-color: var(--color-primary-500);
+            border-color: var(--bg-primary);
         }
 
         &:focus-visible {
             outline: none;
-            box-shadow: 0 0 0 3px rgba(var(--color-primary-500-rgb), 0.18);
+            box-shadow: var(--shadow-focus);
         }
 
         &:checked {
-            background: var(--color-primary-500);
-            border-color: var(--color-primary-500);
+            background: var(--bg-primary);
+            border-color: var(--bg-primary);
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8' fill='none'%3E%3Cpath d='M1 4l3 3 5-6' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
             background-position: center;
@@ -526,8 +575,8 @@
         }
 
         &:indeterminate {
-            background: var(--color-primary-500);
-            border-color: var(--color-primary-500);
+            background: var(--bg-primary);
+            border-color: var(--bg-primary);
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 2'%3E%3Cpath d='M1 1h8' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
             background-position: center;
@@ -545,13 +594,16 @@
         border: none;
         padding: 0;
         cursor: pointer;
-        font-size: 12px;
-        font-weight: var(--fw-semibold);
-        color: var(--fg-secondary);
+        font-size: inherit;
+        font-weight: inherit;
+        color: inherit;
+        border-radius: var(--radius-xs);
 
         &:hover {
             color: var(--fg-primary);
         }
+
+        @include focus-ring;
     }
 
     &__sort-icons {
@@ -564,7 +616,7 @@
         transition: color var(--duration-micro);
 
         &.is-active {
-            color: var(--color-primary-500);
+            color: var(--fg-primary);
         }
     }
 
@@ -578,60 +630,51 @@
         tr:not(:last-child) {
             border-bottom: 1px solid var(--border-default);
         }
+
+        .pajak-table__row:hover:not(.pajak-table__row--empty, .pajak-table__row--skeleton) {
+            background: var(--color-neutral-25);
+        }
+
+        // Lighter than --bg-primary-tint so blue badges and avatars stay visible
+        .pajak-table__row:has(.pajak-table__row-check:checked) {
+            background: color-mix(in srgb, var(--color-primary-500) 5%, var(--bg-surface));
+        }
     }
 
     &__row {
         transition: background var(--duration-micro);
 
-        &:hover:not(&--empty) {
-            background: var(--bg-subtle);
-
-            .pajak-table-actions__btn--icon {
-                opacity: 1;
-            }
-        }
-
-        &--empty {
-            &:hover {
-                background: none;
-            }
+        &:hover:not(&--empty) .pajak-table-actions__btn--icon,
+        &:focus-within .pajak-table-actions__btn--icon {
+            opacity: 1;
         }
 
         &--skeleton {
             pointer-events: none;
-
-            &:hover {
-                background: none;
-            }
         }
     }
 
     &__td {
-        padding: 12px 16px;
+        padding: 14px 12px;
         color: var(--fg-primary);
         vertical-align: middle;
 
         &--check {
-            width: 40px;
-            padding: 12px 8px 12px 16px;
+            width: 44px;
+            padding-right: 8px;
         }
 
         &--actions {
             width: 1%;
             white-space: nowrap;
-            padding: 8px 12px;
+            padding-top: 8px;
+            padding-bottom: 8px;
         }
 
         &--amount {
             text-align: right;
-            font-variant-numeric: tabular-nums;
             width: 1%;
             white-space: nowrap;
-
-            .pajak-table__sort-btn {
-                width: 100%;
-                justify-content: flex-end;
-            }
         }
 
         &--empty {
@@ -643,31 +686,39 @@
 // ── Cell types ────────────────────────────────────────────────────────────────
 
 .pajak-table-status {
+    --pajak-table-status-color: var(--fg-tertiary);
+
     display: inline-flex;
     align-items: center;
-    padding: 3px 10px;
-    border-radius: 99px;
-    font-size: 12px;
-    font-weight: var(--fw-medium);
-    background: var(--bg-subtle);
-    color: var(--fg-secondary);
+    gap: 8px;
+    color: var(--fg-primary);
+    white-space: nowrap;
+    vertical-align: middle;
 
-    &--green  { background: var(--color-success-light); color: var(--color-success-dark); }
-    &--red    { background: var(--color-error-light);   color: var(--color-error-dark);   }
-    &--yellow { background: var(--color-warning-light); color: var(--color-warning-dark); }
-    &--blue   { background: var(--color-info-light);    color: var(--color-info-dark);    }
-    &--gray   { background: var(--bg-subtle);           color: var(--fg-secondary);       }
+    &::before {
+        content: '';
+        flex-shrink: 0;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--pajak-table-status-color);
+    }
+
+    &--green  { --pajak-table-status-color: var(--color-success); }
+    &--red    { --pajak-table-status-color: var(--color-error); }
+    &--yellow { --pajak-table-status-color: var(--color-warning); }
+    &--blue   { --pajak-table-status-color: var(--color-info); }
+    &--gray   { --pajak-table-status-color: var(--fg-tertiary); }
 }
 
 .pajak-table-badge {
     display: inline-flex;
     align-items: center;
     padding: 2px 8px;
-    border-radius: 5px;
-    font-size: 11px;
-    font-weight: var(--fw-semibold);
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: var(--fw-medium);
+    white-space: nowrap;
     background: var(--bg-subtle);
     color: var(--fg-secondary);
 
@@ -700,7 +751,7 @@
     }
 
     &__secondary {
-        font-size: 12px;
+        font-size: 13px;
         color: var(--fg-secondary);
     }
 }
@@ -731,7 +782,7 @@
     &__initials {
         font-size: 13px;
         font-weight: var(--fw-semibold);
-        color: var(--color-primary-600);
+        color: var(--fg-link);
     }
 
     &__body {
@@ -746,17 +797,16 @@
     }
 
     &__subtitle {
-        font-size: 12px;
+        font-size: 13px;
         color: var(--fg-secondary);
     }
 }
 
 .pajak-table-amount {
-    font-variant-numeric: tabular-nums;
     font-weight: var(--fw-medium);
 
     &--negative {
-        color: var(--color-error);
+        color: var(--color-error-dark);
     }
 }
 
@@ -765,17 +815,18 @@
 .pajak-table-actions {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 4px;
 
     &__btn {
         display: inline-flex;
         align-items: center;
-        padding: 5px 10px;
-        border-radius: 6px;
-        border: 1px solid var(--border-default);
-        background: var(--bg-surface);
+        padding: 6px 10px;
+        border-radius: 8px;
+        border: none;
+        background: none;
         color: var(--fg-secondary);
-        font-size: 12px;
+        font-size: 13px;
         font-weight: var(--fw-medium);
         cursor: pointer;
         text-decoration: none;
@@ -786,24 +837,24 @@
             color: var(--fg-primary);
         }
 
+        @include focus-ring;
+
         &--icon {
-            width: 28px;
-            height: 28px;
+            width: 32px;
+            height: 32px;
             padding: 0;
             justify-content: center;
-            border: none;
-            background: none;
             opacity: 0;
             transition: opacity var(--duration-micro), background var(--duration-micro), color var(--duration-micro);
 
-            &:hover {
-                background: var(--bg-subtle);
+            // No hover on touch screens, so never hide the action there
+            @media (hover: none) {
+                opacity: 1;
             }
         }
 
         &--danger {
-            color: var(--color-error);
-            border-color: var(--color-error-light);
+            color: var(--color-error-dark);
 
             &:hover {
                 background: var(--color-error-light);
@@ -815,11 +866,11 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 30px;
-        height: 30px;
-        border-radius: 6px;
-        border: 1px solid var(--border-default);
-        background: var(--bg-surface);
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        border: none;
+        background: none;
         color: var(--fg-secondary);
         cursor: pointer;
         transition: background var(--duration-micro), color var(--duration-micro);
@@ -828,6 +879,8 @@
             background: var(--bg-subtle);
             color: var(--fg-primary);
         }
+
+        @include focus-ring;
     }
 
     &__overflow-menu {
@@ -835,10 +888,10 @@
         min-width: 160px;
         background: var(--bg-surface);
         border: 1px solid var(--border-default);
-        border-radius: var(--radius-sm);
-        box-shadow: var(--shadow-lg);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-md);
         z-index: 50;
-        overflow: hidden;
+        padding: 4px;
 
         &[hidden] {
             display: none;
@@ -849,7 +902,8 @@
         display: flex;
         align-items: center;
         width: 100%;
-        padding: 9px 14px;
+        padding: 8px 10px;
+        border-radius: 6px;
         font-size: 13px;
         color: var(--fg-primary);
         background: none;
@@ -863,7 +917,7 @@
         }
 
         &--danger {
-            color: var(--color-error);
+            color: var(--color-error-dark);
 
             &:hover {
                 background: var(--color-error-light);
@@ -908,11 +962,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 16px;
+    gap: 12px;
+    padding: 12px $table-gutter;
     border-top: 1px solid var(--border-default);
 
     &__info {
-        font-size: 12px;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
         color: var(--fg-secondary);
     }
 
@@ -932,37 +988,40 @@
     }
 
     .pajak-select__trigger {
-        height: 28px;
+        height: 32px;
         padding: 0 var(--space-3);
-        font-size: 12px;
-        border-radius: var(--radius-sm);
+        font-size: 13px;
+        border-radius: 8px;
     }
 
     &__pager {
         display: inline-flex;
         align-items: center;
-        gap: 4px;
+        gap: 2px;
     }
 
     &__btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 4px;
-        padding: 5px 10px;
-        border-radius: var(--radius-sm);
-        border: 1px solid var(--border-default);
-        background: var(--bg-surface);
+        min-width: 32px;
+        height: 32px;
+        padding: 0 8px;
+        border-radius: 8px;
+        border: none;
+        background: none;
         color: var(--fg-secondary);
-        font-size: 12px;
-        font-weight: var(--fw-medium);
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
         cursor: pointer;
-        transition: background var(--duration-micro), color var(--duration-micro), border-color var(--duration-micro);
+        transition: background var(--duration-micro), color var(--duration-micro);
 
         &:hover:not(:disabled) {
             background: var(--bg-subtle);
             color: var(--fg-primary);
         }
+
+        @include focus-ring;
 
         &:disabled:not(.is-current) {
             opacity: 0.4;
@@ -970,30 +1029,14 @@
         }
 
         &--icon {
-            width: 28px;
-            height: 28px;
             padding: 0;
-            border-color: transparent;
-            background: transparent;
-
-            &:hover:not(:disabled) {
-                background: var(--bg-subtle);
-            }
-
-            &:disabled {
-                opacity: 0.35;
-                cursor: default;
-                pointer-events: none;
-            }
         }
 
         &--page.is-current {
-            background: var(--bg-primary);
-            border-color: var(--bg-primary);
-            color: var(--fg-on-primary);
+            background: var(--bg-subtle);
+            color: var(--fg-primary);
             font-weight: var(--fw-semibold);
             cursor: default;
-            box-shadow: 0 1px 4px rgba(var(--color-primary-500-rgb), 0.35);
         }
     }
 
@@ -1002,7 +1045,7 @@
         align-items: center;
         justify-content: center;
         width: 28px;
-        font-size: 12px;
+        font-size: 13px;
         color: var(--fg-tertiary);
         user-select: none;
     }
@@ -1011,8 +1054,8 @@
 // ── Confirm dialog ────────────────────────────────────────────────────────────
 
 .pajak-table-confirm {
-    border: 1px solid var(--border-default);
-    border-radius: 12px;
+    border: none;
+    border-radius: var(--radius-lg);
     padding: 0;
     background: var(--bg-surface);
     box-shadow: var(--shadow-xl);
@@ -1027,7 +1070,6 @@
 
     &::backdrop {
         background: var(--backdrop-bg);
-        backdrop-filter: blur(2px);
     }
 
     &__inner {
@@ -1045,7 +1087,8 @@
     }
 
     &__message {
-        font-size: 13px;
+        font-size: 14px;
+        line-height: 1.5;
         color: var(--fg-secondary);
         margin: 0;
     }
@@ -1059,7 +1102,7 @@
 
     &__cancel {
         padding: 8px 16px;
-        border-radius: var(--radius-sm);
+        border-radius: 8px;
         border: 1px solid var(--border-default);
         background: var(--bg-surface);
         color: var(--fg-secondary);
@@ -1075,7 +1118,7 @@
 
     &__submit {
         padding: 8px 16px;
-        border-radius: var(--radius-sm);
+        border-radius: 8px;
         border: none;
         background: var(--bg-primary);
         color: var(--fg-on-primary);
@@ -1089,10 +1132,10 @@
         }
 
         &--danger {
-            background: var(--color-error);
+            background: var(--bg-danger);
 
             &:hover {
-                background: var(--color-error-dark);
+                background: var(--bg-danger-hover);
             }
         }
     }
@@ -1105,9 +1148,9 @@
     min-width: 180px;
     background: var(--bg-surface);
     border: 1px solid var(--border-default);
-    border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-lg);
-    padding: 8px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    padding: 4px;
     z-index: 50;
 
     &[hidden] {
@@ -1118,7 +1161,7 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        padding: 7px 8px;
+        padding: 8px 10px;
         border-radius: 6px;
         font-size: 13px;
         color: var(--fg-primary);
@@ -1136,7 +1179,7 @@
         width: 16px;
         height: 16px;
         border-radius: var(--radius-xs);
-        border: 1.5px solid var(--color-neutral-200);
+        border: 1px solid var(--border-control);
         background: var(--bg-input, var(--bg-surface));
         cursor: pointer;
         transition:
@@ -1144,12 +1187,12 @@
             background var(--duration-micro);
 
         &:hover {
-            border-color: var(--color-primary-500);
+            border-color: var(--bg-primary);
         }
 
         &:checked {
-            background: var(--color-primary-500);
-            border-color: var(--color-primary-500);
+            background: var(--bg-primary);
+            border-color: var(--bg-primary);
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8' fill='none'%3E%3Cpath d='M1 4l3 3 5-6' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
             background-position: center;
@@ -1171,12 +1214,33 @@
     }
 
     .pajak-table-search {
+        width: 100%;
+
         &__input {
             width: 100%;
         }
 
         &__wrap {
             flex: 1;
+        }
+    }
+
+    .pajak-table-pagination {
+        flex-direction: column;
+        align-items: flex-start;
+
+        &__controls {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        &__btn {
+            min-width: 28px;
+            padding: 0 4px;
+        }
+
+        &__ellipsis {
+            width: 20px;
         }
     }
 }

@@ -116,4 +116,38 @@ final class DialogSnapshotTest extends TestCase
 
         $this->assertMatchesHtmlSnapshot($html);
     }
+
+    public function testTitleAndDescriptionAsAttributes(): void
+    {
+        $html = (string) $this->blade(
+            '<x-pajak::dialog id="test-dialog" title="Terms & privacy" description="Read before you continue." />',
+        );
+
+        $this->assertStringContainsString('<h3 class="pajak-dialog__title">Terms &amp; privacy</h3>', $html);
+        $this->assertStringContainsString(
+            '<p class="pajak-dialog__description">Read before you continue.</p>',
+            $html,
+        );
+        $this->assertDoesNotMatchRegularExpression('/<dialog[^>]*\s(title|description)=/', $html);
+        $this->assertMatchesHtmlSnapshot($html);
+    }
+
+    public function testTitleAndDescriptionAsSlots(): void
+    {
+        $html = (string) $this->blade(
+            <<<'BLADE'
+            <x-pajak::dialog id="test-dialog">
+                <x-slot:title>Terms <em>and</em> privacy</x-slot:title>
+                <x-slot:description>Read <strong>before</strong> you continue.</x-slot:description>
+            </x-pajak::dialog>
+            BLADE,
+        );
+
+        $this->assertStringContainsString('<h3 class="pajak-dialog__title">Terms <em>and</em> privacy</h3>', $html);
+        $this->assertStringContainsString(
+            '<p class="pajak-dialog__description">Read <strong>before</strong> you continue.</p>',
+            $html,
+        );
+        $this->assertMatchesHtmlSnapshot($html);
+    }
 }

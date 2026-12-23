@@ -18,9 +18,8 @@
     height: 38px;
     padding: 0 var(--space-3);
     background: var(--bg-input);
-    border: 1.5px solid var(--border-default);
+    border: 1px solid var(--border-control);
     border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-xs);
     font-family: var(--font-body);
     font-size: var(--fs-sm);
     color: var(--fg-primary);
@@ -28,12 +27,26 @@
     text-align: left;
     transition: border-color var(--duration-micro) var(--ease-out);
 
-    &:hover:not(:disabled) { border-color: var(--color-primary-200); }
+    &:hover:not(:disabled) { border-color: var(--fg-tertiary); }
 
-    .pajak-datepicker-wrap.is-open & { border-color: var(--border-focus); }
+    &:focus-visible,
+    .pajak-datepicker-wrap.is-open & {
+        outline: none;
+        border-color: var(--border-focus);
+        box-shadow: var(--shadow-field);
+    }
+
+    &[aria-invalid="true"] {
+        border-color: var(--color-error);
+
+        &:focus-visible { box-shadow: var(--shadow-field-error); }
+    }
+
+    .pajak-datepicker-wrap.is-open &[aria-invalid="true"] { box-shadow: var(--shadow-field-error); }
 
     .pajak-datepicker-wrap--disabled & {
         background: var(--color-neutral-50);
+        border-color: var(--border-strong);
         color: var(--fg-disabled);
         cursor: not-allowed;
     }
@@ -43,7 +56,7 @@
 
 .pajak-datepicker__ico {
     flex-shrink: 0;
-    color: var(--color-neutral-400);
+    color: var(--fg-tertiary);
 }
 
 .pajak-datepicker__display {
@@ -52,12 +65,13 @@
     overflow: hidden;
     text-overflow: ellipsis;
 
-    &.is-placeholder { color: var(--color-neutral-300); }
+    &.is-placeholder { color: var(--fg-tertiary); }
+    .pajak-datepicker-wrap--disabled & { color: var(--fg-disabled); }
 }
 
 .pajak-datepicker__chev {
     flex-shrink: 0;
-    color: var(--color-neutral-400);
+    color: var(--fg-tertiary);
     transition: transform var(--duration-micro) var(--ease-out);
 
     .pajak-datepicker-wrap.is-open & { transform: rotate(180deg); }
@@ -93,7 +107,7 @@
 }
 
 .pajak-datepicker__cal {
-    width: 280px;
+    width: 292px;
 }
 
 // ─── Header ──────────────────────────────────────────────────────────────────
@@ -106,8 +120,8 @@
 }
 
 .pajak-datepicker__title {
-    font-size: 13px;
-    font-weight: var(--fw-bold);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
     color: var(--fg-primary);
 }
 
@@ -117,7 +131,7 @@
     justify-content: center;
     width: 26px;
     height: 26px;
-    border-radius: 7px;
+    border-radius: var(--radius-sm);
     background: none;
     border: none;
     cursor: pointer;
@@ -138,10 +152,9 @@
 .pajak-datepicker__wd {
     font-size: var(--fs-xs);
     font-weight: var(--fw-semibold);
-    color: var(--color-neutral-300);
+    color: var(--fg-tertiary);
     text-align: center;
     padding: 4px 0;
-    text-transform: uppercase;
 }
 
 // ─── Day grid ─────────────────────────────────────────────────────────────────
@@ -157,7 +170,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 12px;
+    font-size: var(--fs-xs);
     font-weight: var(--fw-medium);
     color: var(--fg-primary);
     border-radius: var(--radius-sm);
@@ -172,39 +185,39 @@
 
     &.is-selected:hover,
     &.is-range-start:hover,
-    &.is-range-end:hover { background: var(--color-primary-600); }
+    &.is-range-end:hover { background: var(--bg-primary-hover); }
 
-    &.is-muted { color: var(--color-neutral-200); }
+    &.is-muted { color: var(--fg-disabled); }
 
     &.is-today {
-        color: var(--color-primary-500);
-        font-weight: var(--fw-bold);
-        box-shadow: inset 0 0 0 1.5px var(--color-primary-500);
+        color: var(--fg-link);
+        font-weight: var(--fw-semibold);
+        box-shadow: inset 0 0 0 1px var(--border-focus);
     }
 
     &.is-selected {
-        background: var(--color-primary-500);
-        color: var(--color-neutral-0);
-        font-weight: var(--fw-bold);
+        background: var(--bg-primary);
+        color: var(--fg-on-primary);
+        font-weight: var(--fw-semibold);
     }
 
     &.is-range-start {
-        background: var(--color-primary-500);
-        color: var(--color-neutral-0);
-        font-weight: var(--fw-bold);
+        background: var(--bg-primary);
+        color: var(--fg-on-primary);
+        font-weight: var(--fw-semibold);
         border-radius: var(--radius-sm) 0 0 var(--radius-sm);
     }
 
     &.is-range-end {
-        background: var(--color-primary-500);
-        color: var(--color-neutral-0);
-        font-weight: var(--fw-bold);
+        background: var(--bg-primary);
+        color: var(--fg-on-primary);
+        font-weight: var(--fw-semibold);
         border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     }
 
     &.is-in-range {
         background: var(--color-primary-50);
-        color: var(--color-primary-700);
+        color: var(--fg-link);
         border-radius: 0;
     }
 
@@ -213,7 +226,7 @@
     }
 
     &.is-disabled {
-        color: var(--color-neutral-200);
+        color: var(--fg-disabled);
         cursor: not-allowed;
         text-decoration: line-through;
 
@@ -236,7 +249,7 @@
 
 .pajak-datepicker__meta {
     font-size: var(--fs-xs);
-    color: var(--color-neutral-400);
+    color: var(--fg-tertiary);
     flex: 1;
     min-width: 0;
     white-space: nowrap;
@@ -250,11 +263,11 @@
     border: none;
     cursor: pointer;
     font-family: var(--font-body);
-    font-size: 12px;
+    font-size: var(--fs-xs);
     font-weight: var(--fw-semibold);
-    color: var(--color-primary-500);
+    color: var(--fg-link);
     padding: 4px 8px;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     transition: background var(--duration-micro) var(--ease-out);
 
     &:hover { background: var(--color-primary-50); }
@@ -274,7 +287,7 @@
     width: 54px;
     height: 28px;
     padding: 0 var(--space-2);
-    border: 1.5px solid var(--border-default);
+    border: 1px solid var(--border-default);
     border-radius: var(--radius-sm);
     font-family: var(--font-body);
     font-size: var(--fs-xs);
@@ -287,15 +300,15 @@
     &:focus {
         outline: none;
         border-color: var(--border-focus);
-        box-shadow: 0 0 0 3px rgba(var(--color-primary-500-rgb), 0.14);
+        box-shadow: var(--shadow-field);
     }
 
-    &::placeholder { color: var(--color-neutral-300); }
+    &::placeholder { color: var(--fg-tertiary); }
 }
 
 .pajak-datepicker__time-sep {
     font-size: var(--fs-xs);
-    color: var(--color-neutral-400);
+    color: var(--fg-tertiary);
 }
 
 // ─── Presets sidebar ─────────────────────────────────────────────────────────
@@ -321,7 +334,7 @@
     border: none;
     cursor: pointer;
     font-family: var(--font-body);
-    font-size: 12px;
+    font-size: var(--fs-xs);
     color: var(--fg-secondary);
     padding: 7px 10px;
     border-radius: var(--radius-sm);
@@ -331,8 +344,7 @@
 
     &.is-active {
         background: var(--bg-surface);
-        color: var(--color-primary-500);
+        color: var(--fg-link);
         font-weight: var(--fw-semibold);
-        box-shadow: var(--shadow-xs);
     }
 }

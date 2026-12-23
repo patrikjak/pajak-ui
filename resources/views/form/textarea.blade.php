@@ -1,7 +1,5 @@
 <div class="pajak-field">
-    @isset($label)
-        <label class="pajak-field__label" for="{{ $inputId() }}">{{ $labelText() }}</label>
-    @endisset
+    @include('pajak::form.partials.field-label', ['for' => $inputId(), 'text' => $labelText()])
 
     <textarea
         @class(['pajak-textarea', "pajak-textarea--{$resolvedState()->value}"])
@@ -10,10 +8,11 @@
         @isset($placeholder) placeholder="{{ $placeholder }}" @endisset
         rows="{{ $rows }}"
         @if($disabled) disabled @endif
-        {{ $attributes->except(['class', 'name', 'id', 'placeholder', 'rows', 'disabled']) }}
+        {{ $ariaAttributes() }}
+        {{ $attributes->except(['class', 'name', 'id', 'placeholder', 'rows', 'disabled', 'aria-describedby', 'aria-invalid']) }}
     >{{ $value }}</textarea>
 
     @if(filled($error))
-        <x-pajak-form::field-message>{{ $error }}</x-pajak-form::field-message>
+        <x-pajak-form::field-message :id="$errorId()">{{ $error }}</x-pajak-form::field-message>
     @endif
 </div>

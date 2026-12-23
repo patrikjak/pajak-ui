@@ -4,7 +4,7 @@
     justify-content: center;
     gap: var(--space-2);
     font-family: var(--font-body);
-    font-weight: var(--fw-semibold);
+    font-weight: var(--fw-medium);
     border: none;
     border-radius: var(--radius-sm);
     cursor: pointer;
@@ -18,9 +18,14 @@
     color: inherit;
 
     // ── Sizes ──────────────────────────────────────────────────────────────────
-    &--sm { height: 32px; padding: 0 14px; font-size: var(--fs-xs); }
-    &--md { height: 38px; padding: 0 20px; font-size: var(--fs-sm); }
-    &--lg { height: 46px; padding: 0 26px; font-size: var(--fs-base); }
+    &--sm { height: 32px; padding: 0 12px; font-size: 13px; }
+    &--md { height: 38px; padding: 0 16px; font-size: var(--fs-sm); }
+    &--lg { height: 46px; padding: 0 22px; font-size: var(--fs-base); }
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: var(--shadow-focus);
+    }
 
     // ── Variants ───────────────────────────────────────────────────────────────
     &--primary {
@@ -28,69 +33,42 @@
         color: var(--fg-on-primary);
 
         &:hover:not(:disabled):not(.is-loading) { background: var(--bg-primary-hover); color: var(--fg-on-primary); }
-
-        &:focus-visible {
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(var(--color-primary-500-rgb), 0.35);
-        }
     }
 
     &--secondary {
-        background: var(--color-primary-50);
-        color: var(--color-primary-500);
+        background: var(--color-neutral-100);
+        color: var(--fg-primary);
 
-        &:hover:not(:disabled):not(.is-loading) { background: var(--color-primary-100); color: var(--color-primary-500); }
-
-        &:focus-visible {
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(var(--color-primary-500-rgb), 0.25);
-        }
+        &:hover:not(:disabled):not(.is-loading) { background: var(--color-neutral-200); color: var(--fg-primary); }
     }
 
     &--outline {
-        background: transparent;
-        color: var(--color-primary-500);
-        border: 1.5px solid var(--color-primary-500);
+        background: var(--bg-surface);
+        color: var(--fg-primary);
+        border: 1px solid var(--border-strong);
 
-        &:hover:not(:disabled):not(.is-loading) { background: var(--color-primary-50); color: var(--color-primary-500); }
-
-        &:focus-visible {
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(var(--color-primary-500-rgb), 0.25);
-        }
+        &:hover:not(:disabled):not(.is-loading) { background: var(--color-neutral-50); color: var(--fg-primary); }
     }
 
     &--ghost {
         background: transparent;
         color: var(--fg-secondary);
 
-        &:hover:not(:disabled):not(.is-loading) {
-            background: var(--color-neutral-50);
-            color: var(--fg-primary);
-        }
-
-        &:focus-visible {
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(var(--color-primary-500-rgb), 0.2);
-        }
+        &:hover:not(:disabled):not(.is-loading) { background: var(--color-neutral-50); color: var(--fg-primary); }
     }
 
     &--danger {
-        background: var(--color-error);
-        color: #fff;
+        background: var(--bg-danger);
+        color: var(--fg-on-primary);
 
-        &:hover:not(:disabled):not(.is-loading) { background: var(--color-error-dark); color: #fff; }
-
-        &:focus-visible {
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(var(--color-error-rgb), 0.35);
-        }
+        &:hover:not(:disabled):not(.is-loading) { background: var(--bg-danger-hover); color: var(--fg-on-primary); }
+        &:focus-visible { box-shadow: var(--shadow-focus-error); }
     }
 
     // ── Disabled ───────────────────────────────────────────────────────────────
     &:disabled,
     &.is-disabled {
-        background: var(--color-neutral-50);
+        background: var(--color-neutral-100);
         color: var(--fg-disabled);
         border-color: transparent;
         cursor: not-allowed;

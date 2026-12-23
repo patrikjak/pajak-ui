@@ -1,7 +1,5 @@
 <div class="pajak-field">
-    @isset($label)
-        <label class="pajak-field__label" for="{{ $inputId() }}">{{ $labelText() }}</label>
-    @endisset
+    @include('pajak::form.partials.field-label', ['for' => $inputId(), 'text' => $labelText()])
 
     <div
         @class([
@@ -22,7 +20,8 @@
             id="{{ $inputId() }}"
             @if($disabled) disabled @endif
             @if($multiple) multiple @endif
-            {{ $attributes->except(['class', 'name', 'id', 'disabled', 'multiple']) }}
+            {{ $ariaAttributes() }}
+            {{ $attributes->except(['class', 'name', 'id', 'disabled', 'multiple', 'aria-describedby', 'aria-invalid']) }}
         >
             @if(!$multiple)
                 <option value="" disabled @if($value === null) selected @endif>{{ $resolvedPlaceholder() }}</option>
@@ -104,6 +103,6 @@
     </div>
 
     @if(filled($error))
-        <x-pajak-form::field-message>{{ $error }}</x-pajak-form::field-message>
+        <x-pajak-form::field-message :id="$errorId()">{{ $error }}</x-pajak-form::field-message>
     @endif
 </div>

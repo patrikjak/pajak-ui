@@ -2,6 +2,8 @@
 
 Composable Blade sub-components for building styled transactional emails. All components are CSS-only (no JavaScript) and are intentionally free of dark-mode overrides - email clients handle media queries inconsistently, so colours are resolved to explicit light-mode values.
 
+Layouts use presentation tables with inline styles, so they hold up in clients that ignore flexbox or drop `<style>` blocks. The stylesheet only adds what cannot be inlined: slotted links and images, hover states and narrow-screen spacing. Put it in a `<style>` tag in the email's `<head>`.
+
 ## Assets
 
 ### Pre-built (no build step required)
@@ -34,13 +36,13 @@ php artisan vendor:publish --tag=pajak-ui-sources
 
 | Component | Tag | Purpose |
 |-----------|-----|---------|
-| `EmailWrap` | `<x-pajak::email-wrap>` | 600 px centred column - outermost wrapper |
-| `EmailHeader` | `<x-pajak::email-header>` | Blue top bar with logo slot and optional tag chip |
-| `EmailHero` | `<x-pajak::email-hero>` | Coloured hero band - eyebrow, title, subtitle |
-| `EmailBody` | `<x-pajak::email-body>` | White content area |
+| `EmailWrap` | `<x-pajak::email-wrap>` | White 600 px card - outermost wrapper, holds all side padding |
+| `EmailHeader` | `<x-pajak::email-header>` | Logo slot with an optional muted tag on the right |
+| `EmailHero` | `<x-pajak::email-hero>` | Eyebrow, title and subtitle |
+| `EmailBody` | `<x-pajak::email-body>` | Content area |
 | `EmailInfocard` | `<x-pajak::email-infocard>` | Key–value detail card |
 | `EmailInfocardRow` | `<x-pajak::email-infocard-row>` | Single row inside an infocard |
-| `EmailAlert` | `<x-pajak::email-alert>` | Contextual alert strip |
+| `EmailAlert` | `<x-pajak::email-alert>` | Tinted alert panel |
 | `EmailCta` | `<x-pajak::email-cta>` | CTA button link |
 | `EmailSteps` | `<x-pajak::email-steps>` | Numbered steps container |
 | `EmailStep` | `<x-pajak::email-step>` | Single numbered step |
@@ -61,7 +63,7 @@ php artisan vendor:publish --tag=pajak-ui-sources
         </x-slot:logo>
     </x-pajak::email-header>
 
-    <x-pajak::email-hero color="#3F6FCA">
+    <x-pajak::email-hero>
         <x-slot:eyebrow>Getting started</x-slot:eyebrow>
         <x-slot:title>Welcome - your account is ready.</x-slot:title>
         Here's what to do next to get up and running.
@@ -117,7 +119,7 @@ php artisan vendor:publish --tag=pajak-ui-sources
 
 ## EmailWrap
 
-Root wrapper - a 600 px centred column. Place all other email components inside it.
+Root wrapper - a white, rounded 600 px card. Place all other email components inside it; the side padding lives here, so every component lines up on the same left edge. Give the email's `<body>` a tinted background (e.g. `#EEF2FB`) to set the card off.
 
 ```blade
 <x-pajak::email-wrap>
@@ -131,13 +133,13 @@ Root wrapper - a 600 px centred column. Place all other email components inside 
 
 ## EmailHeader
 
-Top bar with the primary blue background. Accepts a `$logo` named slot and an optional `tag` prop for a small chip label.
+Logo row on the white card. Accepts a `$logo` named slot and an optional `tag` prop for a short muted label.
 
 ```blade
 {{-- Logo image --}}
 <x-pajak::email-header tag="Confirmation">
     <x-slot:logo>
-        <img src="{{ asset('images/logo-white.svg') }}" alt="ACME" height="32">
+        <img src="{{ asset('images/logo.svg') }}" alt="ACME" height="32">
     </x-slot:logo>
 </x-pajak::email-header>
 
@@ -151,24 +153,24 @@ Top bar with the primary blue background. Accepts a `$logo` named slot and an op
 {{-- No tag --}}
 <x-pajak::email-header>
     <x-slot:logo>
-        <img src="{{ asset('images/logo-white.svg') }}" alt="ACME" height="32">
+        <img src="{{ asset('images/logo.svg') }}" alt="ACME" height="32">
     </x-slot:logo>
 </x-pajak::email-header>
 ```
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `tag` | `?string` | `null` | Short chip label displayed on the right (e.g. `Welcome`, `Reminder`) |
+| `tag` | `?string` | `null` | Short muted label displayed on the right (e.g. `Welcome`, `Reminder`) |
 
 | Slot | Description |
 |------|-------------|
-| `$logo` | Logo image or SVG - rendered on a blue background, so use a white/light logo |
+| `$logo` | Logo image or SVG - rendered on a white background, so use a dark or coloured logo |
 
 ---
 
 ## EmailHero
 
-Coloured hero band below the header. Background colour is set via the `color` prop (any CSS colour value). Supports named slots for eyebrow label, title, and a default slot for the subtitle.
+Headline block below the header, set in dark text on the white card. The `color` prop colours the eyebrow. Supports named slots for eyebrow label, title, and a default slot for the subtitle.
 
 ```blade
 {{-- Primary blue (default) --}}
@@ -186,7 +188,7 @@ Coloured hero band below the header. Background colour is set via the `color` pr
 </x-pajak::email-hero>
 
 {{-- Warning amber --}}
-<x-pajak::email-hero color="#B87318">
+<x-pajak::email-hero color="#8A5410">
     <x-slot:eyebrow>26 days remaining</x-slot:eyebrow>
     <x-slot:title>Don't miss the deadline.</x-slot:title>
     Your draft is saved - just a few minutes to complete.
@@ -195,19 +197,19 @@ Coloured hero band below the header. Background colour is set via the `color` pr
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `color` | `string` | `'#5386E4'` | CSS colour value for the hero band background |
+| `color` | `string` | `'#3366CC'` | CSS colour value for the eyebrow text - pick one that is readable on white |
 
 | Slot | Description |
 |------|-------------|
-| `$eyebrow` | Small uppercase label above the title |
-| `$title` | Large headline - supports HTML (e.g. `<br>` for line breaks) |
+| `$eyebrow` | Short coloured label above the title |
+| `$title` | Large headline, rendered as `<h1>` - supports HTML (e.g. `<br>` for line breaks) |
 | `$slot` | Subtitle / body copy below the title |
 
 ---
 
 ## EmailBody
 
-White content area. All body content (salutation, paragraphs, infocards, alerts, CTAs) goes inside this component.
+Content area. All body content (salutation, paragraphs, infocards, alerts, CTAs) goes inside this component.
 
 ```blade
 <x-pajak::email-body>
@@ -251,14 +253,14 @@ A single row inside `EmailInfocard`.
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `label` | `string` | - | Left-side label (muted) |
-| `value` | `string` | - | Right-side value (bold) |
+| `value` | `string` | - | Right-side value |
 | `accent` | `?string` | `null` | Colour accent for the value: `blue` \| `green` |
 
 ---
 
 ## EmailAlert
 
-A contextual alert strip. The `type` prop drives the icon and colour scheme. Named slots for the title and message.
+A tinted alert panel. The `type` prop drives the colours. There is no icon, because Gmail strips inline SVG. Named slots for the title and message.
 
 ```blade
 {{-- Success --}}
@@ -293,7 +295,7 @@ A contextual alert strip. The `type` prop drives the icon and colour scheme. Nam
 
 ## EmailCta
 
-A centred call-to-action link button. Multiple `EmailCta` instances can be placed side-by-side by wrapping them in a flex container, or use the `secondary` prop for an outline variant alongside a primary.
+A left-aligned call-to-action link button. Multiple `EmailCta` instances can be placed side-by-side by wrapping them in a flex container, or use the `secondary` prop for an outline variant alongside a primary.
 
 ```blade
 {{-- Primary (default blue) --}}
@@ -312,7 +314,7 @@ A centred call-to-action link button. Multiple `EmailCta` instances can be place
 </x-pajak::email-cta>
 
 {{-- Side-by-side primary + secondary --}}
-<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:28px 0;">
+<div style="display:flex;gap:12px;flex-wrap:wrap;">
     <x-pajak::email-cta href="{{ route('download', $doc) }}">Download PDF</x-pajak::email-cta>
     <x-pajak::email-cta href="{{ route('account') }}" :secondary="true">View in account</x-pajak::email-cta>
 </div>
@@ -322,7 +324,7 @@ A centred call-to-action link button. Multiple `EmailCta` instances can be place
 |------|------|---------|-------------|
 | `href` | `string` | - | Link destination URL |
 | `secondary` | `bool` | `false` | Renders an outline/ghost variant instead of filled |
-| `color` | `?string` | `null` | CSS colour value to override the default primary blue background (ignored for secondary) |
+| `color` | `?string` | `null` | CSS colour value to override the default blue (`#3366CC`) background (ignored for secondary) |
 
 **Slot:** `$slot` - button label text.
 
@@ -353,7 +355,7 @@ A vertical numbered step list. Each `EmailStep` renders a numbered (or done-chec
 | `number` | `int` | - | Step number displayed in the bubble |
 | `title` | `string` | - | Step heading |
 | `description` | `?string` | `null` | Optional supporting text |
-| `done` | `bool` | `false` | Replaces the number with a check icon and changes the bubble to green |
+| `done` | `bool` | `false` | Replaces the number with a check mark and changes the bubble to green |
 
 ---
 
@@ -392,7 +394,7 @@ A small muted footnote paragraph - typically placed after a divider for legal, s
 
 ## EmailFooter
 
-The footer band at the bottom of the email. Accepts a `$logo` named slot, a `$links` named slot for navigation links, and a default slot for the legal/address copy.
+The left-aligned closing block at the bottom of the email. Accepts a `$logo` named slot, a `$links` named slot for navigation links, and a default slot for the legal/address copy.
 
 ```blade
 <x-pajak::email-footer>
@@ -415,6 +417,6 @@ The footer band at the bottom of the email. Accepts a `$logo` named slot, a `$li
 
 | Slot | Description |
 |------|-------------|
-| `$logo` | Logo displayed centred at the top of the footer |
+| `$logo` | Logo displayed at the top of the footer |
 | `$links` | Navigation links - each `<a>` is styled automatically |
 | `$slot` | Legal/address copy below the links |

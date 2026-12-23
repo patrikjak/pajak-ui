@@ -7,9 +7,12 @@ namespace Pajak\Ui\Form\View\Components;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 use Pajak\Ui\Common\Enums\State;
+use Pajak\Ui\Form\Concerns\DescribesField;
 
 final class File extends Component
 {
+    use DescribesField;
+
     public function __construct(
         public readonly string $name,
         public readonly ?string $label = null,
@@ -19,6 +22,8 @@ final class File extends Component
         public readonly ?string $error = null,
         public readonly ?string $accept = null,
         public readonly ?string $placeholder = null,
+        public readonly ?string $hint = null,
+        public readonly bool $optional = false,
     ) {
     }
 

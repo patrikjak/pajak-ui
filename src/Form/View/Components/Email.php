@@ -21,6 +21,8 @@ final class Email extends Input
         ?string $error = null,
         string $autocomplete = 'email',
         ?string $label = null,
+        ?string $hint = null,
+        bool $optional = false,
     ) {
         parent::__construct(
             $name,
@@ -35,6 +37,8 @@ final class Email extends Input
             $autocomplete,
             null,
             $label,
+            $hint,
+            $optional,
         );
     }
 

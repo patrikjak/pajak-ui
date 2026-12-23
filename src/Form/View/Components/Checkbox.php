@@ -6,9 +6,12 @@ namespace Pajak\Ui\Form\View\Components;
 
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
+use Pajak\Ui\Form\Concerns\LinksError;
 
 final class Checkbox extends Component
 {
+    use LinksError;
+
     public function __construct(
         public readonly string $name,
         public readonly string|int $value,

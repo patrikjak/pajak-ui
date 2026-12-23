@@ -15,6 +15,8 @@ final class Dialog extends Component
         public readonly DialogType $type = DialogType::Info,
         public readonly bool $stacked = false,
         public readonly bool $open = false,
+        public readonly ?string $title = null,
+        public readonly ?string $description = null,
     ) {
     }
 

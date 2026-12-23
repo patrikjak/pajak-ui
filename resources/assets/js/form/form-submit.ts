@@ -95,21 +95,37 @@ function stopLoading(btn: HTMLButtonElement): void {
 
 // ─── Error display ──────────────────────────────────────────────────────────
 
-function clearErrors(form: HTMLFormElement): void {
-    form.querySelectorAll<HTMLElement>('.pajak-field__message--error[data-pajak-error]').forEach((el) => {
-        el.remove();
-    });
+const errorCleanups = new WeakMap<HTMLFormElement, Set<() => void>>();
 
-    form.querySelectorAll<HTMLElement>('[data-pajak-error-input]').forEach((el) => {
-        el.removeAttribute('data-pajak-error-input');
-        // Strip error state modifier - replace --error with --default
-        el.classList.forEach((cls) => {
-            if (cls.endsWith('--error')) {
-                el.classList.remove(cls);
-                el.classList.add(cls.replace('--error', '--default'));
-            }
-        });
+function clearErrors(form: HTMLFormElement): void {
+    errorCleanups.get(form)?.forEach((clear) => clear());
+}
+
+function swapState(el: Element, pattern: RegExp, state: string): void {
+    Array.from(el.classList).filter((cls) => pattern.test(cls)).forEach((cls) => {
+        el.classList.replace(cls, cls.replace(pattern, state));
     });
+}
+
+// The elements a person interacts with. Components that submit through a hidden input show the error elsewhere.
+function visibleControls(input: HTMLElement, field: HTMLElement | null): HTMLElement[] {
+    if (!(input instanceof HTMLInputElement) || input.type !== 'hidden' || !field) {
+        return [input];
+    }
+
+    return Array.from(
+        field.querySelectorAll<HTMLElement>('.pajak-otp__box, .pajak-datepicker__trigger, .pajak-slider__thumb'),
+    );
+}
+
+function toggleToken(el: HTMLElement, attribute: string, token: string, present: boolean): void {
+    const tokens = (el.getAttribute(attribute) ?? '').split(/\s+/).filter((item) => item !== '' && item !== token);
+
+    if (present) {
+        tokens.push(token);
+    }
+
+    tokens.length > 0 ? el.setAttribute(attribute, tokens.join(' ')) : el.removeAttribute(attribute);
 }
 
 // Maps a Laravel dotted error key to its input: `a` -> a / a[]; `a.b` -> a[b]; `a.N` -> the Nth a[].
@@ -160,41 +176,47 @@ function applyErrors(form: HTMLFormElement, errors: ValidationErrors): boolean {
             continue;
         }
 
-        // Mark input with error state
-        input.setAttribute('data-pajak-error-input', '');
-        input.classList.forEach((cls) => {
-            if (cls.endsWith('--default') || cls.endsWith('--success')) {
-                input.classList.remove(cls);
-                input.classList.add(cls.replace(/--default$|--success$/, '--error'));
-            }
-        });
+        const field_ = input.closest<HTMLElement>('.pajak-field');
+        const controls = visibleControls(input, field_);
+        const styled = [input, input.closest('.pajak-select-wrap')].filter((el) => el !== null);
 
-        // Find the closest .pajak-field and append the error message
-        const field_ = input.closest('.pajak-field');
+        input.setAttribute('data-pajak-error-input', '');
+        styled.forEach((el) => swapState(el, /--(default|success)$/, '--error'));
+        controls.forEach((control) => control.setAttribute('aria-invalid', 'true'));
+
+        const msgEl = document.createElement('span');
+        msgEl.className = 'pajak-field__message pajak-field__message--error';
+        msgEl.id = `pajak-error-${Math.random().toString(36).slice(2)}`;
+        msgEl.setAttribute('data-pajak-error', '');
+        msgEl.textContent = message;
+
+        const cleanups = errorCleanups.get(form) ?? new Set<() => void>();
+        errorCleanups.set(form, cleanups);
+
+        const clear = (): void => {
+            cleanups.delete(clear);
+            msgEl.remove();
+            input.removeAttribute('data-pajak-error-input');
+            styled.forEach((el) => swapState(el, /--error$/, '--default'));
+            controls.forEach((control) => {
+                control.removeAttribute('aria-invalid');
+                toggleToken(control, 'aria-describedby', msgEl.id, false);
+            });
+            (field_ ?? input).removeEventListener('input', clear);
+            (field_ ?? input).removeEventListener('change', clear);
+        };
+
+        cleanups.add(clear);
+        (field_ ?? input).addEventListener('input', clear);
+        (field_ ?? input).addEventListener('change', clear);
 
         if (!field_) {
             continue;
         }
 
         attached = true;
-
-        const msgEl = document.createElement('span');
-        msgEl.className = 'pajak-field__message pajak-field__message--error';
-        msgEl.setAttribute('data-pajak-error', '');
-        msgEl.textContent = message;
         field_.appendChild(msgEl);
-
-        // Remove error on next change
-        input.addEventListener('input', () => {
-            msgEl.remove();
-            input.removeAttribute('data-pajak-error-input');
-            input.classList.forEach((cls) => {
-                if (cls.endsWith('--error')) {
-                    input.classList.remove(cls);
-                    input.classList.add(cls.replace('--error', '--default'));
-                }
-            });
-        }, { once: true });
+        controls.forEach((control) => toggleToken(control, 'aria-describedby', msgEl.id, true));
     }
 
     return attached;

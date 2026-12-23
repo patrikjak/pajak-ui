@@ -153,4 +153,42 @@ describe('sidebar rail tooltips', () => {
 
         expect(tooltip()!.getAttribute('aria-hidden')).toBe('true');
     });
+
+    it('shows the toggle label while collapsed and keeps aria-expanded in sync', () => {
+        const { aside } = mount(true);
+        const toggle = aside.querySelector<HTMLElement>('[data-pajak-sidebar-rail]')!;
+        toggle.classList.add('pajak-sb-rail-btn');
+        toggle.setAttribute('aria-label', 'Toggle sidebar');
+
+        expect(toggle.getAttribute('aria-expanded')).toBe('false');
+
+        focusIn(toggle);
+        expect(tooltip()!.hidden).toBe(false);
+        expect(tooltip()!.textContent).toBe('Toggle sidebar');
+
+        toggle.click();
+        expect(toggle.getAttribute('aria-expanded')).toBe('true');
+        expect(tooltip()!.hidden).toBe(true);
+    });
+});
+
+describe('sidebar rail animation', () => {
+    it('does not animate on load, only while a toggle runs', () => {
+        vi.useFakeTimers();
+
+        const { aside } = mount(true);
+        const toggle = aside.querySelector<HTMLElement>('[data-pajak-sidebar-rail]')!;
+        expect(aside.classList.contains('pajak-sb--animating')).toBe(false);
+
+        toggle.click();
+        vi.advanceTimersByTime(200);
+        toggle.click();
+        vi.advanceTimersByTime(200);
+        expect(aside.classList.contains('pajak-sb--animating')).toBe(true);
+
+        vi.advanceTimersByTime(200);
+        expect(aside.classList.contains('pajak-sb--animating')).toBe(false);
+
+        vi.useRealTimers();
+    });
 });

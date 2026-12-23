@@ -6,9 +6,12 @@ namespace Pajak\Ui\Calendar\View\Components;
 
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
+use Pajak\Ui\Form\Concerns\DescribesField;
 
 final class DatePicker extends Component
 {
+    use DescribesField;
+
     public function __construct(
         public readonly string $name,
         public readonly bool $range = false,
@@ -23,6 +26,8 @@ final class DatePicker extends Component
         public readonly ?string $id = null,
         public readonly ?string $label = null,
         public readonly ?string $error = null,
+        public readonly ?string $hint = null,
+        public readonly bool $optional = false,
     ) {
     }
 

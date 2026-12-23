@@ -29,13 +29,7 @@
             <thead class="pajak-table__head">
                 <tr class="pajak-table__row">
                     
-                                                                        <?php (assert($column instanceof TableColumn))
-@php
-    /** @var ?TableSortState $currentSort */
-    /** @var bool $isActiveSort */
-?>
-
-<th class="pajak-table__th" data-column-key="name" data-pajak-table-column>
+                                                                        <th class="pajak-table__th" data-column-key="name" data-pajak-table-column>
             Name
     </th>
                                             
@@ -129,14 +123,14 @@
             <div class="pajak-table-pagination">
     <span class="pajak-table-pagination__info">
         Page 1 of 3
-        &nbsp;&ndash;&nbsp;
+         – 
         30 results
     </span>
 
     <div class="pajak-table-pagination__controls">
                                 <div class="pajak-field">
     
-    <div class="pajak-select-wrap pajak-select-wrap--default" data-pajak-select data-placeholder="Select option" data-search-placeholder="Search&acirc;&#128;&brvbar;">
+    <div class="pajak-select-wrap pajak-select-wrap--default" data-pajak-select data-placeholder="Select option" data-search-placeholder="Search…">
         <select class="pajak-select__native" name="per_page" id="per_page" data-pajak-table-per-page="data-pajak-table-per-page" aria-label="Rows per page">
                             <option value="" disabled>Select option</option>
             

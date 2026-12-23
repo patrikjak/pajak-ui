@@ -7,9 +7,8 @@
     height: 38px;
     padding: 0 var(--space-3);
     background: var(--bg-input);
-    border: 1.5px solid var(--border-default);
+    border: 1px solid var(--border-control);
     border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-xs);
     cursor: pointer;
     overflow: hidden;
     position: relative;
@@ -17,17 +16,18 @@
         border-color var(--duration-micro) var(--ease-out),
         box-shadow var(--duration-micro) var(--ease-out);
 
-    &:hover:not(.pajak-file--disabled) { border-color: var(--color-primary-200); }
+    &:hover:not(.pajak-file--disabled) { border-color: var(--fg-tertiary); }
 
     &:focus-within:not(.pajak-file--disabled) {
         border-color: var(--border-focus);
-        box-shadow: 0 0 0 3px rgba(var(--color-primary-500-rgb), 0.14);
+        box-shadow: var(--shadow-field);
     }
 
-    &--error {
+    &--error,
+    &:has([aria-invalid="true"]) {
         border-color: var(--color-error);
 
-        &:focus-within { border-color: var(--color-error); box-shadow: 0 0 0 3px rgba(var(--color-error-rgb), 0.12); }
+        &:focus-within { border-color: var(--color-error); box-shadow: var(--shadow-field-error); }
     }
 
     &--disabled {

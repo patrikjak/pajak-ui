@@ -1,6 +1,6 @@
 # Action tile
 
-A linked tile with a coloured icon, a title and a short description - for quick-action grids on dashboards. Lifts on hover (shadow + 1px translate).
+A linked tile with a coloured icon, a title and a short description - for quick-action grids on dashboards. The border darkens on hover.
 
 > All components support dark mode - see [dark-mode.md](dark-mode.md).
 
@@ -58,4 +58,4 @@ php artisan vendor:publish --tag=pajak-ui-sources
 
 | Slot | Description |
 |------|-------------|
-| `$icon` | Icon rendered inside the coloured tile (SVG is sized to 20px). Optional. |
+| `$icon` | Icon rendered in the `color` variant colour (SVG is sized to 20px). Optional. |

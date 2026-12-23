@@ -14,6 +14,9 @@ const tooltipAsides = new WeakSet<HTMLElement>();
 
 const TOOLTIP_GAP = 12;
 
+const ANIMATION_MS = 320;
+const animationTimers = new WeakMap<HTMLElement, number>();
+
 let railTooltip: HTMLElement | null = null;
 let railTooltipListening = false;
 
@@ -100,7 +103,7 @@ function showRailTooltip(item: HTMLElement): void {
         return;
     }
 
-    const label = item.querySelector('.pajak-sb-item__label')?.textContent?.trim();
+    const label = (item.querySelector('.pajak-sb-item__label')?.textContent ?? item.getAttribute('aria-label'))?.trim();
 
     if (!label) {
         return;
@@ -116,7 +119,7 @@ function showRailTooltip(item: HTMLElement): void {
 }
 
 function railItemOf(event: Event): HTMLElement | null {
-    return (event.target as HTMLElement).closest<HTMLElement>('.pajak-sb-item');
+    return (event.target as HTMLElement).closest<HTMLElement>('.pajak-sb-item, .pajak-sb-rail-btn');
 }
 
 function leavingItem(event: PointerEvent | FocusEvent, item: HTMLElement): boolean {
@@ -180,10 +183,23 @@ function applyRailState(aside: HTMLElement, isRail: boolean): void {
 
     aside.querySelectorAll<HTMLElement>('[data-pajak-sidebar-rail]').forEach((btn) => {
         btn.classList.toggle('is-rail', isRail);
+        btn.setAttribute('aria-expanded', String(!isRail));
     });
 }
 
+// The class carries all the transitions, so only a toggle animates - never the page load
+function animateRail(aside: HTMLElement): void {
+    window.clearTimeout(animationTimers.get(aside));
+    aside.classList.add('pajak-sb--animating');
+    animationTimers.set(aside, window.setTimeout(() => {
+        aside.classList.remove('pajak-sb--animating');
+        animationTimers.delete(aside);
+    }, ANIMATION_MS));
+}
+
 function toggleRailAside(aside: HTMLElement): void {
+    animateRail(aside);
+
     const isRail = !aside.classList.contains('pajak-sb--rail');
     applyRailState(aside, isRail);
 
@@ -271,6 +287,7 @@ function initAll(root: ParentNode = document): void {
             }
 
             initializedRailButtons.add(btn);
+            btn.setAttribute('aria-expanded', String(!aside.classList.contains('pajak-sb--rail')));
             btn.addEventListener('click', () => toggleRailAside(aside));
         });
     });

@@ -13,9 +13,9 @@
     &--xxl { width: 48px; height: 48px; }
 
     // ── Colors ─────────────────────────────────────────────────────────────────
-    &--primary { color: var(--color-primary-500); }
+    &--primary { color: var(--fg-link); }
     &--neutral { color: var(--color-neutral-500); }
-    &--muted   { color: var(--color-neutral-300); }
+    &--muted   { color: var(--fg-tertiary); }
     &--white   { color: #fff; }
     &--success { color: var(--color-success); }
     &--danger  { color: var(--color-error); }
@@ -36,9 +36,9 @@
     gap: 5px;
 
     // ── Colors ─────────────────────────────────────────────────────────────────
-    &--primary { color: var(--color-primary-500); }
+    &--primary { color: var(--fg-link); }
     &--neutral { color: var(--color-neutral-500); }
-    &--muted   { color: var(--color-neutral-300); }
+    &--muted   { color: var(--fg-tertiary); }
     &--white   { color: #fff; }
     &--success { color: var(--color-success); }
     &--danger  { color: var(--color-error); }
@@ -77,7 +77,7 @@
         bottom: 0;
         left: 0;
         width: 40%;
-        background: var(--color-primary-500);
+        background: var(--bg-primary);
         border-radius: var(--radius-full);
         animation: pajak-bar-slide 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
     }

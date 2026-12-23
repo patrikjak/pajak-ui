@@ -7,10 +7,13 @@ namespace Pajak\Ui\Form\View\Components;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 use Pajak\Ui\Common\Enums\State;
+use Pajak\Ui\Form\Concerns\DescribesField;
 use Traversable;
 
 final class Select extends Component
 {
+    use DescribesField;
+
     /** @var array<int|string, string|array<int|string, string>> */
     public readonly array $options;
 
@@ -34,6 +37,8 @@ final class Select extends Component
         public readonly ?string $label = null,
         public readonly array $disabledOptions = [],
         public readonly array $keywords = [],
+        public readonly ?string $hint = null,
+        public readonly bool $optional = false,
     ) {
         $this->options = $options instanceof Traversable ? iterator_to_array($options) : (array) $options;
     }

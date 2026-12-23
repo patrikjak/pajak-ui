@@ -23,9 +23,9 @@ Dashboard-style metric card displaying a label, value, icon, trend, and optional
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `label` | `string` | - | Small uppercase label (e.g. `"Tenants"`) |
+| `label` | `string` | - | Metric label (e.g. `"Tenants"`) |
 | `value` | `string` | - | Large display value (e.g. `"8"` or `"PLN 1,240"`) |
-| `:color` | `StatCardColor` | `Primary` | Icon bubble background colour variant |
+| `:color` | `StatCardColor` | `Primary` | Icon colour variant |
 | `:trend-direction` | `StatCardTrend\|null` | `null` | Colours the `$trend` slot text |
 
 ### `StatCardColor` values
@@ -50,7 +50,7 @@ Dashboard-style metric card displaying a label, value, icon, trend, and optional
 
 | Slot | Description |
 |------|-------------|
-| `$icon` | Icon content placed in the colour-tinted bubble (top-right). Use `<x-heroicon-o-*>` - sized to 20 × 20 px automatically. |
+| `$icon` | Icon content shown top-right in the variant colour. Use `<x-heroicon-o-*>` - sized to 20 × 20 px automatically. |
 | `$trend` | Trend text (e.g. `"+2 this month"`). Colour controlled by `:trend-direction`. |
 | `$sub` | Secondary description below the value, in muted tertiary colour. |
 

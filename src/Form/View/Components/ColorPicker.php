@@ -8,9 +8,12 @@ use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 use Pajak\Ui\Common\Enums\Size;
 use Pajak\Ui\Common\Enums\State;
+use Pajak\Ui\Form\Concerns\DescribesField;
 
 final class ColorPicker extends Component
 {
+    use DescribesField;
+
     private const string HEX_PATTERN = '^#[0-9A-Fa-f]{6}$';
 
     /**
@@ -27,6 +30,8 @@ final class ColorPicker extends Component
         public readonly ?string $error = null,
         public readonly array $swatches = [],
         public readonly bool $inline = false,
+        public readonly ?string $hint = null,
+        public readonly bool $optional = false,
     ) {
     }
 

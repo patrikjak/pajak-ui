@@ -86,4 +86,22 @@ final class NavTabBarSnapshotTest extends TestCase
 
         $this->assertMatchesHtmlSnapshot($html);
     }
+
+    public function testActiveTabAsLink(): void
+    {
+        $html = (string) $this->blade(
+            '<x-pajak::nav-tab label="Home" href="/home" :active="true" />',
+        );
+
+        $this->assertMatchesHtmlSnapshot($html);
+    }
+
+    public function testInactiveTabAsLink(): void
+    {
+        $html = (string) $this->blade(
+            '<x-pajak::nav-tab label="Returns" href="/returns" />',
+        );
+
+        $this->assertMatchesHtmlSnapshot($html);
+    }
 }

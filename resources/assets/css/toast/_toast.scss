@@ -1,147 +1,136 @@
-@use '../variables';
+@use '../variables' as *;
 
 // ─── Container ───────────────────────────────────────────────────────────────
 
 .pajak-toast-container {
+    --pajak-toast-gap: var(--space-2);
+
     position: fixed;
     top: var(--space-5);
     right: var(--space-5);
     z-index: 9000;
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: var(--pajak-toast-gap);
     align-items: flex-end;
     pointer-events: none;
 
     .pajak-toast {
-        pointer-events: all;
+        pointer-events: auto;
+    }
+
+    @media (max-width: #{$bp-mobile - 1px}) {
+        top: var(--space-3);
+        left: var(--space-3);
+        right: var(--space-3);
+        align-items: stretch;
+
+        .pajak-toast {
+            width: auto;
+            max-width: none;
+        }
     }
 }
 
 // ─── Toast ────────────────────────────────────────────────────────────────────
 
 .pajak-toast {
-    --pajak-toast-accent: var(--color-info);
-    --pajak-toast-tint:   var(--color-info-light);
-    --pajak-toast-border: var(--color-info-light);
+    --pajak-toast-accent: var(--color-info-dark);
     --pajak-toast-width: 360px;
     --pajak-toast-max-width: 420px;
 
     display: flex;
     align-items: flex-start;
-    gap: var(--space-3);
-    background: var(--bg-surface);
-    border: 1px solid var(--pajak-toast-border);
-    border-radius: var(--radius-lg);
-    padding: 12px 14px;
-    box-shadow: var(--shadow-lg);
-    max-width: var(--pajak-toast-max-width);
+    gap: 10px;
     width: var(--pajak-toast-width);
-    position: relative;
-    overflow: hidden;
+    max-width: var(--pajak-toast-max-width);
+    padding: 14px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    font-family: var(--font-body);
     animation: pajak-toast-in var(--duration-base) var(--ease-out) both;
 
     &[hidden] {
         display: none;
     }
 
-    &.pajak-toast--success {
-        --pajak-toast-accent: var(--color-success);
-        --pajak-toast-tint:   var(--color-success-light);
-        --pajak-toast-border: var(--color-success-light);
+    &--success { --pajak-toast-accent: var(--color-success); }
+    &--error   { --pajak-toast-accent: var(--color-error); }
+    &--warning { --pajak-toast-accent: var(--color-warning); }
+
+    &.is-leaving {
+        pointer-events: none;
+        animation: pajak-toast-out var(--duration-base) var(--ease-out) both;
     }
 
-    &.pajak-toast--error {
-        --pajak-toast-accent: var(--color-error);
-        --pajak-toast-tint:   var(--color-error-light);
-        --pajak-toast-border: var(--color-error-light);
+    // ── Icon ──────────────────────────────────────────────────────────────────
+
+    // Solid shape in the status colour, the glyph is cut out in the surface colour
+    &__icon-wrap {
+        flex-shrink: 0;
+        display: flex;
+        color: var(--pajak-toast-accent);
+
+        svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--bg-elevated);
+        }
     }
 
-    &.pajak-toast--warning {
-        --pajak-toast-accent: var(--color-warning);
-        --pajak-toast-tint:   var(--color-warning-light);
-        --pajak-toast-border: var(--color-warning-light);
+    // ── Body ──────────────────────────────────────────────────────────────────
+
+    &__body {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
     }
-}
 
-// ─── Icon wrap ────────────────────────────────────────────────────────────────
-
-.pajak-toast__icon-wrap {
-    flex-shrink: 0;
-    width: 28px;
-    height: 28px;
-    border-radius: var(--radius-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--pajak-toast-tint);
-    color: var(--pajak-toast-accent);
-}
-
-// ─── Body ─────────────────────────────────────────────────────────────────────
-
-.pajak-toast__body {
-    flex: 1;
-    min-width: 0;
-    padding-top: 2px;
-}
-
-.pajak-toast__title {
-    font-size: var(--fs-sm);
-    font-weight: var(--fw-semibold);
-    color: var(--fg-primary);
-    line-height: 1.3;
-}
-
-.pajak-toast__message {
-    font-size: var(--fs-xs);
-    color: var(--fg-secondary);
-    line-height: 1.45;
-    margin-top: 2px;
-}
-
-// ─── Close button ─────────────────────────────────────────────────────────────
-
-.pajak-toast__close {
-    flex-shrink: 0;
-    background: none;
-    border: none;
-    color: var(--fg-secondary);
-    padding: 2px;
-    cursor: pointer;
-    border-radius: var(--radius-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: color var(--duration-base) var(--ease-out),
-                background var(--duration-base) var(--ease-out);
-
-    &:hover {
+    &__title {
+        font-size: var(--fs-sm);
+        font-weight: var(--fw-medium);
+        line-height: 20px;
         color: var(--fg-primary);
-        background: var(--pajak-toast-tint);
     }
-}
 
-// ─── Progress bar ─────────────────────────────────────────────────────────────
+    &__message {
+        margin-top: 2px;
+        font-size: 13px;
+        line-height: var(--lh-normal);
+        color: var(--fg-secondary);
+    }
 
-.pajak-toast__progress {
-    position: absolute;
-    bottom: 6px;
-    left: 10px;
-    right: 10px;
-    height: 2px;
-    background: var(--pajak-toast-tint);
-    border-radius: 2px;
-    overflow: hidden;
+    // ── Close button ──────────────────────────────────────────────────────────
 
-    &::after {
-        content: '';
-        display: block;
-        height: 100%;
-        width: 100%;
-        background: var(--pajak-toast-accent);
-        border-radius: 2px;
-        animation: pajak-toast-progress var(--pajak-toast-duration, 4000ms) linear forwards;
+    &__close {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        margin: -4px -4px -4px 0;
+        padding: 0;
+        border: none;
+        border-radius: var(--radius-sm);
+        background: none;
+        color: var(--fg-tertiary);
+        cursor: pointer;
+        transition:
+            color var(--duration-micro) var(--ease-out),
+            background var(--duration-micro) var(--ease-out);
+
+        &:hover {
+            color: var(--fg-primary);
+            background: var(--bg-subtle);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--border-focus);
+            outline-offset: -2px;
+        }
     }
 }
 
@@ -150,19 +139,37 @@
 @keyframes pajak-toast-in {
     from {
         opacity: 0;
-        transform: translateX(24px);
+        transform: translateY(-12px);
     }
 }
 
+// The negative margin closes the gap, so toasts below slide up instead of jumping
 @keyframes pajak-toast-out {
     to {
         opacity: 0;
-        transform: translateX(24px);
+        transform: scale(0.97);
+        margin-bottom: calc(-1 * (var(--pajak-toast-height, 0px) + var(--pajak-toast-gap, 0px)));
     }
 }
 
-@keyframes pajak-toast-progress {
+@keyframes pajak-toast-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes pajak-toast-fade-out {
     to {
-        width: 0%;
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pajak-toast {
+        animation-name: pajak-toast-fade-in;
+
+        &.is-leaving {
+            animation-name: pajak-toast-fade-out;
+        }
     }
 }

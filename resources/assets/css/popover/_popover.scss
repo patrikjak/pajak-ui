@@ -104,7 +104,7 @@
 
     &__head {
         padding: 14px 16px 8px;
-        border-bottom: 1px solid var(--border-subtle);
+        border-bottom: 1px solid var(--border-default);
         display: flex;
         align-items: flex-start;
         gap: 10px;
@@ -123,7 +123,7 @@
         padding: 2px;
         margin: -2px -2px 0 0;
         cursor: pointer;
-        color: var(--fg-muted);
+        color: var(--fg-tertiary);
         border-radius: var(--radius-sm);
         display: inline-flex;
         align-items: center;

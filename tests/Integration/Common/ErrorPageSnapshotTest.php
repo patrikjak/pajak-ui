@@ -110,4 +110,18 @@ final class ErrorPageSnapshotTest extends TestCase
 
         $this->assertMatchesHtmlSnapshot($html);
     }
+
+    public function testUnknownCodeWithZeroRendersPlainRing(): void
+    {
+        $html = (string) $this->blade('<x-pajak::error-page :code="408" />');
+
+        $this->assertMatchesHtmlSnapshot($html);
+    }
+
+    public function testCodeLabelIsTranslated(): void
+    {
+        app()->setLocale('sk');
+
+        $this->blade('<x-pajak::error-page :code="404" />')->assertSee('aria-label="Chyba 404"', false);
+    }
 }

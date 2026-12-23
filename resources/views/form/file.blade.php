@@ -1,9 +1,7 @@
 @use('Pajak\Ui\Common\Enums\State')
 
 <div class="pajak-field">
-    @isset($label)
-        <label class="pajak-field__label" for="{{ $inputId() }}">{{ $label }}</label>
-    @endisset
+    @include('pajak::form.partials.field-label', ['for' => $inputId(), 'text' => $label])
 
     <label
         @class([
@@ -29,11 +27,12 @@
             @isset($accept) accept="{{ $accept }}" @endisset
             @if($disabled) disabled @endif
             data-placeholder="{{ $placeholder ?? __('pajak::ui.form.file.placeholder') }}"
-            {{ $attributes->except(['class', 'type', 'name', 'id', 'accept', 'disabled', 'data-placeholder']) }}
+            {{ $ariaAttributes() }}
+            {{ $attributes->except(['class', 'type', 'name', 'id', 'accept', 'disabled', 'data-placeholder', 'aria-describedby', 'aria-invalid']) }}
         >
     </label>
 
     @if(filled($error))
-        <x-pajak-form::field-message>{{ $error }}</x-pajak-form::field-message>
+        <x-pajak-form::field-message :id="$errorId()">{{ $error }}</x-pajak-form::field-message>
     @endif
 </div>

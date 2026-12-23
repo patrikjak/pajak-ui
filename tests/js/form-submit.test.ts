@@ -333,4 +333,59 @@ describe('error placement', () => {
             expect(document.querySelector('.pajak-toast')).not.toBeNull();
         });
     });
+
+    it('links the error to the input and clears it on input', async () => {
+        const form = makeForm();
+        const input = addField(form, 'name');
+        input.setAttribute('aria-describedby', 'name-hint');
+        input.className = 'pajak-input pajak-input--default';
+        mockFetchJson({ message: 'Invalid', errors: { name: ['Required.'] } }, 422);
+
+        submit(form);
+
+        await vi.waitFor(() => expect(input.getAttribute('aria-invalid')).toBe('true'));
+        const message = form.querySelector('.pajak-field__message--error')!;
+        expect(input.getAttribute('aria-describedby')).toBe(`name-hint ${message.id}`);
+        expect(input.classList.contains('pajak-input--error')).toBe(true);
+
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+
+        expect(form.querySelector('.pajak-field__message--error')).toBeNull();
+        expect(input.hasAttribute('aria-invalid')).toBe(false);
+        expect(input.getAttribute('aria-describedby')).toBe('name-hint');
+        expect(input.classList.contains('pajak-input--default')).toBe(true);
+    });
+
+    it('marks the visible select and clears it when an option is chosen', async () => {
+        const form = makeForm();
+        form.innerHTML = `
+            <div class="pajak-field">
+                <div class="pajak-select-wrap pajak-select-wrap--default"><select name="country"></select></div>
+            </div>`;
+        const wrap = form.querySelector('.pajak-select-wrap')!;
+        mockFetchJson({ message: 'Invalid', errors: { country: ['Required.'] } }, 422);
+
+        submit(form);
+
+        await vi.waitFor(() => expect(wrap.classList.contains('pajak-select-wrap--error')).toBe(true));
+
+        form.querySelector('select')!.dispatchEvent(new Event('change', { bubbles: true }));
+
+        expect(wrap.classList.contains('pajak-select-wrap--default')).toBe(true);
+        expect(form.querySelector('.pajak-field__message--error')).toBeNull();
+    });
+
+    it('marks the visible boxes of a one-time code, not its hidden input', async () => {
+        const form = makeForm();
+        form.innerHTML = `
+            <div class="pajak-field"><input class="pajak-otp__box"><input type="hidden" name="code"></div>`;
+        mockFetchJson({ message: 'Invalid', errors: { code: ['Expired.'] } }, 422);
+
+        submit(form);
+
+        await vi.waitFor(() => {
+            expect(form.querySelector('.pajak-otp__box')!.getAttribute('aria-invalid')).toBe('true');
+        });
+        expect(form.querySelector('[name="code"]')!.hasAttribute('aria-invalid')).toBe(false);
+    });
 });

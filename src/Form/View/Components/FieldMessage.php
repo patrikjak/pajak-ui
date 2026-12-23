@@ -10,8 +10,10 @@ use Pajak\Ui\Common\Enums\MessageType;
 
 final class FieldMessage extends Component
 {
-    public function __construct(public readonly MessageType $type = MessageType::Error)
-    {
+    public function __construct(
+        public readonly MessageType $type = MessageType::Error,
+        public readonly ?string $id = null,
+    ) {
     }
 
     public function render(): View

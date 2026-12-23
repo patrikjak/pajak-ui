@@ -64,6 +64,8 @@ PajakModal.initAll();
 | `sheet` | `bool` | `false` | Bottom-sheet variant - rounded top corners, anchored to bottom |
 | `open` | `bool` | `false` | Renders `<dialog open>` server-side - for server-driven state |
 | `dismissible` | `bool` | `true` | Shows close button; allows backdrop-click to close |
+| `title` | `string\|null` | `null` | Modal heading; use the `title` slot instead for markup |
+| `description` | `string\|null` | `null` | Text below the heading; use the `description` slot instead for markup |
 
 ## Slots
 
@@ -71,7 +73,7 @@ PajakModal.initAll();
 |------|----------|-------------|
 | `icon` | No | SVG icon inside the 40×40px rounded-square tile in the header |
 | `title` | No | Modal heading (also passable as `title="..."` attribute) |
-| `description` | No | Subtitle text below the heading |
+| `description` | No | Subtitle text below the heading (also passable as `description="..."` attribute) |
 | `$slot` | No | Body content - rendered inside `.pajak-modal__body` |
 | `footer` | No | Action buttons - rendered in a subtle footer bar |
 

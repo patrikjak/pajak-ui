@@ -23,6 +23,10 @@ final class Tel extends Input
         ?string $error = null,
         string $autocomplete = 'tel',
         ?string $label = null,
+        ?string $hint = null,
+        bool $optional = false,
+        ?string $prefix = null,
+        ?string $suffix = null,
     ) {
         parent::__construct(
             $name,
@@ -37,6 +41,10 @@ final class Tel extends Input
             $autocomplete,
             $pattern instanceof TelPattern ? $pattern->value : $pattern,
             $label,
+            $hint,
+            $optional,
+            $prefix,
+            $suffix,
         );
     }
 
