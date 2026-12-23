@@ -9,8 +9,7 @@
     padding: 0 20px;
     background: var(--bg-surface);
     border: 1px solid var(--border-default);
-    border-radius: 14px;
-    box-shadow: var(--shadow-sm);
+    border-radius: var(--radius-lg);
     gap: 24px;
 
     // ── Brand ─────────────────────────────────────────────────────────────────
@@ -71,7 +70,7 @@
     gap: 7px;
     padding: 7px 12px;
     font-family: var(--font-body);
-    font-size: 13.5px;
+    font-size: var(--fs-sm);
     font-weight: var(--fw-medium);
     color: var(--fg-secondary);
     border-radius: var(--radius-sm);
@@ -85,9 +84,8 @@
     }
 
     &.is-active {
-        color: var(--color-primary-700);
-        background: var(--color-primary-50);
-        font-weight: var(--fw-semibold);
+        color: var(--fg-primary);
+        background: var(--color-neutral-50);
     }
 
     // ── Dot badge (notification indicator) ────────────────────────────────────
@@ -104,7 +102,7 @@
     // ── Count badge ───────────────────────────────────────────────────────────
 
     &__count {
-        font-size: 11px;
+        font-size: var(--fs-xs);
         font-weight: var(--fw-semibold);
         padding: 1px 6px;
         border-radius: var(--radius-full);
@@ -129,7 +127,8 @@
 
     .pajak-nav-link {
         border-radius: 0;
-        padding: 19px 14px;
+        height: 60px;
+        padding: 2px 14px 0;
         border-bottom: 2px solid transparent;
         margin-bottom: -1px;
 
@@ -140,8 +139,8 @@
 
         &.is-active {
             background: transparent;
-            color: var(--color-primary-700);
-            border-bottom-color: var(--color-primary-500);
+            color: var(--fg-primary);
+            border-bottom-color: var(--border-focus);
         }
     }
 }
@@ -149,28 +148,40 @@
 // ── Variant: Dark ─────────────────────────────────────────────────────────────
 
 .pajak-navbar--dark {
-    background: var(--color-neutral-900);
-    border-color: var(--color-neutral-900);
-    box-shadow: var(--shadow-sm);
-    color: var(--color-neutral-0);
+    background: var(--bg-ink);
+    border-color: var(--bg-ink);
+    color: var(--fg-on-ink);
 
     .pajak-nav-link {
-        color: var(--color-neutral-300);
+        color: var(--fg-on-ink-muted);
 
         &:hover {
-            background: rgba(255, 255, 255, 0.06);
-            color: var(--color-neutral-0);
+            background: var(--bg-ink-hover);
+            color: var(--fg-on-ink);
         }
 
         &.is-active {
-            background: rgba(var(--color-primary-500-rgb), 0.18);
-            color: var(--color-neutral-0);
+            background: var(--bg-ink-hover);
+            color: var(--fg-on-ink);
         }
     }
 
-    .pajak-navbar__menu-btn:hover {
-        background: rgba(255, 255, 255, 0.06);
-        color: var(--color-neutral-0);
+    .pajak-navbar__menu-btn {
+        color: var(--fg-on-ink);
+
+        &:hover {
+            background: var(--bg-ink-hover);
+            color: var(--fg-on-ink);
+        }
+    }
+
+    .pajak-btn--ghost {
+        color: var(--fg-on-ink-muted);
+
+        &:hover:not(:disabled):not(.is-loading) {
+            background: var(--bg-ink-hover);
+            color: var(--fg-on-ink);
+        }
     }
 }
 
@@ -256,10 +267,8 @@
             }
 
             &.is-active {
-                color: var(--color-primary-700);
-                background: var(--bg-surface);
-                font-weight: var(--fw-semibold);
-                box-shadow: var(--shadow-xs);
+                color: var(--fg-primary);
+                background: var(--color-neutral-50);
             }
         }
     }
@@ -288,7 +297,7 @@
     &__title-line,
     .pajak-navbar__title-line {
         font-size: var(--fs-base);
-        font-weight: var(--fw-bold);
+        font-weight: var(--fw-semibold);
         color: var(--fg-primary);
         white-space: nowrap;
         overflow: hidden;
@@ -298,7 +307,7 @@
     &__subtitle,
     .pajak-navbar__subtitle {
         font-size: var(--fs-xs);
-        color: var(--color-neutral-400);
+        color: var(--fg-tertiary);
     }
 }
 

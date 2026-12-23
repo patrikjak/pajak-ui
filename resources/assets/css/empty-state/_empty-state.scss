@@ -3,22 +3,18 @@
 .pajak-empty {
     background: var(--bg-surface);
     border: 1px solid var(--border-default);
-    border-radius: 14px;
+    border-radius: var(--radius-lg);
     padding: 32px 24px;
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
-    box-shadow: 0 1px 3px rgba(var(--color-primary-500-rgb), 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+    gap: 10px;
 
     // ── Art box ───────────────────────────────────────────────────────────────
 
     &__art {
-        width: 56px;
-        height: 56px;
-        border-radius: 14px;
-        background: var(--color-primary-50);
+        color: var(--fg-tertiary);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -28,8 +24,8 @@
     // ── Title ─────────────────────────────────────────────────────────────────
 
     &__title {
-        font-size: 15px;
-        font-weight: var(--fw-bold, 700);
+        font-size: var(--fs-base);
+        font-weight: var(--fw-semibold);
         color: var(--fg-primary);
         font-family: var(--font-body);
     }
@@ -37,8 +33,8 @@
     // ── Message ───────────────────────────────────────────────────────────────
 
     &__msg {
-        font-size: 13px;
-        color: var(--color-neutral-400);
+        font-size: var(--fs-sm);
+        color: var(--fg-tertiary);
         max-width: 340px;
         line-height: 1.5;
         margin-top: -4px;
@@ -50,19 +46,19 @@
     &__actions {
         display: flex;
         gap: 8px;
-        margin-top: 4px;
+        margin-top: 8px;
     }
 
     // ── Variant: Dashed ───────────────────────────────────────────────────────
 
     &--dashed {
-        border: 2px dashed var(--border-strong);
+        border: 1px dashed var(--border-strong);
         background: var(--bg-page, var(--color-neutral-50));
         box-shadow: none;
         transition: border-color 150ms, background 150ms;
 
         &:hover {
-            border-color: var(--color-primary-500);
+            border-color: var(--bg-primary);
             background: var(--color-primary-50);
         }
     }
@@ -74,17 +70,15 @@
         gap: 6px;
 
         .pajak-empty__art {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
+            margin-bottom: 2px;
         }
 
         .pajak-empty__title {
-            font-size: 13px;
+            font-size: var(--fs-sm);
         }
 
         .pajak-empty__msg {
-            font-size: 12px;
+            font-size: var(--fs-xs);
         }
     }
 }

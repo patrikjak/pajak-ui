@@ -60,17 +60,19 @@ PajakDialog.initAll();
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `id` | `string` | required | Unique ID used by JS and trigger attributes to open/close |
-| `type` | `DialogType` | `DialogType::Info` | Colours the icon tile |
+| `type` | `DialogType` | `DialogType::Info` | Colours the icon |
 | `stacked` | `bool` | `false` | Stacks action buttons vertically (mobile-friendly) |
 | `open` | `bool` | `false` | Renders `<dialog open>` server-side - for server-driven state |
+| `title` | `string\|null` | `null` | Heading text; use the `title` slot instead for markup |
+| `description` | `string\|null` | `null` | Text below the heading; use the `description` slot instead for markup |
 
 ## Slots
 
 | Slot | Required | Description |
 |------|----------|-------------|
-| `icon` | No | Custom SVG icon inside the coloured circle; falls back to a type-appropriate default |
+| `icon` | No | Custom SVG icon shown above the title in the type colour; falls back to a type-appropriate default |
 | `title` | No | Heading text (also passable as `title="..."` attribute) |
-| `description` | No | Supporting paragraph text |
+| `description` | No | Supporting paragraph text (also passable as `description="..."` attribute) |
 | `actions` | No | Button row rendered inside `.pajak-dialog__actions` |
 | `$slot` | No | Free-form content rendered between description and actions |
 

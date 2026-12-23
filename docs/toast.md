@@ -110,6 +110,8 @@ PajakToast.show({
 });
 ```
 
+The countdown pauses while the toast is hovered or holds keyboard focus, and continues with the time left afterwards.
+
 Returns the toast `id` string (useful for manual dismissal).
 
 ### `PajakToast.dismiss(id)`
@@ -124,3 +126,13 @@ Immediately removes all visible toasts.
 
 Stores the toast in `sessionStorage` instead of rendering it immediately, and shows it automatically the next time any page that loads the toast bundle starts up (then clears it, so it only shows once). `<x-pajak-form::form data-redirect="...">` calls this automatically for a successful response's `toast` key, since a toast shown right before a hard navigation would never have time to render - see [form.md](form.md#async-submission). Call it directly for any other flow that does a hard redirect right after a response carrying a toast.
 
+---
+
+## Appearance
+
+Toasts stack in the top right corner. Below 768px they span the width of the screen. The icon carries the type colour, the text stays neutral. When a toast leaves, the ones below slide up; with `prefers-reduced-motion` toasts only fade.
+
+| CSS property | Default | Description |
+|------|---------|-------------|
+| `--pajak-toast-width` | `360px` | Width on desktop. Set it on `.pajak-toast`. |
+| `--pajak-toast-max-width` | `420px` | Maximum width on desktop. Set it on `.pajak-toast`. |

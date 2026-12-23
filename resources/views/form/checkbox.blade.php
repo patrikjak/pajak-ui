@@ -9,7 +9,8 @@
             @if($checked) checked @endif
             @if($disabled) disabled @endif
             @if($indeterminate) data-pajak-indeterminate @endif
-            {{ $attributes->except(['class', 'type', 'name', 'id', 'value', 'checked', 'disabled']) }}
+            {{ $ariaAttributes() }}
+            {{ $attributes->except(['class', 'type', 'name', 'id', 'value', 'checked', 'disabled', 'aria-describedby', 'aria-invalid']) }}
         >
         @include('pajak::form.partials.checkbox-box')
 
@@ -24,6 +25,6 @@
     </label>
 
     @if(filled($error))
-        <x-pajak-form::field-message>{{ $error }}</x-pajak-form::field-message>
+        <x-pajak-form::field-message :id="$errorId()">{{ $error }}</x-pajak-form::field-message>
     @endif
 </div>

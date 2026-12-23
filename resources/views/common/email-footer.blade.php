@@ -1,13 +1,13 @@
-<div {{ $attributes->merge(['class' => 'pajak-email-footer']) }} style="background: #F7F9FF; border-top: 1px solid #EEF2FB; border-radius: 0 0 14px 14px; padding: 24px 40px; text-align: center;">
+<div {{ $attributes->merge(['class' => 'pajak-email-footer']) }} style="margin: 40px 0 0; font-size: 13px; line-height: 1.6; color: #5D728F;">
     @isset($logo)
-        <div class="pajak-email-footer__logo" style="display: flex; justify-content: center; margin-bottom: 10px;">{{ $logo }}</div>
+        <div class="pajak-email-footer__logo" style="margin: 0 0 12px; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; color: #1A1F2E;">{{ $logo }}</div>
     @endisset
 
     @isset($links)
-        <div class="pajak-email-footer__links" style="display: flex; justify-content: center; gap: 20px; margin-bottom: 14px; flex-wrap: wrap;">{{ $links }}</div>
+        <div class="pajak-email-footer__links" style="margin: 0 0 12px; font-size: 14px;">{{ $links }}</div>
     @endisset
 
     @if($slot->isNotEmpty())
-        <div class="pajak-email-footer__legal" style="font-size: 11px; color: #A4B3D0; line-height: 1.6;">{{ $slot }}</div>
+        <div class="pajak-email-footer__legal">{{ $slot }}</div>
     @endif
 </div>

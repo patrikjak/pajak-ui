@@ -165,6 +165,8 @@ If `data-start-time`/`data-end-time` are omitted and time mode is on, the preset
 | `id` | `string\|null` | `null` | Override the trigger/label `id` (defaults to `name`). |
 | `label` | `string\|null` | `null` | Renders a `<label>` above the trigger. |
 | `error` | `string\|null` | `null` | Renders an error message below via `<x-pajak-form::field-message>`. |
+| `hint` | `string\|null` | `null` | Help text between the label and the control, linked with `aria-describedby` |
+| `optional` | `bool` | `false` | Shows a translated "optional" after the label |
 
 ---
 

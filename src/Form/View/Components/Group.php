@@ -9,7 +9,7 @@ use Illuminate\View\Component;
 
 final class Group extends Component
 {
-    public function __construct(public readonly bool $inline = false)
+    public function __construct(public readonly bool $inline = false, public readonly bool $joined = false)
     {
     }
 

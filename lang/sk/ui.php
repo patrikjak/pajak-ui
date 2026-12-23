@@ -13,6 +13,7 @@ return [
     ],
 
     'form' => [
+        'optional' => 'nepovinné',
         'submit' => 'Odoslať',
         'select' => [
             'placeholder' => 'Vyberte možnosť',
@@ -64,14 +65,14 @@ return [
     ],
 
     'error_page' => [
-        'maintenance_progress' => 'Priebeh údržby',
+        'label' => 'Chyba :code',
         '404' => [
             'title' => 'Stránka nenájdená',
             'description' => 'Stránka, ktorú hľadáte, bola presunutá, odstránená alebo nikdy neexistovala. Skontrolujte adresu URL alebo sa vráťte na hlavnú stránku.',
         ],
         '500' => [
             'title' => 'Niečo sa pokazilo',
-            'description' => 'Na našej strane došlo k neočakávanej chybe. Náš tím bol automaticky upozornený a pracuje na náprave. Skúste stránku o chvíľu obnoviť.',
+            'description' => 'Stránku sa nepodarilo načítať pre neočakávanú chybu na našej strane. Skúste ju o chvíľu obnoviť.',
         ],
         '403' => [
             'title' => 'Prístup zamietnutý',
@@ -79,11 +80,11 @@ return [
         ],
         '401' => [
             'title' => 'Relácia vypršala',
-            'description' => 'Vaša relácia vypršala z bezpečnostných dôvodov. Prihláste sa znova a pokračujte - váš postup bol uložený.',
+            'description' => 'Vaša relácia vypršala z bezpečnostných dôvodov. Ak chcete pokračovať, prihláste sa znova.',
         ],
         '503' => [
             'title' => 'Hneď sa vrátime',
-            'description' => 'Vykonávame plánovanú údržbu na zlepšenie spoľahlivosti a výkonu. Vydržte - budeme späť o niekoľko minút.',
+            'description' => 'Stránka je dočasne nedostupná pre údržbu. Skúste to znova o chvíľu.',
         ],
     ],
 

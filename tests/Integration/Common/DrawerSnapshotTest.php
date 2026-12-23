@@ -124,4 +124,38 @@ final class DrawerSnapshotTest extends TestCase
 
         $this->assertMatchesHtmlSnapshot($html);
     }
+
+    public function testTitleAndDescriptionAsAttributes(): void
+    {
+        $html = (string) $this->blade(
+            '<x-pajak::drawer id="test-drawer" title="Terms & privacy" description="Read before you continue." />',
+        );
+
+        $this->assertStringContainsString('<h3 class="pajak-drawer__title">Terms &amp; privacy</h3>', $html);
+        $this->assertStringContainsString(
+            '<p class="pajak-drawer__description">Read before you continue.</p>',
+            $html,
+        );
+        $this->assertDoesNotMatchRegularExpression('/<dialog[^>]*\s(title|description)=/', $html);
+        $this->assertMatchesHtmlSnapshot($html);
+    }
+
+    public function testTitleAndDescriptionAsSlots(): void
+    {
+        $html = (string) $this->blade(
+            <<<'BLADE'
+            <x-pajak::drawer id="test-drawer">
+                <x-slot:title>Terms <em>and</em> privacy</x-slot:title>
+                <x-slot:description>Read <strong>before</strong> you continue.</x-slot:description>
+            </x-pajak::drawer>
+            BLADE,
+        );
+
+        $this->assertStringContainsString('<h3 class="pajak-drawer__title">Terms <em>and</em> privacy</h3>', $html);
+        $this->assertStringContainsString(
+            '<p class="pajak-drawer__description">Read <strong>before</strong> you continue.</p>',
+            $html,
+        );
+        $this->assertMatchesHtmlSnapshot($html);
+    }
 }

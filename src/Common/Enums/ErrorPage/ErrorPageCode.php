@@ -22,14 +22,14 @@ enum ErrorPageCode: int
         };
     }
 
-    public function pillLabel(): string
+    public function ring(): string
     {
         return match ($this) {
-            self::NotFound => 'Error 404',
-            self::ServerError => 'Error 500',
-            self::Forbidden => 'Error 403',
-            self::Unauthorized => 'Error 401',
-            self::ServiceUnavailable => 'Maintenance',
+            self::NotFound => 'hanging',
+            self::ServerError => 'broken',
+            self::Forbidden => 'closed',
+            self::Unauthorized => 'spent',
+            self::ServiceUnavailable => 'redrawn',
         };
     }
 }

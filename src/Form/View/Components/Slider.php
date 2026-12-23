@@ -6,9 +6,12 @@ namespace Pajak\Ui\Form\View\Components;
 
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
+use Pajak\Ui\Form\Concerns\LinksError;
 
 final class Slider extends Component
 {
+    use LinksError;
+
     public function __construct(
         public readonly string $name,
         public readonly float $min = 0,

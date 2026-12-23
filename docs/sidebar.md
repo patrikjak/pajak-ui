@@ -63,7 +63,7 @@ php artisan vendor:publish --tag=pajak-ui-sources
 
 ### Standard (default)
 
-240 px wide, white background, grouped sections, footer user card.
+264 px wide, white background, grouped sections, footer user card.
 
 ### Rail
 
@@ -103,7 +103,7 @@ Standard width with a `header` slot above the scroll area - used for workspace s
 
 ### Wide
 
-280 px - same as Standard but wider. Used when items have sub-nav expanded inline.
+296 px - same as Standard but wider. Used when items have sub-nav expanded inline.
 
 ```blade
 <x-pajak::sidebar variant="wide">
@@ -123,7 +123,7 @@ Standard width with a `header` slot above the scroll area - used for workspace s
 
 ### Filters
 
-260 px, subtle page background. The scroll slot holds free-form filter content (checkboxes, chips, sliders) - no filter-specific sub-components are provided.
+264 px, subtle page background. The scroll slot holds free-form filter content (checkboxes, chips, sliders) - no filter-specific sub-components are provided.
 
 ```blade
 <x-pajak::sidebar variant="filters">
@@ -179,7 +179,7 @@ PajakSidebar.close('main-nav');
 
 - Sidebar slides in from the left with a spring easing (320 ms).
 - Nav items stagger in with a fade-up animation (12 items supported, 28 ms per step).
-- Backdrop fades in and blurs separately from the panel.
+- Backdrop fades in separately from the panel.
 - Clicking outside the panel or any `[data-pajak-sidebar-close]` element closes the dialog.
 - The toggle button gains `is-open` when open, morphing the three-bar icon to ✕.
 
@@ -187,7 +187,7 @@ PajakSidebar.close('main-nav');
 
 ## Rail toggle
 
-Any button inside the sidebar with `data-pajak-sidebar-rail` becomes a rail toggle. The package JS wires the click listener automatically in `initAll()`, persists the preference to `localStorage` (key: `pajak-sb-rail:<id>`), and adds `is-rail` to the button when the sidebar is collapsed so the chevron can flip via CSS.
+Any button inside the sidebar with `data-pajak-sidebar-rail` becomes a rail toggle. The package JS wires the click listener automatically in `initAll()`, persists the preference to `localStorage` (key: `pajak-sb-rail:<id>`), keeps `aria-expanded` in sync and adds `is-rail` to the button when the sidebar is collapsed. When collapsed, the button's `aria-label` is also shown as its tooltip.
 
 ### Markup
 
@@ -196,9 +196,7 @@ Any button inside the sidebar with `data-pajak-sidebar-rail` becomes a rail togg
     <x-pajak::sidebar>
         <x-slot:brand>
             <img src="/logo.svg" alt="Logo">
-            <button class="pajak-sb-rail-btn" data-pajak-sidebar-rail aria-label="Toggle rail">
-                <x-heroicon-o-chevron-left style="width:16px;height:16px" />
-            </button>
+            <button type="button" class="pajak-sb-rail-btn" data-pajak-sidebar-rail aria-label="Toggle sidebar"></button>
         </x-slot:brand>
         …
     </x-pajak::sidebar>
@@ -213,7 +211,7 @@ The rail toggle works the same for a persistent desktop sidebar that is not wrap
 <x-pajak::sidebar id="main-nav">
     <x-slot:brand>
         <img src="/logo.svg" alt="Logo">
-        <button class="pajak-sb-rail-btn" data-pajak-sidebar-rail aria-label="Toggle rail">…</button>
+        <button type="button" class="pajak-sb-rail-btn" data-pajak-sidebar-rail aria-label="Toggle sidebar"></button>
     </x-slot:brand>
     …
 </x-pajak::sidebar>
@@ -221,7 +219,7 @@ The rail toggle works the same for a persistent desktop sidebar that is not wrap
 
 ### CSS
 
-`.pajak-sb-rail-btn` is always visible (not mobile-only). In the expanded state it sits at the end of the brand row via `margin-left: auto`. In rail mode (`.pajak-sb--rail`) the brand area switches to a column layout (keeping a `60px` minimum height) and the button centres below the logo. The `is-rail` rotation on the icon SVG is built into the package - no custom CSS is needed.
+`.pajak-sb-rail-btn` is always visible (not mobile-only). In the expanded state it sits at the end of the brand row. In rail mode (`.pajak-sb--rail`) it takes the place of the logo, at the same size as the item icons: the other children of the `brand` slot are hidden. The panel icon is drawn by the CSS, so the button needs no content, and an `<svg>` inside it is hidden. Keep the button a direct child of the `brand` slot.
 
 ### JS
 
@@ -233,6 +231,7 @@ PajakSidebar.rail('main-nav');
 ### Behaviour
 
 - Clicking `[data-pajak-sidebar-rail]` toggles `pajak-sb--rail` on the `<aside>` and flips the `is-rail` class on the button.
+- The change is animated: the width slides while labels fade, about a quarter of a second. The package adds `pajak-sb--animating` to the `<aside>` for that time only, so page load never animates. It is skipped below 768px and for visitors who prefer reduced motion.
 - State is persisted to `localStorage` and restored on the next `initAll()` call.
 - If no saved preference exists, the sidebar starts in whatever state the server renders (standard or rail via the `variant` prop).
 

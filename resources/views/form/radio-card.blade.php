@@ -8,7 +8,8 @@
             value="{{ $value }}"
             @if($checked) checked @endif
             @if($disabled) disabled @endif
-            {{ $attributes->except(['class', 'type', 'name', 'id', 'value', 'checked', 'disabled']) }}
+            {{ $ariaAttributes() }}
+            {{ $attributes->except(['class', 'type', 'name', 'id', 'value', 'checked', 'disabled', 'aria-describedby', 'aria-invalid']) }}
         >
         <span class="pajak-radio-card__dot" aria-hidden="true"></span>
 
@@ -26,6 +27,6 @@
     </label>
 
     @if(filled($error))
-        <x-pajak-form::field-message>{{ $error }}</x-pajak-form::field-message>
+        <x-pajak-form::field-message :id="$errorId()">{{ $error }}</x-pajak-form::field-message>
     @endif
 </div>

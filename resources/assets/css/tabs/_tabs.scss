@@ -25,6 +25,12 @@
         cursor: not-allowed;
     }
 
+    &:focus-visible {
+        outline: 2px solid var(--border-focus);
+        outline-offset: -2px;
+        border-radius: var(--radius-sm);
+    }
+
     &__icon {
         display: inline-flex;
         align-items: center;
@@ -32,10 +38,10 @@
     }
 
     &__count {
-        font-size: 11px;
+        font-size: var(--fs-xs);
         font-weight: var(--fw-semibold);
         padding: 1px 7px;
-        border-radius: 9999px;
+        border-radius: var(--radius-full);
         min-width: 20px;
         text-align: center;
         line-height: 1.5;
@@ -49,7 +55,7 @@
 
     .pajak-tab {
         padding: 10px 14px;
-        font-size: 13.5px;
+        font-size: var(--fs-sm);
         font-weight: var(--fw-medium);
         color: var(--color-neutral-500);
         gap: 8px;
@@ -61,23 +67,21 @@
         }
 
         &[aria-selected='true'] {
-            color: var(--color-primary-500);
-            font-weight: var(--fw-semibold);
-            border-bottom-color: var(--color-primary-500);
+            color: var(--fg-primary);
+            border-bottom-color: var(--border-focus);
         }
 
         &:disabled {
-            color: var(--color-neutral-200);
+            color: var(--fg-disabled);
         }
 
         .pajak-tab__count {
-            background: var(--color-neutral-50);
+            background: var(--color-neutral-100);
             color: var(--color-neutral-500);
         }
 
         &[aria-selected='true'] .pajak-tab__count {
-            background: var(--color-primary-50);
-            color: var(--color-primary-700);
+            color: var(--fg-primary);
         }
     }
 }
@@ -89,15 +93,15 @@
     gap: 2px;
     padding: 4px;
     background: var(--color-neutral-50);
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     border-bottom: none;
 
     .pajak-tab {
         padding: 7px 16px;
-        font-size: 13px;
-        font-weight: var(--fw-semibold);
+        font-size: var(--fs-sm);
+        font-weight: var(--fw-medium);
         color: var(--color-neutral-500);
-        border-radius: 9999px;
+        border-radius: var(--radius-full);
         margin-bottom: 0;
         border-bottom: none;
         transition: all 150ms;
@@ -109,8 +113,7 @@
         &[aria-selected='true'] {
             background: var(--bg-surface);
             color: var(--color-neutral-900);
-            box-shadow: 0 1px 3px rgba(var(--color-primary-500-rgb), 0.12), 0 1px 2px rgba(0, 0, 0, 0.04);
-            font-weight: var(--fw-semibold);
+            box-shadow: var(--shadow-sm);
             border-bottom-color: transparent;
         }
     }
@@ -123,15 +126,15 @@
     gap: 0;
     padding: 3px;
     background: var(--color-neutral-50);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     border-bottom: none;
 
     .pajak-tab {
         padding: 6px 14px;
-        font-size: 12.5px;
-        font-weight: var(--fw-semibold);
+        font-size: var(--fs-sm);
+        font-weight: var(--fw-medium);
         color: var(--color-neutral-500);
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         gap: 6px;
         margin-bottom: 0;
         border-bottom: none;
@@ -143,8 +146,8 @@
 
         &[aria-selected='true'] {
             background: var(--bg-surface);
-            color: var(--color-primary-700);
-            box-shadow: 0 1px 2px rgba(var(--color-primary-500-rgb), 0.10);
+            color: var(--fg-primary);
+            box-shadow: var(--shadow-sm);
             border-bottom-color: transparent;
         }
     }
@@ -152,58 +155,45 @@
 
 // ── Variant: Vertical ─────────────────────────────────────────────────────────
 
+// Same thin line and coloured marker as the sidebar's sub-items
+
 .pajak-tabs--vertical {
     flex-direction: column;
-    gap: 2px;
+    gap: 0;
     width: 200px;
     flex-shrink: 0;
     border-bottom: none;
+    border-left: 1px solid var(--border-default);
 
     .pajak-tab {
-        padding: 9px 12px;
-        font-size: 13px;
+        margin: 0 0 0 -1px;
+        padding: 7px 12px 7px 16px;
+        border-bottom: none;
+        border-left: 2px solid transparent;
+        font-size: var(--fs-sm);
         font-weight: var(--fw-medium);
-        color: var(--color-neutral-600);
-        border-radius: 8px;
+        color: var(--fg-secondary);
         gap: 10px;
         text-align: left;
-        margin-bottom: 0;
-        border-bottom: none;
-        position: relative;
-        transition: all 150ms;
+        transition: border-color var(--duration-micro), color var(--duration-micro);
 
         &:hover {
-            background: var(--color-neutral-50);
-            color: var(--color-neutral-900);
+            border-left-color: var(--border-strong);
+            color: var(--fg-primary);
         }
 
         &[aria-selected='true'] {
-            background: var(--color-primary-50);
-            color: var(--color-primary-700);
-            font-weight: var(--fw-semibold);
-            border-bottom-color: transparent;
+            border-left-color: var(--fg-link);
+            color: var(--fg-link);
+        }
 
-            &::before {
-                content: '';
-                position: absolute;
-                left: 0;
-                top: 8px;
-                bottom: 8px;
-                width: 3px;
-                background: var(--color-primary-500);
-                border-radius: 0 3px 3px 0;
-            }
+        &:disabled {
+            border-left-color: transparent;
+            color: var(--fg-disabled);
         }
 
         .pajak-tab__count {
             margin-left: auto;
-            background: var(--color-neutral-50);
-            color: var(--color-neutral-400);
-        }
-
-        &[aria-selected='true'] .pajak-tab__count {
-            background: var(--bg-surface);
-            color: inherit;
         }
     }
 }
@@ -215,4 +205,10 @@
     min-width: 0;
 
     &[hidden] { display: none; }
+}
+
+// The surface is darker than the track in dark mode, so the selected option is lifted instead
+[data-theme="dark"] .pajak-tabs--pill .pajak-tab[aria-selected="true"],
+[data-theme="dark"] .pajak-tabs--segmented .pajak-tab[aria-selected="true"] {
+    background: var(--color-neutral-200);
 }

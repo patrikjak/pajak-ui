@@ -5,29 +5,29 @@
     border-radius: var(--radius-full);
     color: #fff;
     font-family: var(--font-body);
-    font-weight: var(--fw-bold);
+    font-weight: var(--fw-medium);
     flex-shrink: 0;
     position: relative;
     user-select: none;
 
     // ── Sizes ──────────────────────────────────────────────────────────────────
-    &--xs { width: 20px; height: 20px; font-size: 9px; }
-    &--sm { width: 28px; height: 28px; font-size: 11px; }
-    &--md { width: 36px; height: 36px; font-size: 13px; }
+    &--xs { width: 20px; height: 20px; font-size: 11px; }
+    &--sm { width: 28px; height: 28px; font-size: var(--fs-xs); }
+    &--md { width: 36px; height: 36px; font-size: var(--fs-sm); }
     &--lg { width: 48px; height: 48px; font-size: 16px; }
     &--xl { width: 64px; height: 64px; font-size: 22px; }
 
     // ── Color variants ─────────────────────────────────────────────────────────
-    &--blue   { background: #5386E4; }
-    &--sand   { background: #C9A96E; }
-    &--teal   { background: #1C8880; }
+    &--blue   { background: #3366CC; }
+    &--sand   { background: #84692E; }
+    &--teal   { background: #177A73; }
     &--purple { background: #6B4EBA; }
-    &--coral  { background: #E07A5F; }
-    &--slate  { background: var(--color-neutral-500); }
+    &--coral  { background: #B5492D; }
+    &--slate  { background: #565C67; }
 
     // ── Ring ───────────────────────────────────────────────────────────────────
     &--ring {
-        box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--color-primary-500);
+        box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--border-focus);
     }
 
     // ── Status dot ─────────────────────────────────────────────────────────────
@@ -54,7 +54,7 @@
     &--overflow {
         background: var(--color-neutral-50);
         color: var(--color-neutral-500);
-        font-size: 11px;
+        font-size: var(--fs-xs);
     }
 }
 

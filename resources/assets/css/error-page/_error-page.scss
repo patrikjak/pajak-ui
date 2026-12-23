@@ -2,272 +2,283 @@
 
 // ── Error Page ──────────────────────────────────────────────────────────────
 
-@keyframes pajak-ep-breathe {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.6; }
+@keyframes pajak-ep-rise {
+    from { opacity: 0; transform: translateY(20px); }
+}
+
+@keyframes pajak-ep-swing {
+    from { transform: rotate(0.9deg); }
+    to   { transform: rotate(-0.9deg); }
+}
+
+@keyframes pajak-ep-push {
+    20%  { transform: rotate(-1.1deg); }
+    50%  { transform: rotate(0.8deg); }
+    75%  { transform: rotate(-0.4deg); }
+}
+
+@keyframes pajak-ep-part {
+    from { transform: none; }
+}
+
+@keyframes pajak-ep-shut {
+    from { transform: scaleX(0); }
+}
+
+@keyframes pajak-ep-drain {
+    from { stroke-dasharray: 100 200; }
+}
+
+@keyframes pajak-ep-redraw {
+    to { transform: rotate(270deg); }
 }
 
 .pajak-error-page {
-    // Layout
-    position: relative;
+    --ep-color: var(--color-primary-500);
+
+    container-type: inline-size;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
     width: 100%;
     height: 100%;
     min-height: 100vh;
+    min-height: 100dvh;
     overflow: hidden;
+    font-family: var(--font-body);
+    color: var(--fg-primary);
+    background: var(--bg-page);
 
-    // Dot-grid background
-    background-color: var(--color-neutral-25);
-    background-image: radial-gradient(circle, var(--color-neutral-200) 1px, transparent 1px);
-    background-size: 28px 28px;
-
-    // Colour tokens (overridden per modifier)
-    --ep-color:        var(--color-primary-500);
-    --ep-icon-bg:      var(--color-primary-50);
-    --ep-pill-bg:      var(--color-primary-50);
-    --ep-pill-fg:      var(--color-primary-700);
-    --ep-dot:          var(--color-primary-500);
-
-    // ── Watermark ───────────────────────────────────────────────────────────
-
-    &__wm {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        font-family: var(--font-body);
-        font-size: min(320px, 32vw);
-        font-weight: 800;
-        letter-spacing: -0.06em;
-        line-height: 1;
-        white-space: nowrap;
-        pointer-events: none;
-        user-select: none;
-        color: var(--ep-color);
-        opacity: 0.045;
+    &__frame {
+        display: grid;
+        grid-template-rows: auto minmax(0, 3fr) auto minmax(max-content, 2fr);
+        grid-template-columns: minmax(0, 1fr);
+        flex: 1;
+        min-width: 0;
+        padding: clamp(20px, 3cqi, 40px);
     }
-
-    // ── Brand corner ────────────────────────────────────────────────────────
 
     &__brand {
-        position: absolute;
-        top: 28px;
-        left: 32px;
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        z-index: 1;
-    }
-
-    // ── Core content ────────────────────────────────────────────────────────
-
-    &__content {
+        grid-row: 1;
         position: relative;
         z-index: 1;
         display: flex;
-        flex-direction: column;
         align-items: center;
-        text-align: center;
-        gap: 14px;
-        max-width: 440px;
-        padding: 0 32px;
+        justify-self: start;
+        gap: 9px;
     }
 
-    // ── Icon box ────────────────────────────────────────────────────────────
+    // ── Code ────────────────────────────────────────────────────────────────
 
-    &__icon {
-        width: 72px;
-        height: 72px;
-        border-radius: 20px;
+    // A size container, so the digits fill whatever room the text leaves,
+    // in a full viewport and in a short embedded box alike.
+    &__figure {
+        grid-row: 2;
+        container-type: size;
         display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        margin-bottom: 2px;
-        background: var(--ep-icon-bg);
-        color: var(--ep-color);
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        align-items: flex-end;
+        min-height: 60px;
+        margin-block: clamp(12px, 3cqi, 32px) clamp(20px, 4cqi, 52px);
     }
 
-    // ── Status pill ─────────────────────────────────────────────────────────
+    &__code {
+        display: flex;
+        align-items: flex-end;
+        gap: 0.03em;
+        margin-left: -0.015em;
+        font-size: min(45cqw, 125cqh);
+        font-weight: var(--fw-extrabold);
+        line-height: 1;
+        user-select: none;
 
-    &__pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 4px 11px 4px 8px;
-        border-radius: var(--radius-full);
-        font-size: var(--fs-xs);
-        font-weight: var(--fw-semibold);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        background: var(--ep-pill-bg);
-        color: var(--ep-pill-fg);
-        margin-bottom: -2px;
+        // Room below the baseline for the ring that hangs out of line.
+        &--hanging {
+            margin-bottom: 0.13em;
+            font-size: min(45cqw, 108cqh);
+        }
     }
 
-    &__dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        flex-shrink: 0;
-        background: var(--ep-dot);
+    // Trims the line box to the height of the figures.
+    &__digit {
+        height: 0.7em;
+        line-height: 0.7em;
+        animation: pajak-ep-rise 500ms var(--ease-out) backwards;
     }
 
-    // ── Title ────────────────────────────────────────────────────────────────
+    &__ring {
+        flex: none;
+        width: 0.74em;
+        height: 0.74em;
+        margin-bottom: -0.02em;
+        animation: pajak-ep-rise 500ms 80ms var(--ease-out) backwards;
+
+        svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        &--hanging,
+        &--broken,
+        &--closed,
+        &--spent,
+        &--redrawn {
+            color: var(--ep-color);
+        }
+
+        &--hanging {
+            margin-inline: 0.06em;
+            translate: 0 0.13em;
+        }
+
+        &--broken {
+            margin-inline: 0.05em;
+        }
+    }
+
+    // ── Ring states ─────────────────────────────────────────────────────────
+
+    &__swing,
+    &__push {
+        transform-origin: 50px -300px;
+    }
+
+    &__swing {
+        animation: pajak-ep-swing 2.8s ease-in-out infinite alternate;
+    }
+
+    &__ring--hanging:hover &__push {
+        animation: pajak-ep-push 1.8s ease-in-out;
+    }
+
+    &__half {
+        transform-origin: 50px 50px;
+        animation: pajak-ep-part 600ms 500ms var(--ease-out) backwards;
+
+        &--left  { transform: translate(-3px, -3px) rotate(-5deg); }
+        &--right { transform: translate(7px, 9px) rotate(9deg); }
+    }
+
+    &__bar {
+        transform-origin: 20px 50px;
+        animation: pajak-ep-shut 450ms 500ms var(--ease-out) backwards;
+    }
+
+    &__track {
+        opacity: 0.18;
+    }
+
+    &__arc {
+        transform: rotate(-90deg);
+        transform-origin: 50px 50px;
+    }
+
+    &__ring--spent &__arc {
+        stroke-dasharray: 12 200;
+        animation: pajak-ep-drain 1.6s 400ms var(--ease-out) backwards;
+    }
+
+    &__ring--redrawn &__arc {
+        stroke-dasharray: 33 200;
+        animation: pajak-ep-redraw 3s linear infinite;
+    }
+
+    // ── Text ────────────────────────────────────────────────────────────────
+
+    &__content {
+        grid-row: 3;
+        position: relative;
+        z-index: 1;
+        animation: pajak-ep-rise 500ms 160ms var(--ease-out) backwards;
+    }
 
     &__title {
-        font-family: var(--font-body);
-        font-size: 32px;
+        margin: 0;
+        font-size: clamp(28px, 4.4cqi, 56px);
         font-weight: var(--fw-bold);
-        color: var(--fg-primary);
-        line-height: 1.15;
+        line-height: 1.08;
         letter-spacing: -0.025em;
-        margin-top: -2px;
+        text-wrap: balance;
     }
 
-    // ── Description ──────────────────────────────────────────────────────────
-
     &__desc {
-        font-size: var(--fs-base);
-        color: var(--color-neutral-500);
-        line-height: 1.65;
-        max-width: 360px;
+        max-width: 52ch;
+        margin: clamp(8px, 1.2cqi, 16px) 0 0;
+        font-size: 16px;
+        line-height: 1.5;
+        color: var(--fg-secondary);
         text-wrap: pretty;
     }
 
-    // ── Actions ──────────────────────────────────────────────────────────────
-
     &__actions {
         display: flex;
-        gap: 10px;
-        align-items: center;
-        margin-top: 6px;
         flex-wrap: wrap;
-        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-top: clamp(16px, 2cqi, 28px);
     }
-
-    // ── Support footer ────────────────────────────────────────────────────────
 
     &__footer {
-        position: absolute;
-        bottom: 28px;
-        left: 50%;
-        transform: translateX(-50%);
-        font-size: 12.5px;
-        color: var(--color-neutral-300);
-        text-align: center;
-        width: max-content;
-        max-width: calc(100vw - 48px);
-        z-index: 1;
-    }
+        grid-row: 4;
+        align-self: end;
+        margin-top: 24px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--fg-secondary);
 
-    // ── 503 maintenance stripe ────────────────────────────────────────────────
+        a {
+            color: var(--fg-primary);
+            font-weight: var(--fw-medium);
+            text-underline-offset: 3px;
 
-    &__stripe {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 4px;
-        background: repeating-linear-gradient(
-            90deg,
-            var(--color-warning) 0px,
-            var(--color-warning) 18px,
-            var(--color-neutral-900) 18px,
-            var(--color-neutral-900) 36px
-        );
-        opacity: 0.55;
-    }
+            &:hover { color: var(--fg-link-hover); }
 
-    // ── Progress bar (503) ────────────────────────────────────────────────────
-
-    &__progress {
-        width: 220px;
-        height: 5px;
-        background: var(--color-neutral-100);
-        border-radius: var(--radius-full);
-        overflow: hidden;
-        margin-top: 2px;
-    }
-
-    &__progress-fill {
-        height: 100%;
-        border-radius: var(--radius-full);
-        background: linear-gradient(90deg, var(--color-primary-500) 0%, var(--color-accent-400) 100%);
-        width: 62%;
-        animation: pajak-ep-breathe 2.4s ease-in-out infinite;
-    }
-
-    // ── State modifiers ───────────────────────────────────────────────────────
-
-    // Applied to the 503 page; provides a hook for consumer overrides
-    // and co-locates the maintenance-specific layout with the colour modifier.
-    &--maintenance {
-        &.pajak-error-page--blue {
-            --ep-pill-bg:  var(--color-warning-light);
-            --ep-pill-fg:  var(--color-warning-dark);
-            --ep-dot:      var(--color-warning);
+            &:focus-visible {
+                outline: 2px solid var(--border-focus);
+                outline-offset: 2px;
+                border-radius: var(--radius-xs);
+            }
         }
     }
 
-    // ── Colour modifiers ──────────────────────────────────────────────────────
+    // ── Colour modifiers ────────────────────────────────────────────────────
 
-    &--blue {
-        --ep-color:    var(--color-primary-500);
-        --ep-icon-bg:  var(--color-primary-50);
-        --ep-pill-bg:  var(--color-primary-50);
-        --ep-pill-fg:  var(--color-primary-700);
-        --ep-dot:      var(--color-primary-500);
-    }
+    &--blue    { --ep-color: var(--color-primary-500); }
+    &--red     { --ep-color: var(--color-error); }
+    &--amber   { --ep-color: var(--color-warning); }
+    &--neutral { --ep-color: var(--color-neutral-500); }
+}
 
-    &--red {
-        --ep-color:    var(--color-error);
-        --ep-icon-bg:  var(--color-error-light);
-        --ep-pill-bg:  var(--color-error-light);
-        --ep-pill-fg:  var(--color-error-dark);
-        --ep-dot:      var(--color-error);
-    }
+// ── Wide layout ───────────────────────────────────────────────────────────────
 
-    &--amber {
-        --ep-color:    var(--color-warning);
-        --ep-icon-bg:  var(--color-warning-light);
-        --ep-pill-bg:  var(--color-warning-light);
-        --ep-pill-fg:  var(--color-warning-dark);
-        --ep-dot:      var(--color-warning);
-    }
+// Portrait tablets keep the stacked layout, which balances the spare height.
+@media (orientation: landscape) {
+    @container (min-width: 640px) {
+        .pajak-error-page {
+            &__frame {
+                grid-template-columns: minmax(0, 1fr) auto;
+                grid-template-rows: auto minmax(0, 1fr) auto;
+                column-gap: 32px;
+            }
 
-    &--neutral {
-        --ep-color:    var(--color-neutral-500);
-        --ep-icon-bg:  var(--color-neutral-50);
-        --ep-pill-bg:  var(--color-neutral-50);
-        --ep-pill-fg:  var(--color-neutral-600);
-        --ep-dot:      var(--color-neutral-400);
+            &__brand,
+            &__figure {
+                grid-column: 1 / -1;
+            }
+
+            &__footer {
+                grid-row: 3;
+                grid-column: 2;
+                margin-top: 0;
+            }
+        }
     }
 }
 
-// ── Responsive ────────────────────────────────────────────────────────────────
+// ── Reduced motion ────────────────────────────────────────────────────────────
 
-@media (max-width: #{$bp-mobile - 1px}) {
-    .pajak-error-page {
-        &__title {
-            font-size: 24px;
-        }
-
-        &__brand {
-            top: 20px;
-            left: 20px;
-        }
-
-        &__footer {
-            bottom: 20px;
-        }
-
-        &__content {
-            padding: 0 20px;
-        }
+@media (prefers-reduced-motion: reduce) {
+    .pajak-error-page,
+    .pajak-error-page * {
+        animation: none !important;
     }
 }

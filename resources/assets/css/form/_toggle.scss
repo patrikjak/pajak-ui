@@ -6,7 +6,19 @@
     user-select: none;
 
     &--disabled { cursor: not-allowed; }
-    &--error &__track { background: var(--color-error-light); box-shadow: 0 0 0 1.5px var(--color-error); }
+    &--with-desc { align-items: flex-start; }
+
+    // Setting row: text on the left, switch on the right edge
+    &--row {
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--space-4);
+
+        .pajak-toggle__track { order: 1; }
+    }
+
+    &--error &__track,
+    &__input[aria-invalid="true"] ~ &__track { box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--color-error); }
 
     &__input {
         position: absolute;
@@ -20,15 +32,14 @@
         position: relative;
         flex-shrink: 0;
         border-radius: var(--radius-full);
-        background: var(--color-neutral-200);
+        background: var(--border-control);
         transition: background var(--duration-micro) var(--ease-out);
     }
 
     &__thumb {
         position: absolute;
-        background: var(--bg-surface);
+        background: #FFFFFF;
         border-radius: var(--radius-full);
-        box-shadow: var(--shadow-xs);
         transition: left var(--duration-micro) var(--ease-out);
     }
 
@@ -42,7 +53,7 @@
     &--lg &__thumb { width: 22px; height: 22px; top: 2px; left: 2px; }
 
     &__input:checked ~ &__track {
-        background: var(--color-primary-500);
+        background: var(--bg-primary);
     }
 
     &--sm &__input:checked ~ &__track &__thumb { left: 14px; }
@@ -50,10 +61,10 @@
     &--lg &__input:checked ~ &__track &__thumb { left: 20px; }
 
     &__input:focus-visible ~ &__track {
-        box-shadow: 0 0 0 3px rgba(var(--color-primary-500-rgb), 0.22);
+        box-shadow: var(--shadow-focus);
     }
 
-    &--disabled &__track { background: var(--color-neutral-50); }
+    &--disabled &__track { background: var(--border-strong); }
 
     &--disabled &__input:checked ~ &__track {
         background: var(--color-primary-200);
@@ -63,6 +74,21 @@
         font-size: var(--fs-sm);
         color: var(--color-neutral-800);
 
-        .pajak-toggle--disabled & { color: var(--color-neutral-300); }
+        .pajak-toggle--disabled & { color: var(--fg-disabled); }
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+    }
+
+    &__description {
+        font-size: 13px;
+        color: var(--fg-secondary);
+        line-height: var(--lh-normal);
+
+        .pajak-toggle--disabled & { color: var(--fg-disabled); }
     }
 }

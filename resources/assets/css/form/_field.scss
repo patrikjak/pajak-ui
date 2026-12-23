@@ -29,25 +29,31 @@
         .pajak-field {
             display: grid;
             grid-template-columns: 160px 1fr;
-            grid-template-rows: auto auto;
+            grid-template-rows: auto auto auto;
             column-gap: var(--space-4);
             row-gap: 0;
             align-items: center;
 
             &__label {
                 grid-column: 1;
-                grid-row: 1 / -1;
+                grid-row: 2;
                 align-self: center;
             }
 
-            > :not(.pajak-field__label):not(.pajak-field__message) {
+            &__hint {
                 grid-column: 2;
                 grid-row: 1;
+                margin: 0 0 6px;
+            }
+
+            > :not(.pajak-field__label):not(.pajak-field__hint):not(.pajak-field__message) {
+                grid-column: 2;
+                grid-row: 2;
             }
 
             &__message {
                 grid-column: 2;
-                grid-row: 2;
+                grid-row: 3;
                 margin-top: var(--space-1);
             }
         }
@@ -56,9 +62,17 @@
             .pajak-field {
                 grid-template-columns: 1fr;
 
-                &__label        { grid-row: 1; align-self: auto; }
-                > :not(.pajak-field__label):not(.pajak-field__message) { grid-row: 2; }
-                &__message      { grid-row: 3; }
+                &__label,
+                &__hint,
+                &__message,
+                > :not(.pajak-field__label):not(.pajak-field__hint):not(.pajak-field__message) {
+                    grid-column: 1;
+                }
+
+                &__label   { grid-row: 1; margin-bottom: 6px; }
+                &__hint    { grid-row: 2; margin-top: -4px; }
+                > :not(.pajak-field__label):not(.pajak-field__hint):not(.pajak-field__message) { grid-row: 3; }
+                &__message { grid-row: 4; }
             }
         }
     }
@@ -96,14 +110,14 @@
     }
 
     &__title {
-        font-size: var(--fs-sm);
-        font-weight: var(--fw-bold);
+        font-size: var(--fs-base);
+        font-weight: var(--fw-semibold);
         color: var(--fg-primary);
     }
 
     &__description {
-        font-size: var(--fs-xs);
-        color: var(--fg-tertiary);
+        font-size: var(--fs-sm);
+        color: var(--fg-secondary);
         line-height: var(--lh-normal);
         margin-top: var(--space-1);
     }
@@ -135,10 +149,112 @@
     }
 }
 
+// ── Joined group ────────────────────────────────────────────────────────────
+// Fields share one frame, with the label and message inside each cell.
+.pajak-field-group--joined {
+    gap: 0;
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-md);
+    background: var(--bg-input);
+
+    .pajak-password { display: contents; }
+
+    .pajak-field-group--inline { gap: 0; }
+
+    .pajak-field {
+        position: relative;
+        align-self: stretch;
+        gap: 2px;
+        min-width: 0;
+        padding: 10px 14px;
+
+        &:has(:is(.pajak-input, .pajak-textarea, .pajak-select__chip-input, .pajak-select__trigger, .pajak-otp__box):focus,
+              .pajak-datepicker__trigger:focus-visible, .pajak-file__input:focus-visible, .is-open) {
+            z-index: 1;
+            border-radius: calc(var(--radius-md) - 1px);
+            box-shadow: 0 0 0 2px var(--border-focus);
+        }
+
+        &:has(> .pajak-field__message--error) {
+            z-index: 1;
+            border-radius: calc(var(--radius-md) - 1px);
+            box-shadow: 0 0 0 1px var(--color-error);
+
+            &:focus-within { box-shadow: 0 0 0 2px var(--color-error); }
+        }
+    }
+
+    .pajak-field__label {
+        font-size: 13px;
+        color: var(--fg-secondary);
+    }
+
+    .pajak-field__hint { margin-top: 0; }
+
+    // Dividers. A password with confirmation renders two fields inside one wrapper.
+    > * + .pajak-field,
+    > * + .pajak-field-group--inline,
+    > * + .pajak-password > .pajak-field,
+    .pajak-password > .pajak-field + .pajak-field { border-top: 1px solid var(--border-strong); }
+
+    &.pajak-field-group--inline > * + .pajak-field,
+    .pajak-field-group--inline > * + .pajak-field {
+        border-top: none;
+        border-left: 1px solid var(--border-strong);
+    }
+
+    // Controls give their own frame up to the cell. The repeated class outranks their open, focus and error states.
+    &.pajak-field-group--joined.pajak-field-group--joined {
+        .pajak-input,
+        .pajak-textarea,
+        .pajak-select__trigger,
+        .pajak-datepicker__trigger,
+        .pajak-file,
+        .pajak-input-wrap--affixed {
+            &, &:hover, &:focus, &:focus-within, &:focus:not(:disabled) {
+                padding-inline: 0;
+                background: none;
+                border: none;
+                box-shadow: none;
+            }
+        }
+
+        .pajak-input,
+        .pajak-select__trigger:not(.pajak-select__trigger--multi),
+        .pajak-datepicker__trigger,
+        .pajak-file,
+        .pajak-input-wrap--affixed { height: 28px; }
+    }
+
+    .pajak-select__trigger--multi { min-height: 28px; }
+
+    .pajak-textarea { padding-block: 4px; }
+
+    .pajak-input-wrap__icon,
+    .pajak-color-picker__swatch { left: 0; }
+
+    .pajak-input-wrap__toggle { right: 0; }
+
+    .pajak-input-wrap--has-icon:not(.pajak-input-wrap--affixed) .pajak-input { padding-left: 28px; }
+
+    .pajak-input-wrap--has-toggle .pajak-input { padding-right: 28px; }
+
+    @media (max-width: 540px) {
+        &.pajak-field-group--inline,
+        .pajak-field-group--inline { flex-direction: column; align-items: stretch; }
+
+        &.pajak-field-group--inline > * + .pajak-field,
+        .pajak-field-group--inline > * + .pajak-field {
+            border-left: none;
+            border-top: 1px solid var(--border-strong);
+        }
+    }
+}
+
 .pajak-field {
     display: flex;
     flex-direction: column;
-    gap: var(--space-1);
+    gap: 6px;
 
     // Checkbox / radio - shrink-wrap to content so the hit area is only the
     // visible control + label, not the full container width.
@@ -148,19 +264,48 @@
     }
 
     &__label {
-        font-size: var(--fs-xs);
-        font-weight: var(--fw-semibold);
+        font-size: var(--fs-sm);
+        font-weight: var(--fw-medium);
         color: var(--color-neutral-700);
-        letter-spacing: 0.02em;
+    }
+
+    &__optional {
+        font-weight: var(--fw-regular);
+        color: var(--fg-tertiary);
+    }
+
+    &__hint {
+        margin-top: -4px;
+        font-size: 13px;
+        line-height: var(--lh-normal);
+        color: var(--fg-secondary);
+        overflow-wrap: anywhere;
     }
 
     &__message {
-        font-size: var(--fs-xs);
+        font-size: 13px;
         line-height: var(--lh-normal);
         overflow-wrap: anywhere;
 
-        &--hint   { color: var(--color-neutral-400); }
-        &--error   { color: var(--color-error); }
-        &--success { color: var(--color-success); }
+        &--hint   { color: var(--fg-tertiary); }
+        &--error {
+            position: relative;
+            padding-left: 22px;
+            font-weight: var(--fw-medium);
+            color: var(--color-error);
+
+            &::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 2px;
+                width: 16px;
+                height: 16px;
+                background: currentColor;
+                mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm-.75 3.5h1.5v4.25h-1.5V4.5ZM8 12a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Z'/%3E%3C/svg%3E") center / contain no-repeat;
+            }
+        }
+
+        &--success { color: var(--color-success-dark); }
     }
 }

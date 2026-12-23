@@ -174,20 +174,26 @@ Compact 56 px bar with a hamburger button, title stack, and action icons.
 
 A mobile bottom navigation bar with icon + label tab items.
 
+It is a flat, full-width bar with one line on top; the active tab colours its part of that line. Icons always render at 22 px. The bar does not position itself, so dock it in your layout. It already leaves room for the phone's home indicator (needs `viewport-fit=cover` in the viewport meta tag).
+
+```css
+.pajak-tabbar { position: fixed; inset: auto 0 0; }
+```
+
 ```blade
 <x-pajak::nav-tab-bar>
-    <x-pajak::nav-tab label="Home" :active="true">
+    <x-pajak::nav-tab href="/" label="Home" :active="true">
         <x-slot:icon>
             <svg …>…</svg>
         </x-slot:icon>
     </x-pajak::nav-tab>
-    <x-pajak::nav-tab label="Returns">
+    <x-pajak::nav-tab href="/returns" label="Returns">
         <x-slot:icon>…</x-slot:icon>
     </x-pajak::nav-tab>
-    <x-pajak::nav-tab label="Docs" :dot="true">
+    <x-pajak::nav-tab href="/docs" label="Docs" :dot="true">
         <x-slot:icon>…</x-slot:icon>
     </x-pajak::nav-tab>
-    <x-pajak::nav-tab label="Profile">
+    <x-pajak::nav-tab href="/profile" label="Profile">
         <x-slot:icon>…</x-slot:icon>
     </x-pajak::nav-tab>
 </x-pajak::nav-tab-bar>
@@ -200,6 +206,7 @@ A mobile bottom navigation bar with icon + label tab items.
 | `label` | `string` | - | **Required.** Tab label text. |
 | `active` | `bool` | `false` | Marks this tab as selected. |
 | `dot` | `bool` | `false` | Small red notification dot overlaid on the icon. |
+| `href` | `string\|null` | `null` | Link URL. When set, the tab renders as an `<a>` and the active one gets `aria-current="page"`. Without it the tab is a `<div role="tab">` that needs your own script. |
 
 ## NavTab slots
 

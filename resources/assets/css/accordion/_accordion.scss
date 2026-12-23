@@ -3,8 +3,7 @@
 .pajak-acc {
     background: var(--bg-surface);
     border: 1px solid var(--border-default);
-    border-radius: 12px;
-    box-shadow: 0 1px 3px rgba(var(--color-primary-500-rgb), 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+    border-radius: var(--radius-lg);
     overflow: hidden;
 
     // ── Item ──────────────────────────────────────────────────────────────────
@@ -19,12 +18,11 @@
         &[open] > .pajak-acc__header {
             .pajak-acc__chev {
                 transform: rotate(180deg);
-                color: var(--color-primary-500);
+                color: var(--fg-primary);
             }
 
             .pajak-acc__lead-icon {
-                background: var(--color-primary-500);
-                color: var(--fg-on-primary);
+                color: var(--fg-primary);
             }
 
             .pajak-acc__plus::after {
@@ -32,8 +30,7 @@
             }
 
             .pajak-acc__plus {
-                background: var(--color-primary-500);
-                color: var(--fg-on-primary);
+                color: var(--fg-primary);
             }
         }
     }
@@ -49,7 +46,7 @@
         background: none;
         border: none;
         font-family: var(--font-body);
-        font-size: 14.5px;
+        font-size: var(--fs-base);
         font-weight: var(--fw-semibold);
         color: var(--color-neutral-900);
         cursor: pointer;
@@ -61,7 +58,7 @@
         }
 
         &:focus-visible {
-            outline: 2px solid var(--color-primary-500);
+            outline: 2px solid var(--border-focus);
             outline-offset: -2px;
         }
     }
@@ -69,16 +66,12 @@
     // ── Lead icon ─────────────────────────────────────────────────────────────
 
     &__lead-icon {
-        width: 32px;
-        height: 32px;
-        border-radius: 8px;
-        background: var(--color-primary-50);
-        color: var(--color-primary-700);
+        color: var(--fg-secondary);
         display: inline-flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        transition: background 150ms, color 150ms;
+        transition: color 150ms;
     }
 
     // ── Title stack ───────────────────────────────────────────────────────────
@@ -92,9 +85,9 @@
     }
 
     &__subtitle {
-        font-size: 12.5px;
-        font-weight: var(--fw-normal);
-        color: var(--color-neutral-400);
+        font-size: var(--fs-sm);
+        font-weight: var(--fw-regular);
+        color: var(--fg-tertiary);
     }
 
     // ── Badge / count ─────────────────────────────────────────────────────────
@@ -102,10 +95,10 @@
     &__badge {
         background: var(--color-neutral-50);
         color: var(--color-neutral-500);
-        font-size: 11.5px;
+        font-size: var(--fs-xs);
         font-weight: var(--fw-semibold);
         padding: 2px 9px;
-        border-radius: 9999px;
+        border-radius: var(--radius-full);
         line-height: 1.4;
         white-space: nowrap;
     }
@@ -113,7 +106,7 @@
     // ── Chevron ───────────────────────────────────────────────────────────────
 
     &__chev {
-        color: var(--color-neutral-300);
+        color: var(--fg-tertiary);
         flex-shrink: 0;
         transition: transform 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94), color 150ms;
     }
@@ -138,7 +131,7 @@
 
     &__panel-inner {
         padding: 12px 18px;
-        font-size: 13.5px;
+        font-size: var(--fs-sm);
         color: var(--color-neutral-600);
         line-height: 1.6;
 
@@ -152,7 +145,7 @@
         }
 
         a {
-            color: var(--color-primary-500);
+            color: var(--fg-link);
             text-decoration: none;
             font-weight: var(--fw-medium);
 
@@ -180,13 +173,13 @@
 
         .pajak-acc__header {
             padding: 14px 4px;
-            font-size: 14px;
+            font-size: var(--fs-sm);
 
             &:hover {
                 background: transparent;
 
                 .pajak-acc__title-stack > span:first-child {
-                    color: var(--color-primary-700);
+                    color: var(--fg-link);
                 }
             }
         }
@@ -199,7 +192,7 @@
     // ── Variant: FAQ ──────────────────────────────────────────────────────────
 
     &--faq {
-        border-radius: 16px;
+        border-radius: var(--radius-lg);
         padding: 6px 0;
 
         .pajak-acc__item {
@@ -223,14 +216,13 @@
             position: relative;
             width: 24px;
             height: 24px;
-            border-radius: 9999px;
-            background: var(--color-primary-50);
-            color: var(--color-primary-700);
+            border-radius: var(--radius-full);
+            color: var(--fg-secondary);
             flex-shrink: 0;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: background 150ms, color 150ms;
+            transition: color 150ms;
 
             &::before,
             &::after {
@@ -254,7 +246,7 @@
 
         .pajak-acc__panel-inner {
             padding: 12px 24px 18px;
-            font-size: 14.5px;
+            font-size: var(--fs-base);
             line-height: 1.65;
             max-width: 64ch;
         }
@@ -270,11 +262,11 @@
 
         .pajak-acc__item {
             border: 1px solid var(--border-default);
-            border-radius: 12px;
+            border-radius: var(--radius-lg);
             margin-bottom: 10px;
             background: var(--bg-surface);
             overflow: hidden;
-            transition: border-color 150ms, box-shadow 150ms;
+            transition: border-color 150ms;
 
             &:last-child {
                 margin-bottom: 0;
@@ -282,19 +274,12 @@
 
             &[open] {
                 border-color: var(--color-neutral-200);
-                box-shadow: 0 4px 12px rgba(var(--color-primary-500-rgb), 0.10);
-
-                > .pajak-acc__header {
-                    background: var(--color-primary-50);
-                    color: var(--color-primary-800);
-                }
             }
         }
 
         .pajak-acc__header {
-            background: var(--bg-page);
             padding: 14px 18px;
-            font-size: 14px;
+            font-size: var(--fs-sm);
 
             &:hover {
                 background: var(--color-neutral-50);

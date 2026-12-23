@@ -52,7 +52,7 @@ php artisan vendor:publish --tag=pajak-ui-sources
 
 ### Default
 
-White surface card with border and subtle shadow.
+White surface card with a border.
 
 ### Dashed
 

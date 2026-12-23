@@ -21,6 +21,10 @@ final class Number extends Input
         ?string $error = null,
         ?string $autocomplete = null,
         ?string $label = null,
+        ?string $hint = null,
+        bool $optional = false,
+        ?string $prefix = null,
+        ?string $suffix = null,
     ) {
         parent::__construct(
             $name,
@@ -35,6 +39,10 @@ final class Number extends Input
             $autocomplete,
             null,
             $label,
+            $hint,
+            $optional,
+            $prefix,
+            $suffix,
         );
     }
 

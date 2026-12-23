@@ -23,11 +23,11 @@
         font-size: var(--fs-sm);
         font-weight: var(--fw-semibold);
         margin-bottom: 2px;
+        color: var(--fg-primary);
     }
 
     &__message {
-        font-size: 12px;
-        opacity: 0.9;
+        color: var(--fg-secondary);
     }
 
     // ── Dismiss button ────────────────────────────────────────────────────────
@@ -50,40 +50,37 @@
         background: var(--color-info-light);
         color: var(--color-info-dark);
 
-        &.pajak-alert--outline { border-color: var(--color-info); }
+        &.pajak-alert--outline { background: var(--bg-surface); border-color: var(--color-info); }
     }
 
     &--success {
         background: var(--color-success-light);
         color: var(--color-success-dark);
 
-        &.pajak-alert--outline { border-color: var(--color-success); }
+        &.pajak-alert--outline { background: var(--bg-surface); border-color: var(--color-success); }
     }
 
     &--warning {
         background: var(--color-warning-light);
         color: var(--color-warning-dark);
 
-        &.pajak-alert--outline { border-color: var(--color-warning); }
+        &.pajak-alert--outline { background: var(--bg-surface); border-color: var(--color-warning); }
     }
 
     &--error {
         background: var(--color-error-light);
         color: var(--color-error-dark);
 
-        &.pajak-alert--outline { border-color: var(--color-error); }
-    }
-
-    // ── Outline modifier ──────────────────────────────────────────────────────
-    &--outline {
-        background: var(--bg-surface);
+        &.pajak-alert--outline { background: var(--bg-surface); border-color: var(--color-error); }
     }
 
     // ── Inline modifier ───────────────────────────────────────────────────────
     &--inline {
         padding: 8px 12px;
         border-radius: var(--radius-sm);
-        font-size: 12px;
+        font-size: 13px;
+
+        .pajak-alert__message { color: var(--fg-primary); }
 
         .pajak-alert__icon svg {
             width: 14px;

@@ -3,8 +3,7 @@
 .pajak-list {
     background: var(--bg-surface);
     border: 1px solid var(--border-default);
-    border-radius: 12px;
-    box-shadow: var(--shadow-sm);
+    border-radius: var(--radius-lg);
     overflow: hidden;
 
     // ── Row ───────────────────────────────────────────────────────────────────

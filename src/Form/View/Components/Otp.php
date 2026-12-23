@@ -7,9 +7,12 @@ namespace Pajak\Ui\Form\View\Components;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 use Pajak\Ui\Common\Enums\Size;
+use Pajak\Ui\Form\Concerns\DescribesField;
 
 final class Otp extends Component
 {
+    use DescribesField;
+
     public function __construct(
         public readonly string $name,
         public readonly int $length = 6,
@@ -21,6 +24,8 @@ final class Otp extends Component
         public readonly bool $autosubmit = false,
         public readonly bool $numeric = true,
         public readonly ?string $id = null,
+        public readonly ?string $hint = null,
+        public readonly bool $optional = false,
     ) {
     }
 

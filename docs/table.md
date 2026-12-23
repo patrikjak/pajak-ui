@@ -196,7 +196,7 @@ TextColumn::make('email')->label('Email')->sortable()
 
 ### StatusColumn
 
-Colored rounded pill.
+Colored dot followed by the label.
 
 ```php
 StatusColumn::make('status')->label('Status')->colors([
@@ -230,7 +230,7 @@ TwoLineColumn::make('client')->label('Client')->secondary('nip')
 
 ### BadgeColumn
 
-Small uppercase chip with optional color.
+Small tinted chip with optional color.
 
 ```php
 BadgeColumn::make('type')->label('Type')->colors([
@@ -421,11 +421,11 @@ ModalAction::make('edit')
 | `->inlineOnly()` | Show only as inline button (not in overflow menu) |
 | `->overflowOnly()` | Show only in the `…` overflow menu |
 | `->icon(string $icon)` | Heroicon component name (e.g. `'heroicon-o-eye'`) |
-| `->iconOnly()` | Render as a 28×28 icon button (requires `->icon()`); fades in on row hover; label becomes the native `title` tooltip |
+| `->iconOnly()` | Render as a 32×32 icon button (requires `->icon()`); fades in on row hover or keyboard focus and is always visible on touch screens; label becomes the native `title` tooltip |
 
 #### Icon-only inline actions
 
-Use `->icon()->iconOnly()` to render compact icon buttons that appear on row hover, matching the design system pattern. The `label` is still required - it becomes the `title` attribute for accessibility.
+Use `->icon()->iconOnly()` to render compact icon buttons that appear on row hover or focus, matching the design system pattern. The `label` is still required - it becomes the `title` attribute for accessibility.
 
 ```php
 ->actions([

@@ -82,7 +82,7 @@ use Pajak\Ui\Common\Enums\Segmented\SegmentedVariant;
 SegmentedVariant::Default   // subtle grey track, white selected card
 SegmentedVariant::Pill      // fully rounded (pill-shaped) track and options
 SegmentedVariant::Brand     // blue track, filled primary selected state
-SegmentedVariant::Bordered  // white track with border, tinted selected state
+SegmentedVariant::Bordered  // white track with border, grey selected state
 ```
 
 ## Sizes

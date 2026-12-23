@@ -15,6 +15,8 @@ final class Drawer extends Component
         public readonly DrawerSide $side = DrawerSide::Right,
         public readonly bool $open = false,
         public readonly bool $dismissible = true,
+        public readonly ?string $title = null,
+        public readonly ?string $description = null,
     ) {
     }
 

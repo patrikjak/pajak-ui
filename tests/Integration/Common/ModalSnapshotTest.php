@@ -146,4 +146,38 @@ final class ModalSnapshotTest extends TestCase
 
         $this->assertMatchesHtmlSnapshot($html);
     }
+
+    public function testTitleAndDescriptionAsAttributes(): void
+    {
+        $html = (string) $this->blade(
+            '<x-pajak::modal id="test-modal" title="Terms & privacy" description="Read before you continue." />',
+        );
+
+        $this->assertStringContainsString('<h3 class="pajak-modal__title">Terms &amp; privacy</h3>', $html);
+        $this->assertStringContainsString(
+            '<p class="pajak-modal__description">Read before you continue.</p>',
+            $html,
+        );
+        $this->assertDoesNotMatchRegularExpression('/<dialog[^>]*\s(title|description)=/', $html);
+        $this->assertMatchesHtmlSnapshot($html);
+    }
+
+    public function testTitleAndDescriptionAsSlots(): void
+    {
+        $html = (string) $this->blade(
+            <<<'BLADE'
+            <x-pajak::modal id="test-modal">
+                <x-slot:title>Terms <em>and</em> privacy</x-slot:title>
+                <x-slot:description>Read <strong>before</strong> you continue.</x-slot:description>
+            </x-pajak::modal>
+            BLADE,
+        );
+
+        $this->assertStringContainsString('<h3 class="pajak-modal__title">Terms <em>and</em> privacy</h3>', $html);
+        $this->assertStringContainsString(
+            '<p class="pajak-modal__description">Read <strong>before</strong> you continue.</p>',
+            $html,
+        );
+        $this->assertMatchesHtmlSnapshot($html);
+    }
 }

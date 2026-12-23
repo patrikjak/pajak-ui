@@ -5,10 +5,10 @@
     align-items: flex-start;
     gap: 14px;
     padding: 14px 18px;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     border: 1px solid transparent;
     font-family: var(--font-body);
-    font-size: 14px;
+    font-size: var(--fs-sm);
     line-height: 1.5;
 
     // ── Icon ──────────────────────────────────────────────────────────────────
@@ -31,7 +31,7 @@
     }
 
     &__title {
-        font-size: 14px;
+        font-size: var(--fs-sm);
         font-weight: var(--fw-semibold);
         color: var(--color-neutral-900);
         margin-bottom: 2px;
@@ -39,12 +39,12 @@
 
     &__text {
         color: var(--color-neutral-600);
-        font-size: 13.5px;
+        font-size: var(--fs-sm);
 
         a {
             color: inherit;
             text-decoration: underline;
-            text-decoration-color: rgba(0, 0, 0, 0.25);
+            text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
             font-weight: var(--fw-semibold);
             text-underline-offset: 2px;
 
@@ -59,7 +59,7 @@
     &__progress {
         margin-top: 8px;
         height: 6px;
-        background: rgba(0, 0, 0, 0.08);
+        background: color-mix(in srgb, currentColor 14%, transparent);
         border-radius: var(--radius-full);
         overflow: hidden;
 
@@ -101,7 +101,7 @@
 
         &:hover {
             opacity: 1;
-            background: rgba(0, 0, 0, 0.05);
+            background: color-mix(in srgb, currentColor 10%, transparent);
         }
     }
 
@@ -110,15 +110,15 @@
     &--info {
         background: var(--color-info-light);
         border-color: var(--color-primary-100);
-        color: var(--color-primary-800);
+        color: var(--fg-link-hover);
 
-        .pajak-banner__icon { color: var(--color-primary-700); }
+        .pajak-banner__icon { color: var(--fg-link); }
         .pajak-banner__title { color: var(--color-neutral-900); }
     }
 
     &--success {
         background: var(--color-success-light);
-        border-color: #BFE5CD;
+        border-color: color-mix(in srgb, var(--color-success) 28%, transparent);
         color: var(--color-success-dark);
 
         .pajak-banner__icon { color: var(--color-success); }
@@ -127,7 +127,7 @@
 
     &--warning {
         background: var(--color-warning-light);
-        border-color: #F6E2A5;
+        border-color: color-mix(in srgb, var(--color-warning) 28%, transparent);
         color: var(--color-warning-dark);
 
         .pajak-banner__icon { color: var(--color-warning); }
@@ -136,7 +136,7 @@
 
     &--error {
         background: var(--color-error-light);
-        border-color: #F6CFCD;
+        border-color: color-mix(in srgb, var(--color-error) 24%, transparent);
         color: var(--color-error-dark);
 
         .pajak-banner__icon { color: var(--color-error); }
@@ -148,25 +148,25 @@
         border-color: var(--border-default);
         color: var(--color-neutral-600);
 
-        .pajak-banner__icon { color: var(--color-neutral-400); }
+        .pajak-banner__icon { color: var(--fg-tertiary); }
         .pajak-banner__title { color: var(--color-neutral-900); }
     }
 
     &--promo {
-        background: linear-gradient(135deg, var(--color-primary-500) 0%, var(--color-primary-700) 100%);
+        background: var(--bg-primary);
         border-color: transparent;
         color: #fff;
-        padding: 18px 22px;
+        padding: 14px 18px;
 
         .pajak-banner__icon { color: #fff; }
 
         .pajak-banner__title {
             color: #fff;
-            font-size: 15px;
+            font-size: var(--fs-base);
         }
 
         .pajak-banner__text {
-            color: rgba(255, 255, 255, 0.85);
+            color: #FFFFFF;
 
             a {
                 color: #fff;
@@ -185,7 +185,7 @@
         border-right: none;
         border-top: none;
         padding: 10px 24px;
-        font-size: 13.5px;
+        font-size: var(--fs-sm);
         justify-content: center;
         text-align: center;
 

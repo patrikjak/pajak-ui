@@ -2,9 +2,7 @@
 
 <div class="pajak-password">
     <div class="pajak-field">
-        <label class="pajak-field__label" for="{{ $inputId() }}">
-            {{ $labelText() }}
-        </label>
+        @include('pajak::form.partials.field-label', ['for' => $inputId(), 'text' => $labelText()])
         <div @class(['pajak-input-wrap', sprintf('pajak-input-wrap--%s', $size->value), 'pajak-input-wrap--has-icon' => isset($icon) && $icon->isNotEmpty(), 'pajak-input-wrap--has-toggle' => $withToggle])>
             @isset($icon)
                 <span class="pajak-input-wrap__icon" aria-hidden="true">
@@ -21,7 +19,8 @@
                 @isset($value) value="{{ $value }}" @endisset
                 autocomplete="{{ $autocomplete }}"
                 @if($disabled) disabled @endif
-                {{ $attributes->except(['class', 'type', 'name', 'id', 'placeholder', 'value', 'disabled', 'autocomplete']) }}
+                {{ $ariaAttributes() }}
+                {{ $attributes->except(['class', 'type', 'name', 'id', 'placeholder', 'value', 'disabled', 'autocomplete', 'aria-describedby', 'aria-invalid']) }}
             >
 
             @if($withToggle)
@@ -40,7 +39,7 @@
         </div>
 
         @if(filled($error))
-            <x-pajak-form::field-message>{{ $error }}</x-pajak-form::field-message>
+            <x-pajak-form::field-message :id="$errorId()">{{ $error }}</x-pajak-form::field-message>
         @endif
     </div>
 
@@ -63,6 +62,7 @@
                     id="{{ $confirmationId() }}"
                     @isset($confirmationPlaceholder) placeholder="{{ $confirmationPlaceholder }}" @endisset
                     autocomplete="{{ $confirmationAutocomplete }}"
+                    @if($confirmationErrorId() !== null) aria-describedby="{{ $confirmationErrorId() }}" aria-invalid="true" @endif
                     @if($disabled) disabled @endif
                 >
 
@@ -82,7 +82,7 @@
             </div>
 
             @if(filled($confirmationError))
-                <x-pajak-form::field-message>{{ $confirmationError }}</x-pajak-form::field-message>
+                <x-pajak-form::field-message :id="$confirmationErrorId()">{{ $confirmationError }}</x-pajak-form::field-message>
             @endif
         </div>
     @endif

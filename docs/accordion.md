@@ -63,10 +63,10 @@ PajakAccordion.initAll();
 
 | Value | Description |
 |-------|-------------|
-| `AccordionVariant::Default` | White card with border, shadow, and dividers |
+| `AccordionVariant::Default` | White card with border and dividers |
 | `AccordionVariant::Flush` | Borderless, sits inside a parent surface |
 | `AccordionVariant::Faq` | Larger spacing, plus/minus CSS icon, suited for FAQs |
-| `AccordionVariant::Filled` | Each item is its own card; header tints on open |
+| `AccordionVariant::Filled` | Each item is its own card; border darkens on open |
 
 ---
 
@@ -84,7 +84,7 @@ PajakAccordion.initAll();
 | Slot | Description |
 |------|-------------|
 | `$slot` (default) | Panel content - arbitrary HTML |
-| `$icon` | Optional leading icon (SVG); renders in a coloured icon box |
+| `$icon` | Optional leading icon (SVG); renders before the title |
 
 ### With leading icon
 

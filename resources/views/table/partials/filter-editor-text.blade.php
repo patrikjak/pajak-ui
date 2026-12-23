@@ -3,7 +3,7 @@
 <div class="pajak-table-filter-editor__inner">
     <p class="pajak-table-filter-editor__label">{{ $filter->getLabel() }}</p>
     <div class="pajak-select-wrap pajak-select-wrap--default" data-pajak-select data-pajak-filter-operator-select>
-        <select class="pajak-select__native" data-pajak-filter-operator>
+        <select class="pajak-select__native" data-pajak-filter-operator aria-label="{{ $filter->getLabel() }}">
             @foreach(TextOperator::cases() as $operator)
                 <option value="{{ $operator->value }}">{{ $operator->label() }}</option>
             @endforeach
@@ -19,6 +19,7 @@
         class="pajak-input pajak-input--sm"
         data-pajak-filter-value
         placeholder="{{ $filter->getLabel() }}"
+        aria-label="{{ $filter->getLabel() }}"
     >
     <button type="button" class="pajak-table-filter-editor__apply" data-pajak-filter-apply>
         {{ __('pajak::ui.common.apply') }}

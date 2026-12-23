@@ -155,7 +155,7 @@ Method::Delete // <form method="POST"> + @method('DELETE')
 
 Every `<x-pajak-form::form>` submits asynchronously via `fetch` - no page refresh. The submit button shows an arc spinner while the request is in-flight and is re-enabled once it completes.
 
-**Validation errors (HTTP 422)** are parsed and displayed inline, attached to the matching field's `.pajak-field` wrapper. Each error removes itself as soon as the user changes the input. Error keys are matched to inputs by `name`: `field` → `name="field"` / `name="field[]"`; a dotted key `a.b` (or `a.b.c`) → `name="a[b]"` (`name="a[b][c]"`); and a numeric last segment `a.N` → the *N*th (0-based) `name="a[]"` input in the form. **Any failed response** (422 or otherwise) whose error key doesn't match any `[name="..."]` input in the form (e.g. a validation error keyed on a URL segment rather than a form field, or a 403/404/500 with no fields at all) falls back to a toast: the response's `toast` object if present, otherwise its top-level `message` (which Laravel's `ValidationException` always populates on 422, and which most exception handlers set on other error responses too) is shown as an error toast. Opt out entirely with `data-no-toast` on the `<form>`.
+**Validation errors (HTTP 422)** are parsed and displayed inline, attached to the matching field's `.pajak-field` wrapper. Each error removes itself as soon as the user changes the input. The input gets `aria-invalid` and `aria-describedby` for as long as the error is shown. Error keys are matched to inputs by `name`: `field` → `name="field"` / `name="field[]"`; a dotted key `a.b` (or `a.b.c`) → `name="a[b]"` (`name="a[b][c]"`); and a numeric last segment `a.N` → the *N*th (0-based) `name="a[]"` input in the form. **Any failed response** (422 or otherwise) whose error key doesn't match any `[name="..."]` input in the form (e.g. a validation error keyed on a URL segment rather than a form field, or a 403/404/500 with no fields at all) falls back to a toast: the response's `toast` object if present, otherwise its top-level `message` (which Laravel's `ValidationException` always populates on 422, and which most exception handlers set on other error responses too) is shown as an error toast. Opt out entirely with `data-no-toast` on the `<form>`.
 
 **On success**, the form checks for a `data-redirect` attribute and performs a hard redirect if present. Otherwise it fires a `pajak:form:success` event on the form element. A response's `toast` key would never have time to render before the redirect's navigation, so it's stashed via [`PajakToast.stashForRedirect()`](toast.md#pajaktoaststashforredirectoptions) and shown automatically once the next page loads instead.
 
@@ -282,6 +282,15 @@ Use it whenever you need to group fields outside of a `<x-pajak-form::form>` - f
     <x-pajak-form::select name="title" label="Title" :options="$titles" />
 </x-pajak-form::group>
 
+{{-- Joined - related fields share one frame, with labels inside. Nest an inline group for a split row --}}
+<x-pajak-form::group :joined="true">
+    <x-pajak-form::input name="street" label="Street" />
+    <x-pajak-form::group :inline="true">
+        <x-pajak-form::input name="postcode" label="Postcode" />
+        <x-pajak-form::input name="city" label="City" />
+    </x-pajak-form::group>
+</x-pajak-form::group>
+
 {{-- Mix any field types --}}
 <x-pajak-form::group>
     <x-pajak-form::input name="email" label="Email" />
@@ -300,6 +309,7 @@ Use it whenever you need to group fields outside of a `<x-pajak-form::form>` - f
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `inline` | `bool` | `false` | When `true`, fields are laid out in a horizontal row with equal widths |
+| `joined` | `bool` | `false` | Puts the fields into one shared frame. Best for short related sets such as an address. Inline rows stack below 540px, and field sizes are ignored |
 
 **Slot:** `$slot` - any form components or arbitrary HTML.
 
@@ -366,6 +376,11 @@ A text input with optional label, icon slot, size, and state modifiers.
     </x-slot:icon>
 </x-pajak-form::input>
 
+{{-- Hint, optional marker, prefix and suffix --}}
+<x-pajak-form::input name="vat" label="VAT number" hint="Two letters, then 10 digits" />
+<x-pajak-form::input name="nickname" label="Nickname" :optional="true" />
+<x-pajak-form::number name="rate" label="Hourly rate" prefix="€" suffix="per hour" />
+
 {{-- Disabled --}}
 <x-pajak-form::input name="ref" label="Reference" value="READ-001" disabled />
 
@@ -385,6 +400,10 @@ A text input with optional label, icon slot, size, and state modifiers.
 | `disabled` | `bool` | `false` | Disables the input |
 | `id` | `string\|null` | `null` | Overrides the default `id` (falls back to `name`) |
 | `error` | `string\|null` | `null` | Error message shown below the input; automatically sets `state` to `error` |
+| `hint` | `string\|null` | `null` | Help text between the label and the control, linked with `aria-describedby` |
+| `optional` | `bool` | `false` | Shows a translated "optional" after the label |
+| `prefix` | `string\|null` | `null` | Text inside the field before the value, e.g. `€` or `https://`. Not submitted |
+| `suffix` | `string\|null` | `null` | Text inside the field after the value, e.g. `days`. Not submitted |
 | `autocomplete` | `string\|null` | `null` | Value for the `autocomplete` attribute. When `null`, the attribute is omitted |
 | `pattern` | `string\|null` | `null` | HTML `pattern` attribute regex. When `null`, the attribute is omitted |
 
@@ -445,6 +464,8 @@ A password input with an inline label and an optional inline confirmation field.
 | `disabled` | `bool` | `false` | Disables both fields |
 | `id` | `string\|null` | `null` | Overrides the primary field `id` (falls back to `name`) |
 | `error` | `string\|null` | `null` | Error message shown below the primary field; automatically sets `state` to `error` |
+| `hint` | `string\|null` | `null` | Help text between the label and the control, linked with `aria-describedby` |
+| `optional` | `bool` | `false` | Shows a translated "optional" after the label |
 | `autocomplete` | `string` | `'new-password'` | `autocomplete` for the primary field |
 
 | Slot | Description |
@@ -484,6 +505,8 @@ A segmented input for verification codes: one box per character, feeding a singl
 | `length` | `int` | `6` | Number of boxes (at least 1) |
 | `label` | `string\|null` | `null` | Group label. Falls back to the locale translation (`pajak::ui.form.otp.label`) |
 | `error` | `string\|null` | `null` | Error message shown below the boxes; also puts them in the error state |
+| `hint` | `string\|null` | `null` | Help text between the label and the control, linked with `aria-describedby` |
+| `optional` | `bool` | `false` | Shows a translated "optional" after the label |
 | `autofocus` | `bool` | `false` | Focuses the first box on page load |
 | `disabled` | `bool` | `false` | Disables the boxes and the hidden field |
 | `size` | `Size` | `Size::Md` | `Sm` \| `Md` \| `Lg` box size |
@@ -531,7 +554,7 @@ A convenience wrapper around `<x-pajak-form::input>` with `type="email"`.
 <x-pajak-form::email name="email" label="Email" placeholder="you@example.com" />
 ```
 
-Accepts all the same props as [Input](#input) except `type`. Defaults `autocomplete` to `'email'`.
+Accepts all the same props as [Input](#input) except `type`, `prefix` and `suffix`. Defaults `autocomplete` to `'email'`.
 
 ---
 
@@ -633,6 +656,8 @@ A resizable multi-line text input with an optional label.
 | `rows` | `int` | `4` | Number of visible rows |
 | `id` | `string\|null` | `null` | Overrides the default `id` (falls back to `name`) |
 | `error` | `string\|null` | `null` | Error message shown below the textarea; automatically sets `state` to `error` |
+| `hint` | `string\|null` | `null` | Help text between the label and the control, linked with `aria-describedby` |
+| `optional` | `bool` | `false` | Shows a translated "optional" after the label |
 
 ---
 
@@ -743,6 +768,8 @@ The dropdown filter (the search input of a searchable select, or the typed text 
 | `disabled` | `bool` | `false` | Disables the select |
 | `id` | `string\|null` | `null` | Overrides the default `id` (falls back to `name`) |
 | `error` | `string\|null` | `null` | Error message shown below the select; automatically sets `state` to `error` |
+| `hint` | `string\|null` | `null` | Help text between the label and the control, linked with `aria-describedby` |
+| `optional` | `bool` | `false` | Shows a translated "optional" after the label |
 | `disabled-options` | `array` | `[]` | Option values (keys of `options`) to render as disabled `<option>` entries, including ones nested inside an `<optgroup>` |
 | `keywords` | `array` | `[]` | Extra search terms per option value (`value => string\|string[]`), rendered as `data-keywords` and matched by the dropdown filter next to the label |
 
@@ -756,13 +783,15 @@ The trigger follows the ARIA combobox pattern. The dropdown options support full
 |-----|--------|
 | `Enter` / `Space` | Open / close the dropdown from the trigger |
 | `Escape` | Close the dropdown and return focus to the trigger |
-| `↓` (on trigger or search input) | Move focus into the options list |
+| `↓` (on trigger or search input) | Open the dropdown if closed, then move focus to the selected (or first) option. A searchable select focuses its search box first |
 | `↑` / `↓` (in dropdown) | Move focus between options |
 | `Home` / `End` | Jump to first / last option |
 | `Enter` (on focused option) | Select the option |
 | `Backspace` (multi, empty input) | Remove the last chip; announces removal to screen readers |
 
 In multiselect, chip removal (via the × button or Backspace) is announced to screen readers via a live region.
+
+The native `<select>` stays in the form but leaves the tab order. Its label, `aria-describedby` and `aria-invalid` are carried over to the visible control, and focus sent to it (label click, browser validation) moves there too.
 
 ### JS initialisation
 
@@ -791,6 +820,9 @@ An accessible on/off switch (`role="switch"`). Emits a `pajak:toggle` custom eve
 {{-- Sizes: sm | md (default) | lg --}}
 <x-pajak-form::toggle name="beta" label="Beta features" size="sm" />
 
+{{-- Setting row with a description --}}
+<x-pajak-form::toggle name="remind" label="Remind late payers" description="3 days after the due date" :row="true" />
+
 {{-- Disabled --}}
 <x-pajak-form::toggle name="locked" label="Locked" checked disabled />
 ```
@@ -804,6 +836,8 @@ An accessible on/off switch (`role="switch"`). Emits a `pajak:toggle` custom eve
 | `label` | `string\|null` | `null` | Label text shown beside the toggle |
 | `id` | `string\|null` | `null` | Overrides the default `id` (falls back to `name`) |
 | `error` | `string\|null` | `null` | Error message shown below the toggle |
+| `description` | `string\|null` | `null` | Secondary text under the label |
+| `row` | `bool` | `false` | Setting row: text on the left, switch on the right edge |
 
 **Slot:** `$slot` - additional content rendered inside the `<label>`.
 
@@ -956,6 +990,8 @@ A hex colour field with a round swatch. Clicking the swatch opens a picker panel
 | `disabled` | `bool` | `false` | Disables the swatch, the presets and the text input |
 | `id` | `string\|null` | `null` | Overrides the default `id` (falls back to `name`) |
 | `error` | `string\|null` | `null` | Error message shown below the field; sets the error state |
+| `hint` | `string\|null` | `null` | Help text between the label and the control, linked with `aria-describedby` |
+| `optional` | `bool` | `false` | Shows a translated "optional" after the label |
 
 The text input has `pattern="^#[0-9A-Fa-f]{6}$"` and `maxlength="7"`. Validate server-side as well (e.g. `'regex:/^#[0-9A-Fa-f]{6}$/'`).
 
@@ -1249,6 +1285,8 @@ A styled `<input type="file">`. Requires JS - the filename updates via `PajakFil
 | `disabled` | `bool` | `false` | Disables the input |
 | `id` | `?string` | `null` | Overrides the HTML `id` (defaults to `name`) |
 | `error` | `?string` | `null` | Error message - sets state to `State::Error` automatically |
+| `hint` | `string\|null` | `null` | Help text between the label and the control, linked with `aria-describedby` |
+| `optional` | `bool` | `false` | Shows a translated "optional" after the label |
 | `accept` | `?string` | `null` | `accept` attribute passed to the native input |
 | `placeholder` | `?string` | `null` | Text shown before a file is chosen; defaults to the `pajak::ui.form.file.placeholder` translation |
 

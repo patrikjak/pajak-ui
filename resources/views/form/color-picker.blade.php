@@ -3,9 +3,7 @@
     data-pajak-color-picker
     @if($swatchColor() !== null) style="--pajak-color: {{ $swatchColor() }}" @endif
 >
-    @isset($label)
-        <label class="pajak-field__label" for="{{ $inputId() }}">{{ $label }}</label>
-    @endisset
+    @include('pajak::form.partials.field-label', ['for' => $inputId(), 'text' => $label])
 
     <div @class(['pajak-input-wrap', 'pajak-input-wrap--has-icon', "pajak-input-wrap--$size->value"])>
         @unless($inline)
@@ -33,7 +31,8 @@
             @isset($value) value="{{ $value }}" @endisset
             @if($disabled) disabled @endif
             data-pajak-color-text
-            {{ $attributes->except(['class', 'type', 'name', 'id', 'placeholder', 'value', 'disabled', 'pattern', 'maxlength']) }}
+            {{ $ariaAttributes() }}
+            {{ $attributes->except(['class', 'type', 'name', 'id', 'placeholder', 'value', 'disabled', 'pattern', 'maxlength', 'aria-describedby', 'aria-invalid']) }}
         >
 
         @unless($inline)
@@ -46,6 +45,6 @@
     @endif
 
     @if(filled($error))
-        <x-pajak-form::field-message>{{ $error }}</x-pajak-form::field-message>
+        <x-pajak-form::field-message :id="$errorId()">{{ $error }}</x-pajak-form::field-message>
     @endif
 </div>

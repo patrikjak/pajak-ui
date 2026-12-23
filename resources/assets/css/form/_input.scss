@@ -4,24 +4,26 @@
     font-weight: var(--fw-regular);
     color: var(--fg-primary);
     background: var(--bg-input);
-    border: 1.5px solid var(--border-default);
+    border: 1px solid var(--border-control);
     border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-xs);
     outline: none;
     transition:
         border-color var(--duration-micro) var(--ease-out),
         box-shadow var(--duration-micro) var(--ease-out);
 
-    &::placeholder { color: var(--color-neutral-300); }
+    &::placeholder { color: var(--fg-tertiary); }
 
-    &:hover:not(:disabled) { border-color: var(--color-primary-200); }
+    &:hover:not(:disabled) { border-color: var(--fg-tertiary); }
 
     &:focus:not(:disabled) { border-color: var(--border-focus); }
 
     &:disabled {
         background: var(--color-neutral-50);
+        border-color: var(--border-strong);
         color: var(--fg-disabled);
         cursor: not-allowed;
+
+        &::placeholder { color: var(--fg-disabled); }
     }
 }
 
@@ -41,7 +43,7 @@
         left: 10px;
         display: flex;
         align-items: center;
-        color: var(--color-neutral-300);
+        color: var(--fg-tertiary);
         pointer-events: none;
 
         svg, i { width: 16px; height: 16px; }
@@ -50,6 +52,73 @@
     &--has-icon .pajak-input { padding-left: 34px; }
 
     &--has-toggle .pajak-input { padding-right: 38px; }
+
+    // ── Prefix / suffix ─────────────────────────────────────────────────────
+    // The wrap takes over the frame, so the text sits inside the field.
+    &--affixed {
+        gap: 6px;
+        padding: 0 12px;
+        background: var(--bg-input);
+        border: 1px solid var(--border-control);
+        border-radius: var(--radius-sm);
+        transition:
+            border-color var(--duration-micro) var(--ease-out),
+            box-shadow var(--duration-micro) var(--ease-out);
+
+        &:hover { border-color: var(--fg-tertiary); }
+
+        &:focus-within {
+            border-color: var(--border-focus);
+            box-shadow: var(--shadow-field);
+        }
+
+        &:has(.pajak-input--success) {
+            border-color: var(--color-success);
+
+            &:focus-within { box-shadow: 0 0 0 1px var(--color-success); }
+        }
+
+        &:has(.pajak-input--error) {
+            border-color: var(--color-error);
+
+            &:focus-within { box-shadow: var(--shadow-field-error); }
+        }
+
+        &:has(.pajak-input:disabled) {
+            background: var(--color-neutral-50);
+            border-color: var(--border-strong);
+        }
+
+        &.pajak-input-wrap--sm { height: 32px; padding: 0 10px; }
+        &.pajak-input-wrap--md { height: 38px; }
+        &.pajak-input-wrap--lg { height: 46px; padding: 0 14px; }
+
+        .pajak-input {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            padding: 0;
+            background: none;
+            border: none;
+
+            &:focus:not(:disabled) { box-shadow: none; }
+        }
+
+        .pajak-input-wrap__icon { position: static; }
+    }
+
+    &__affix {
+        flex-shrink: 0;
+        font-size: var(--fs-sm);
+        color: var(--fg-secondary);
+        white-space: nowrap;
+        cursor: text;
+
+        .pajak-input-wrap:has(.pajak-input:disabled) & {
+            color: var(--fg-disabled);
+            cursor: not-allowed;
+        }
+    }
 
     &__toggle {
         position: absolute;
@@ -61,7 +130,7 @@
         background: none;
         border: none;
         cursor: pointer;
-        color: var(--color-neutral-300);
+        color: var(--fg-tertiary);
         transition: color var(--duration-micro) var(--ease-out);
 
         &:hover { color: var(--fg-primary); }
@@ -87,10 +156,10 @@
     &--lg { height: 46px; padding: 11px 14px; font-size: var(--fs-base); }
 
     &--error   { border-color: var(--color-error); }
-    &--error:focus:not(:disabled)   { border-color: var(--color-error); box-shadow: 0 0 0 3px rgba(var(--color-error-rgb), 0.12); }
+    &--error:focus:not(:disabled)   { border-color: var(--color-error); box-shadow: var(--shadow-field-error); }
     &--success { border-color: var(--color-success); }
-    &--success:focus:not(:disabled) { border-color: var(--color-success); box-shadow: 0 0 0 3px rgba(var(--color-success-rgb), 0.12); }
-    &--default:focus:not(:disabled) { box-shadow: 0 0 0 3px rgba(var(--color-primary-500-rgb), 0.14); }
+    &--success:focus:not(:disabled) { border-color: var(--color-success); box-shadow: 0 0 0 1px var(--color-success); }
+    &--default:focus:not(:disabled) { box-shadow: var(--shadow-field); }
 }
 
 .pajak-textarea {
@@ -102,8 +171,18 @@
     min-height: 80px;
 
     &--error   { border-color: var(--color-error); }
-    &--error:focus:not(:disabled)   { border-color: var(--color-error); box-shadow: 0 0 0 3px rgba(var(--color-error-rgb), 0.12); }
+    &--error:focus:not(:disabled)   { border-color: var(--color-error); box-shadow: var(--shadow-field-error); }
     &--success { border-color: var(--color-success); }
-    &--success:focus:not(:disabled) { border-color: var(--color-success); box-shadow: 0 0 0 3px rgba(var(--color-success-rgb), 0.12); }
-    &--default:focus:not(:disabled) { box-shadow: 0 0 0 3px rgba(var(--color-primary-500-rgb), 0.14); }
+    &--success:focus:not(:disabled) { border-color: var(--color-success); box-shadow: 0 0 0 1px var(--color-success); }
+    &--default:focus:not(:disabled) { box-shadow: var(--shadow-field); }
+}
+
+// iOS zooms the page when a focused field has text under 16px
+@media (max-width: 767px) {
+    .pajak-input,
+    .pajak-textarea {
+        &, &--sm, &--md, &--lg { font-size: 16px; }
+    }
+
+    .pajak-input-wrap__affix { font-size: 16px; }
 }

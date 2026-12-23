@@ -24,25 +24,37 @@ The package ships a `[data-theme="dark"]` CSS block in `variables.scss` that re-
 
 | Alias | Light | Dark |
 |-------|-------|------|
-| `--bg-page` | `#F7F9FF` | `#0B0F1A` |
-| `--bg-surface` | `#FFFFFF` | `#151B2C` |
-| `--bg-elevated` | `#FFFFFF` | `#1F2740` |
-| `--bg-input` | `--bg-surface` | `#0B0F1A` |
-| `--bg-primary` | `#5386E4` | `#5386E4` |
-| `--border-default` | `#E2E8F4` | `rgba(255,255,255,0.08)` |
-| `--border-strong` | `#C8D2E8` | `rgba(255,255,255,0.14)` |
-| `--border-focus` | `#5386E4` | `#84A5E7` |
-| `--fg-primary` | `#1A1F2E` | `#EEF2FB` |
-| `--fg-secondary` | `#45566D` | `#A4B3D0` |
-| `--fg-tertiary` | `#7F93B5` | `#7F93B5` |
-| `--fg-disabled` | `#A4B3D0` | `#45566D` |
+| `--bg-page` | `#FAFAFB` | `#0F1012` |
+| `--bg-surface` | `#FFFFFF` | `#17181B` |
+| `--bg-elevated` | `#FFFFFF` | `#1F2024` |
+| `--bg-input` | `--bg-surface` | `#0F1012` |
+| `--bg-primary` | `#3366CC` | `#3F6FCA` |
+| `--bg-primary-hover` | `#1E4A9E` | `#3366CC` |
+| `--bg-danger` | `#D3302C` | `#C93A37` |
+| `--bg-ink` | `#16181D` | `#1F2024` |
+| `--border-default` | `#E4E6EA` | `rgba(255,255,255,0.10)` |
+| `--border-strong` | `#D0D3D9` | `rgba(255,255,255,0.18)` |
+| `--border-focus` | `#3366CC` | `#84A5E7` |
+| `--fg-primary` | `#16181D` | `#F4F5F7` |
+| `--fg-secondary` | `#474C56` | `#B9BDC6` |
+| `--fg-tertiary` | `#676D79` | `#9A9FAA` |
+| `--fg-disabled` | `#9EA3AD` | `#6E737D` |
+| `--fg-link` | `#3366CC` | `#84A5E7` |
 | `--color-success` | `#27AE60` | `#3DD68C` |
-| `--color-warning` | `#F5A623` | `#F7B955` |
-| `--color-error` | `#E53935` | `#FF6B68` |
+| `--color-warning` | `#C77C08` | `#F7B955` |
+| `--color-error` | `#D3302C` | `#FF6B68` |
+
+### Always-dark surfaces
+
+The dark navbar and sidebar variants use `--bg-ink`, `--bg-ink-hover`, `--border-ink`, `--fg-on-ink` and `--fg-on-ink-muted`, so they stay dark in both themes.
+
+### Focus rings
+
+`--shadow-focus` is the ring for buttons, checkboxes and other controls; `--shadow-field` is the softer halo for text fields. Both have an `-error` version.
 
 ### Input backgrounds
 
-Form controls (`input`, `textarea`, `select`, `checkbox`, `radio`) use `--bg-input` rather than `--bg-surface`. In dark mode this resolves to the page background (`#0B0F1A`) so controls sit visually inset below the card surface - matching the design.
+Form controls (`input`, `textarea`, `select`, `checkbox`, `radio`) use `--bg-input` rather than `--bg-surface`. In dark mode this resolves to the page background (`#0F1012`) so controls sit visually inset below the card surface - matching the design.
 
 ## Toggling at runtime
 

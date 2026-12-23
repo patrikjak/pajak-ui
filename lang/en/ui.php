@@ -13,6 +13,7 @@ return [
     ],
 
     'form' => [
+        'optional' => 'optional',
         'submit' => 'Submit',
         'select' => [
             'placeholder' => 'Select option',
@@ -64,14 +65,14 @@ return [
     ],
 
     'error_page' => [
-        'maintenance_progress' => 'Maintenance progress',
+        'label' => 'Error :code',
         '404' => [
             'title' => 'Page not found',
             'description' => "The page you're looking for has moved, been deleted, or never existed. Double-check the URL or head back to the dashboard.",
         ],
         '500' => [
             'title' => 'Something went wrong',
-            'description' => 'We hit an unexpected snag on our end. Our team has been automatically notified and is working on a fix. Try refreshing in a moment.',
+            'description' => 'An unexpected error on our side stopped this page from loading. Try refreshing it in a moment.',
         ],
         '403' => [
             'title' => 'Access denied',
@@ -79,11 +80,11 @@ return [
         ],
         '401' => [
             'title' => 'Session expired',
-            'description' => "Your session timed out for security. Sign in again to continue \u{2014} your progress has been saved and you'll pick up right where you left off.",
+            'description' => 'Your session timed out for security. Sign in again to continue.',
         ],
         '503' => [
             'title' => 'Back very shortly',
-            'description' => "We're performing scheduled maintenance to improve reliability and performance. Sit tight \u{2014} we'll be up again in just a few minutes.",
+            'description' => 'The site is down for maintenance. Please check again in a little while.',
         ],
     ],
 

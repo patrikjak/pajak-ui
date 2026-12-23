@@ -1,6 +1,6 @@
 # Card
 
-A surface container for presenting grouped content. Supports an optional kicker label, title, body, and footer slot. Lifts on hover via a CSS transition.
+A surface container for presenting grouped content. Supports an optional kicker label, title, body, and footer slot. The border darkens on hover.
 
 > All components support dark mode - see [dark-mode.md](dark-mode.md).
 
@@ -72,7 +72,7 @@ Renders with a primary-colour background. Text inside `$kicker` and `$title` slo
 
 ## Static (non-interactive) usage
 
-For a card that isn't a clickable dashboard tile - e.g. a stacked settings/profile section - disable the hover-lift and use the wider title spacing meant for a heading-then-fields layout instead of a tight title-then-value stack.
+For a card that isn't a clickable dashboard tile - e.g. a stacked settings/profile section - disable the hover state and use the wider title spacing meant for a heading-then-fields layout instead of a tight title-then-value stack.
 
 ```blade
 <x-pajak::card :interactive="false">
@@ -85,7 +85,7 @@ For a card that isn't a clickable dashboard tile - e.g. a stacked settings/profi
 
 ## Icon header variant
 
-Provide an `icon` slot to get the settings-style layout: a 34 × 34 coloured icon badge next to the title and `subtitle`, a divider, the body, and an optional right-aligned footer for actions. The badge colour is set with a `variant` attribute on the slot: `primary` (default), `green` or `amber`.
+Provide an `icon` slot to get the settings-style layout: a coloured icon next to the title and `subtitle`, the body, and an optional right-aligned footer for actions. The icon colour is set with a `variant` attribute on the slot: `primary` (default), `green` or `amber`.
 
 ```blade
 <x-pajak::card :interactive="false">
@@ -103,7 +103,7 @@ Provide an `icon` slot to get the settings-style layout: a 34 × 34 coloured ico
 </x-pajak::card>
 ```
 
-`kicker` is not rendered in this layout. Pass `:interactive="false"` for a stacked settings card without the hover-lift.
+`kicker` is not rendered in this layout. Pass `:interactive="false"` for a stacked settings card without the hover state.
 
 ---
 
@@ -112,13 +112,13 @@ Provide an `icon` slot to get the settings-style layout: a 34 × 34 coloured ico
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `variant` | `CardVariant` | `CardVariant::Default` | `Default` (white surface) or `Accent` (primary fill) |
-| `interactive` | `bool` | `true` | When `false`, removes the hover-lift and widens the title's bottom margin, for non-clickable, non-dashboard cards |
+| `interactive` | `bool` | `true` | When `false`, removes the hover state and widens the title's bottom margin, for non-clickable, non-dashboard cards |
 
 ## Slots
 
 | Slot | Description |
 |------|-------------|
-| `$kicker` | Small uppercase label above the title (e.g. a category or metric name) |
+| `$kicker` | Small label above the title (e.g. a category or metric name) |
 | `$title` | Card heading |
 | `$subtitle` | Muted line below the title (beside the icon in the icon-header layout) |
 | `$icon` | Coloured icon badge - switches the card to the icon-header layout. Takes a `variant` attribute: `primary` (default) / `green` / `amber` (`CardIconVariant`) |

@@ -9,7 +9,7 @@ Quick reference for selecting the right component. Each entry lists the Blade ta
 | Component | Blade tag | Purpose | Key props |
 |-----------|-----------|---------|-----------|
 | Form wrapper | `<x-pajak-form::form>` | AJAX-aware `<form>` with CSRF, method spoofing, and submit handling | `action`, `method`, `id` |
-| Input | `<x-pajak-form::input>` | Generic text input | `name`, `label`, `type`, `value`, `disabled`, `error` |
+| Input | `<x-pajak-form::input>` | Generic text input | `name`, `label`, `type`, `value`, `disabled`, `hint`, `optional`, `prefix`, `suffix`, `error` |
 | Email input | `<x-pajak-form::email>` | Email-typed input | `name`, `label`, `value`, `error` |
 | Password input | `<x-pajak-form::password>` | Password with show/hide toggle | `name`, `label`, `error` |
 | One-time code | `<x-pajak-form::otp>` | Segmented verification-code input (one box per character, posts one value) | `name`, `length`, `numeric`, `autosubmit`, `error` |
@@ -18,7 +18,7 @@ Quick reference for selecting the right component. Each entry lists the Blade ta
 | URL input | `<x-pajak-form::url>` | URL-typed input | `name`, `label`, `value` |
 | Textarea | `<x-pajak-form::textarea>` | Multi-line text input | `name`, `label`, `rows`, `error` |
 | Select | `<x-pajak-form::select>` | Styled `<select>` with search and async loading | `name`, `label`, `options`, `multiple`, `searchable`, `error` |
-| Toggle | `<x-pajak-form::toggle>` | Boolean on/off switch | `name`, `label`, `checked`, `disabled` |
+| Toggle | `<x-pajak-form::toggle>` | Boolean on/off switch | `name`, `label`, `description`, `row`, `checked`, `disabled` |
 | Checkbox | `<x-pajak-form::checkbox>` | Single checkbox with optional description | `name`, `label`, `description`, `checked`, `disabled`, `indeterminate`, `error` |
 | Checkbox group | `<x-pajak-form::checkbox-group>` | Related checkboxes with an optional select-all (checked/indeterminate synced) | `label`, `select-all` |
 | Colour picker | `<x-pajak-form::color-picker>` | Hex colour input with a native-picker swatch | `name`, `label`, `value`, `size`, `disabled`, `error` |
@@ -29,7 +29,7 @@ Quick reference for selecting the right component. Each entry lists the Blade ta
 | Slider | `<x-pajak-form::slider>` | Range slider | `name`, `label`, `min`, `max`, `step`, `value` |
 | Repeater | `<x-pajak-form::repeater>` | Dynamic add/remove row list | `name`, `label`, `min`, `max` |
 | Form section | `<x-pajak-form::section>` | Titled section divider inside a form | `title`, `description` |
-| Form group | `<x-pajak-form::group>` | Groups fields side-by-side | - |
+| Form group | `<x-pajak-form::group>` | Groups fields: stacked, side by side or joined in one frame | `inline`, `joined` |
 | Hidden | `<x-pajak-form::hidden>` | Hidden input | `name`, `value` |
 | Avatar (form) | `<x-pajak-form::avatar>` | Avatar image picker within a form | `name`, `label` |
 | Date picker | `<x-pajak-calendar::date-picker>` | Floating date / date-range picker with optional time and presets | `name`, `label`, `value`, `range`, `time`, `presets` |
@@ -131,7 +131,7 @@ Quick reference for selecting the right component. Each entry lists the Blade ta
 | List | `<x-pajak::list>` + `<x-pajak::list-row>` | Card-style list of rows with leading/body/trailing slots | row slots: `$leading`, `$trailing` |
 | Table | `<x-pajak-table::table>` | Server-driven AJAX data table with PHP builder API | `:table` (`TableBuilder`), `:paginator` |
 | Empty state | `<x-pajak::empty-state>` | Placeholder for empty lists or search results | `title`, `message`; slots: `$icon`, `$actions` |
-| Error page | `<x-pajak::error-page>` | Full-viewport HTTP error page | `:code` (`404`/`500`/`403`/`401`/`503`), `title`, `description`; slot: `$actions` |
+| Error page | `<x-pajak::error-page>` | Full-viewport HTTP error page | `:code` (`404`/`500`/`403`/`401`/`503`), `title`, `description`; slots: `$brand`, `$actions`, `$footer` |
 
 > **Docs:** [card.md](card.md) · [action-tile.md](action-tile.md) · [stat-card.md](stat-card.md) · [divider.md](divider.md) · [accordion.md](accordion.md) · [detail.md](detail.md) · [list.md](list.md) · [table.md](table.md) · [empty-state.md](empty-state.md) · [error-page.md](error-page.md)
 
@@ -167,11 +167,11 @@ Composable CSS-only Blade components for transactional emails. No JavaScript, no
 
 | Component | Blade tag | Purpose |
 |-----------|-----------|---------|
-| Wrap | `<x-pajak::email-wrap>` | 600 px centred outer column |
-| Header | `<x-pajak::email-header>` | Blue top bar with logo slot |
-| Hero | `<x-pajak::email-hero>` | Coloured hero band with title/subtitle |
+| Wrap | `<x-pajak::email-wrap>` | White 600 px outer card |
+| Header | `<x-pajak::email-header>` | Logo row with optional tag |
+| Hero | `<x-pajak::email-hero>` | Eyebrow, title and subtitle |
 | Body | `<x-pajak::email-body>` | Main content area |
-| CTA | `<x-pajak::email-cta>` | Centered button call-to-action |
+| CTA | `<x-pajak::email-cta>` | Button call-to-action |
 | Info card | `<x-pajak::email-infocard>` + `<x-pajak::email-infocard-row>` | Key-value summary table |
 | Steps | `<x-pajak::email-steps>` + `<x-pajak::email-step>` | Numbered step list |
 | Note | `<x-pajak::email-note>` | Indented callout / caveat block |

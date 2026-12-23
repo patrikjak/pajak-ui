@@ -27,6 +27,8 @@ final class Password extends Input
         ?string $id = null,
         ?string $error = null,
         string $autocomplete = 'new-password',
+        ?string $hint = null,
+        bool $optional = false,
     ) {
         parent::__construct(
             $name,
@@ -40,6 +42,8 @@ final class Password extends Input
             $error,
             $autocomplete,
             label: $label,
+            hint: $hint,
+            optional: $optional,
         );
     }
 
@@ -56,6 +60,11 @@ final class Password extends Input
     public function confirmationLabelText(): string
     {
         return $this->confirmationLabel ?? __('pajak::ui.form.password.confirmation_label');
+    }
+
+    public function confirmationErrorId(): ?string
+    {
+        return filled($this->confirmationError) ? sprintf('%s-error', $this->confirmationId()) : null;
     }
 
     public function confirmationState(): State

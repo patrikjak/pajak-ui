@@ -98,12 +98,12 @@ php artisan vendor:publish --tag=pajak-ui-sources
 
 | Value | Background |
 |-------|-----------|
-| `blue` | `#5386E4` |
-| `sand` | `#C9A96E` |
-| `teal` | `#1C8880` |
+| `blue` | `#3366CC` |
+| `sand` | `#84692E` |
+| `teal` | `#177A73` |
 | `purple` | `#6B4EBA` |
-| `coral` | `#E07A5F` |
-| `slate` | `color-neutral-500` |
+| `coral` | `#B5492D` |
+| `slate` | `#565C67` |
 
 ### `AvatarSize` values
 

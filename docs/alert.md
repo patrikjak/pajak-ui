@@ -78,10 +78,10 @@ php artisan vendor:publish --tag=pajak-ui-sources
 
 | Value | Appearance |
 |-------|-----------|
-| `info` | Blue tint background, dark blue text |
-| `success` | Green tint background, dark green text |
-| `warning` | Yellow tint background, dark amber text |
-| `error` | Red tint background, dark red text |
+| `info` | Blue tint background, blue icon |
+| `success` | Green tint background, green icon |
+| `warning` | Yellow tint background, amber icon |
+| `error` | Red tint background, red icon |
 
 ### `AlertVariant` values
 

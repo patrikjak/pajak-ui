@@ -16,6 +16,8 @@ final class Modal extends Component
         public readonly bool $sheet = false,
         public readonly bool $open = false,
         public readonly bool $dismissible = true,
+        public readonly ?string $title = null,
+        public readonly ?string $description = null,
     ) {
     }
 

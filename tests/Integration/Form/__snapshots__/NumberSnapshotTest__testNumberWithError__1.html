@@ -3,9 +3,11 @@
     
     <div class="pajak-input-wrap pajak-input-wrap--md">
         
-        <input class="pajak-input pajak-input--md pajak-input--error" type="number" name="quantity" id="quantity">
-    </div>
+        
+        <input class="pajak-input pajak-input--md pajak-input--error" type="number" name="quantity" id="quantity" aria-describedby="quantity-error" aria-invalid="true">
 
-            <span class="pajak-field__message pajak-field__message--error">Must be a positive number</span>
+            </div>
+
+            <span id="quantity-error" class="pajak-field__message pajak-field__message--error">Must be a positive number</span>
     </div>
 </body></html>

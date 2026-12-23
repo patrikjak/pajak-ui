@@ -13,6 +13,7 @@ final class NavTab extends Component
         public readonly string $label,
         public readonly bool $active = false,
         public readonly bool $dot = false,
+        public readonly ?string $href = null,
     ) {
     }
 

@@ -8,9 +8,12 @@ use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 use Pajak\Ui\Common\Enums\Size;
 use Pajak\Ui\Common\Enums\State;
+use Pajak\Ui\Form\Concerns\DescribesField;
 
 class Input extends Component
 {
+    use DescribesField;
+
     public function __construct(
         public readonly string $name,
         public readonly string $type = 'text',
@@ -24,6 +27,10 @@ class Input extends Component
         public readonly ?string $autocomplete = null,
         public readonly ?string $pattern = null,
         public readonly ?string $label = null,
+        public readonly ?string $hint = null,
+        public readonly bool $optional = false,
+        public readonly ?string $prefix = null,
+        public readonly ?string $suffix = null,
     ) {
     }
 

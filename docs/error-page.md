@@ -1,6 +1,8 @@
 # Error Page Component
 
-A full-viewport error page component. Displays a dot-grid background, a large watermark, a coloured icon, a status pill, a title, a description, and optional action buttons. Supports five built-in HTTP error codes with matching colours and copy.
+A full-viewport error page component. The code is set very large and its zero is drawn as the ring from the pajak logo, which acts out the error. Below it sit a title, a description and optional action buttons. Five HTTP codes have their own ring, colour and copy.
+
+The page is plain HTML, inline SVG and CSS. It needs no JavaScript, follows [dark mode](dark-mode.md) and shows a still picture when the visitor prefers reduced motion.
 
 ## Asset inclusion
 
@@ -41,18 +43,42 @@ A full-viewport error page component. Displays a dot-grid background, a large wa
 | Slot | Required | Description |
 |------|----------|-------------|
 | `brand` | No | Brand corner content (top-left). Pass your logo mark and app name. Hidden when omitted. |
-| `actions` | No | Action buttons rendered below the description. Hidden when omitted. |
-| `footer` | No | Support footer text (bottom-centre). Hidden when omitted. |
+| `actions` | No | Action buttons below the description. Hidden when omitted. |
+| `footer` | No | Support text at the bottom: on the right in wide landscape layouts, on the left otherwise. Hidden when omitted. |
 
 ## Default copy per code
 
-| Code | Title | Icon colour |
-|------|-------|-------------|
-| 404 | Page not found | Blue |
-| 500 | Something went wrong | Red |
-| 403 | Access denied | Amber |
-| 401 | Session expired | Neutral |
-| 503 | Back very shortly | Blue + maintenance stripe |
+| Code | Title | Ring | Colour |
+|------|-------|------|--------|
+| 404 | Page not found | Hangs out of line from a thread | Blue |
+| 500 | Something went wrong | Snapped in two | Red |
+| 403 | Access denied | Closed by a bar | Amber |
+| 401 | Session expired | Run down to a short arc | Neutral |
+| 503 | Back very shortly | Being redrawn | Blue |
+
+When a code has two zeros, the last one carries the state. Any other code shows plain digits, and its zeros are ordinary rings.
+
+Titles and descriptions are translated into English, Slovak and Czech, and so is the label screen readers announce for the code (`pajak::ui.error_page.label`, "Error 404").
+
+## Sizing
+
+The page is at least one viewport high. To embed it in a smaller box, reset the minimum height; the digits scale to the room that is left:
+
+```blade
+<div style="height: 420px;">
+    <x-pajak::error-page :code="404" style="min-height: 0;" />
+</div>
+```
+
+## Styling
+
+Override `--ep-color` to change the colour of the ring:
+
+```css
+.pajak-error-page--maintenance { --ep-color: var(--color-accent-400); }
+```
+
+The digits use `--font-body` (Outfit). The package does not load the font, so include it in the page's `<head>`.
 
 ## Full example with all slots
 

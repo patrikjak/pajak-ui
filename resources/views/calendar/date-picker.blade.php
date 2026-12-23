@@ -1,7 +1,5 @@
 <div class="pajak-field">
-    @isset($label)
-        <label class="pajak-field__label" for="{{ $inputId() }}">{{ $label }}</label>
-    @endisset
+    @include('pajak::form.partials.field-label', ['for' => $inputId(), 'text' => $label])
 
     <div
         @class([
@@ -43,6 +41,7 @@
             @if($disabled) disabled @endif
             aria-expanded="false"
             aria-haspopup="dialog"
+            {{ $ariaAttributes() }}
             aria-label="{{ $label ?? __('pajak::ui.calendar.trigger_label') }}"
         >
             <x-heroicon-o-calendar class="pajak-datepicker__ico" width="15" height="15" />
@@ -116,6 +115,6 @@
     </div>
 
     @isset($error)
-        <x-pajak-form::field-message>{{ $error }}</x-pajak-form::field-message>
+        <x-pajak-form::field-message :id="$errorId()">{{ $error }}</x-pajak-form::field-message>
     @endisset
 </div>

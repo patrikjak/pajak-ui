@@ -2,7 +2,7 @@
 <div class="pajak-field">
     
     <div class="pajak-select-wrap pajak-select-wrap--error" data-pajak-select data-placeholder="Select option" data-search-placeholder="Search&acirc;&#128;&brvbar;">
-        <select class="pajak-select__native" name="country" id="country">
+        <select class="pajak-select__native" name="country" id="country" aria-describedby="country-error" aria-invalid="true">
                             <option value="" disabled selected>Select option</option>
             
                         
@@ -22,6 +22,6 @@
         </div>
     </div>
 
-            <span class="pajak-field__message pajak-field__message--error">Please select a country</span>
+            <span id="country-error" class="pajak-field__message pajak-field__message--error">Please select a country</span>
     </div>
 </body></html>

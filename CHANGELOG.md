@@ -7,6 +7,69 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-23
+
+### Added
+
+- **Hint and optional marker** - `hint` and `optional` props on input, email, number, tel, url, password, select, textarea, OTP, file, colour picker and date picker
+- **Prefix and suffix** - `prefix` and `suffix` props on input, number, tel and url show text such as `€` or `days` inside the field
+- **Joined group** - `<x-pajak-form::group :joined="true">` puts related fields into one shared frame with the labels inside
+- **Toggle** `description` and `row` props - secondary text, and a setting row with the switch on the right edge
+- **`--border-control` token** - outline of form controls, at least 3:1 against the surface
+- **Nav tab** `href` prop - renders the bottom tab bar item as a link, with `aria-current="page"` on the active one. Tabs without it are unchanged
+- **New tokens** - `--bg-danger(-hover)`, `--bg-ink(-hover)`, `--border-ink`, `--fg-on-ink(-muted)`, `--shadow-focus(-error)`, `--shadow-field(-error)` and `--duration-fast`
+
+### Changed
+
+- **Form fields are easier to see** - inputs, selects, checkboxes, radios, radio cards, pickers, file fields, dropzones, the table search box and table checkboxes use the stronger `--border-control` outline, focus is a solid 2px edge, errors have an icon, and a selected radio card has a blue edge instead of a tinted background. Field text is 16px on phones, so iOS no longer zooms in on focus
+- **Select keyboard support** - the arrow keys open a closed select and start at the selected option, and long lists scroll with the focused option
+- **New look for all web components** - neutral greys instead of blue-tinted backgrounds, borders and shadows; blue is kept for actions, selection and focus. Blade tags, props, class names and markup are unchanged. Email components are listed separately below. Projects that override or hardcode the old token values should check their pages
+- **Token values** - `--bg-primary` and `--fg-link` are now `#3366CC` (were `#5386E4`) so text on and in blue reaches 4.5:1. `--fs-xs` is 12px (was 11px), `--fs-sm` 14px (was 13px), `--radius-md` 8px (was 10px), `--radius-lg` 12px (was 16px) and `--radius-xl` 16px (was 24px)
+- **Flat surfaces** - cards, tiles, lists, tables and fields have a border and no shadow, and no longer lift on hover. Shadows are used only by floating elements
+- **Icons** in cards, stat cards, action tiles, empty states and dialogs are shown in their variant colour without a tinted box
+- **Secondary and outline buttons** are neutral instead of blue
+- **Labels and badges** are no longer forced to uppercase; table badges show the text as given
+- **Bottom tab bar** is a flat 64px bar with one line on top instead of a floating rounded box; the active tab has a bold label, a coloured icon and a coloured part of the line
+- **Vertical tabs** use a thin line with a coloured marker instead of a filled box
+- **Segmented controls**, pill and segmented tabs and pill breadcrumbs sit on a lighter track
+- **Simpler email templates** - the blue header and hero bands are gone: every email is now one white card with dark text, a single left edge, larger type and AA-contrast colours. Buttons and the footer are left-aligned, alerts lose their icon (Gmail strips inline SVG) and layouts use presentation tables with inline styles instead of flexbox, so they also hold up in Outlook. Component tags, props and slots are unchanged, but:
+  - **Breaking:** `<x-pajak::email-header>` now sits on white, so white logos must be swapped for a dark or coloured version
+  - **Breaking:** the `color` prop of `<x-pajak::email-hero>` colours the eyebrow instead of the background, and its default is now `#3366CC`
+  - The default `<x-pajak::email-cta>` background is `#3366CC` instead of `#5386E4`, so white labels are readable
+- **Simpler tables** - no header band, 14px text, roomier rows aligned with the heading and toolbar, borderless row actions and pager. `StatusColumn` shows a coloured dot with the label instead of a pill, `BadgeColumn` chips are no longer uppercase, and selected rows are tinted
+- **Simpler sidebar** - the active item is marked by a soft neutral fill only (no blue text or edge bar), section labels are 13px sentence case instead of tiny capitals, items are 14px, counts are plain numbers, the lines around the brand and footer are gone, and there is more space between items. Widths grew slightly: standard, workspace and dark 240 → 264px, wide 280 → 296px, filters 260 → 264px
+- **Rail toggle takes the logo's place** - when the sidebar is collapsed, `.pajak-sb-rail-btn` replaces the brand content instead of sitting below it, and shows its `aria-label` as a tooltip. The package now draws a panel icon for it, so an `<svg>` inside the button is hidden. The script keeps `aria-expanded` in sync
+- **Rail toggle is animated** - the width slides while labels fade and icons stay in place, on desktop widths only and not with `prefers-reduced-motion`
+- **Toasts** have a solid status icon, a larger close button and neutral text, drop in from the top and span the screen width on phones. The countdown bar is gone (`.pajak-toast__progress` and `--pajak-toast-duration` no longer exist); instead the countdown pauses while a toast is hovered or focused, and the remaining toasts slide up when one leaves
+- **Badges match table badges** - `<x-pajak::badge>` has small rounded corners instead of a full pill, and slightly larger text (`sm` 12px, `md` 13px, `lg` 14px)
+- **Error page redesign** - `<x-pajak::error-page>` now sets the code very large and draws its zero as the ring from the pajak logo, which acts out the error: hanging from a thread (404), snapped (500), closed (403), run down (401) or being redrawn (503). The dot grid, watermark, icon tile and status pill are gone. It scales to its container, needs no JavaScript and respects `prefers-reduced-motion`. Props and slots are unchanged
+- **Error page copy** - the default 401, 500 and 503 descriptions no longer claim that progress was saved, that a team was notified or that maintenance takes a few minutes
+- **Error page label is translated** - screen readers get `pajak::ui.error_page.label` ("Error 404", "Chyba 404") instead of a hardcoded English text
+
+### Fixed
+
+- **Table filter fields had no accessible name** - the text and number filter fields were identified by their placeholder only
+- **Field errors were not announced** - controls with an error now have `aria-invalid` and are linked to the message with `aria-describedby`, for server-rendered and AJAX errors
+- **Selects had two tab stops and no accessible name** - the hidden native select left in the tab order is skipped, and the visible control takes over its label
+- **AJAX errors on selects** did not turn the visible select red and stayed after a new option was chosen
+- **Modal, drawer and dialog ignored the `title` attribute** - `<x-pajak::modal title="...">`, `<x-pajak::drawer title="...">` and `<x-pajak::dialog title="...">` rendered no heading and put a native `title` tooltip on the `<dialog>` element instead. The attribute now renders as the heading, and `description="..."` works the same way. The `<x-slot:title>` and `<x-slot:description>` forms are unchanged and win when both are given
+- **Dark navbar and sidebar variants** turned light in dark mode
+- **Dark navbar and sidebar controls** - the mobile menu and close buttons and ghost buttons were too dark to read on the dark variants
+- **Mobile sidebar in dark mode** showed black brand text, because the browser sets its own text colour on `<dialog>`
+- **Async overlay** had no background because of an invalid colour value
+- **Sidebar, navbar and popover transitions** and some borders used tokens that were not defined
+- **Avatar colours** now give white initials at least 4.5:1 contrast
+- **Table controls used the browser font** - sort headers, buttons, inputs and menus now inherit the page font
+- **Icon-only row actions were unreachable without a mouse** - they now also appear on keyboard focus and are always visible on touch screens, and table buttons have a visible focus ring
+- **Table pagination broke on phones** - the summary was squeezed into a narrow column and the next button was cut off; it now stacks above the pager
+- **Amount column headers** without sorting were left-aligned above right-aligned numbers
+- **Sidebar hover changes were not animated** - the transitions used an undefined `--duration-fast` token; items and sub-items also have a visible focus ring now
+
+### Removed
+
+- **Error page progress bar** - the 503 page showed a bar fixed at 62%. The `pajak::ui.error_page.maintenance_progress` translation is removed with it
+- **Error page internals** - the `__wm`, `__icon`, `__pill`, `__dot`, `__stripe`, `__progress` and `__progress-fill` elements, the `--ep-icon-bg`, `--ep-pill-bg`, `--ep-pill-fg` and `--ep-dot` custom properties, `ErrorPageCode::pillLabel()` and `ErrorPage::$pillLabel` are removed. Projects that style or read them need to update
+
 ## [0.10.0] - 2026-11-08
 
 ### Added

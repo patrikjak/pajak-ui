@@ -6,10 +6,9 @@
     gap: var(--space-3);
 
     &__label {
-        font-size: var(--fs-xs);
-        font-weight: var(--fw-semibold);
+        font-size: var(--fs-sm);
+        font-weight: var(--fw-medium);
         color: var(--color-neutral-700);
-        letter-spacing: 0.02em;
     }
 
     &__rows {
@@ -23,8 +22,8 @@
         align-items: stretch;
         gap: var(--space-3);
         padding: var(--space-4);
-        background: var(--color-neutral-25);
-        border: 1.5px solid var(--border-default);
+        background: var(--bg-page);
+        border: 1px solid var(--border-default);
         border-radius: var(--radius-md);
 
         > *:not(.pajak-repeater__remove) {
@@ -46,7 +45,7 @@
         font-weight: var(--fw-medium);
         color: var(--color-neutral-500);
         background: transparent;
-        border: 1.5px solid var(--border-default);
+        border: 1px solid var(--border-default);
         border-radius: var(--radius-sm);
         cursor: pointer;
         white-space: nowrap;
@@ -78,9 +77,9 @@
         font-family: var(--font-body);
         font-size: var(--fs-sm);
         font-weight: var(--fw-medium);
-        color: var(--color-primary-600);
-        background: var(--bg-primary-tint);
-        border: 1.5px solid var(--color-primary-200);
+        color: var(--fg-primary);
+        background: var(--bg-surface);
+        border: 1px solid var(--border-strong);
         border-radius: var(--radius-sm);
         cursor: pointer;
         transition:
@@ -91,9 +90,7 @@
         svg { flex-shrink: 0; }
 
         &:hover {
-            color: var(--color-primary-800);
-            border-color: var(--color-primary-400);
-            background: var(--color-primary-100);
+            background: var(--color-neutral-50);
         }
 
         &[hidden] { display: none; }
