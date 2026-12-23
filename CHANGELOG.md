@@ -48,6 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Table headers printed PHP source** - the sortable header cells sent a block of uncompiled Blade and PHP into the HTML
 - **Table filter fields had no accessible name** - the text and number filter fields were identified by their placeholder only
 - **Field errors were not announced** - controls with an error now have `aria-invalid` and are linked to the message with `aria-describedby`, for server-rendered and AJAX errors
 - **Selects had two tab stops and no accessible name** - the hidden native select left in the tab order is skipped, and the visible control takes over its label

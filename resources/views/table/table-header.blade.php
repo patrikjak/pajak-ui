@@ -1,10 +1,10 @@
 @use('Pajak\Ui\Table\Enums\SortDirection')
 @use('Pajak\Ui\Table\Contracts\TableColumn')
 @use('Pajak\Ui\Table\Dto\TableSortState')
-@php(assert($column instanceof TableColumn))
 @php
     /** @var ?TableSortState $currentSort */
     /** @var bool $isActiveSort */
+    assert($column instanceof TableColumn);
 @endphp
 
 <th
